@@ -9,6 +9,7 @@ DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000
 
 TARGET = HobbyTracker
 DESTDIR = $$PWD/bin
+RC_FILE = $$PWD/res/HobbyTracker.rc
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
