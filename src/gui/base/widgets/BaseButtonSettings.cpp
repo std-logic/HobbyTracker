@@ -1,6 +1,6 @@
 #include "BaseButtonSettings.h"
 
 Base::ButtonSettings::ButtonSettings(QWidget* parent)
-	: QPushButton{tr("Настройки"), parent}
+	: QPushButton{QIcon(":/icons/icons/settings.png"), QStringLiteral(""), parent}
 {
 }
