@@ -30,9 +30,36 @@ QWidget* Base::FlowContainer::widgetAt(int index) const
 	return dynamic_cast<Base::FlowItem*>(_layout_flow->itemAt(index)->widget())->widget();
 }
 
+int Base::FlowContainer::indexOf(const QWidget* widget)
+{
+	return _layout_flow->indexOf(widget);
+}
+
+void Base::FlowContainer::connectContainers(const FlowContainer* another)
+{
+	connect(this, &FlowContainer::widgetAdded,
+			another, &FlowContainer::addWidgetRequest);
+	connect(another, &FlowContainer::widgetAdded,
+			this, &FlowContainer::addWidgetRequest);
+
+	connect(this, &FlowContainer::widgetDeleted,
+			another, &FlowContainer::delWidgetAt);
+	connect(another, &FlowContainer::widgetDeleted,
+			this, &FlowContainer::delWidgetAt);
+
+	connect(this, &FlowContainer::widgetMoved,
+			another, &FlowContainer::moveWidget);
+	connect(another, &FlowContainer::widgetMoved,
+			this, &FlowContainer::moveWidget);
+}
+
 void Base::FlowContainer::addWidget(FlowItem* widget)
 {
-	connect(widget, &FlowItem::delWidget, this, &FlowContainer::delWidget);
+	connect(widget, &FlowItem::delWidget, this, [this](QWidget* widget) {
+		int index = _layout_flow->indexOf(widget);
+		if (index != -1) { emit widgetDeleted(index); }
+		delWidget(widget);
+	});
 	widget->setFixedWidth(_fixed_item_width);
 	_layout_flow->addWidget(widget);
 	_layout_flow->invalidate();
@@ -45,6 +72,18 @@ void Base::FlowContainer::delWidget(QWidget* widget)
 	widget->deleteLater();
 	_layout_flow->invalidate();
 	scheduleHeightAdjustment();
+}
+
+void Base::FlowContainer::delWidgetAt(int index)
+{
+	if (index < count()) {
+		delWidget(_layout_flow->itemAt(index)->widget());
+	}
+}
+
+void Base::FlowContainer::moveWidget(int from, int to)
+{
+	_layout_flow->moveWidget(from, to);
 }
 
 void Base::FlowContainer::dragEnterEvent(QDragEnterEvent* event)
@@ -114,7 +153,10 @@ void Base::FlowContainer::initWidgets()
 	_button_add->setFixedWidth(24);
 	_button_add->setMinimumHeight(30);
 	_button_add->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Expanding);
-	connect(_button_add, &QPushButton::clicked, this, &FlowContainer::addWidgetRequest);
+	connect(_button_add, &QPushButton::clicked, this, [this]() {
+		emit addWidgetRequest();
+		emit widgetAdded();
+	});
 	_layout_main->addWidget(_button_add);
 }
 
@@ -148,6 +190,7 @@ void Base::FlowContainer::startDragging(FlowItem* widget)
 	auto item = _layout_flow->takeAt(index);
 	delete item;
 
+	_dragged_index = index;
 	_dragged_widget = widget;
 	_dragged_widget->hide();
 
@@ -167,9 +210,14 @@ void Base::FlowContainer::movePlaceholder(const QPoint& position)
 
 void Base::FlowContainer::finishDragging()
 {
+	if (_placeholder_index != _dragged_index) {
+		emit widgetMoved(_dragged_index, _placeholder_index);
+	}
+
 	_layout_flow->changeWidget(_placeholder_index, _dragged_widget);
 
 	_dragged_widget = nullptr;
+	_dragged_index = -1;
 	_placeholder_widget = nullptr;
 	_placeholder_index = -1;
 }

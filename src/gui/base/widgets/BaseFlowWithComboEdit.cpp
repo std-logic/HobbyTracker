@@ -2,6 +2,8 @@
 #include "BaseFlowItem.h"
 #include "BaseComboEdit.h"
 
+#include <QLineEdit>
+
 Base::FlowWithComboEdit::FlowWithComboEdit(QWidget* parent)
 	: FlowContainer{parent}
 {
@@ -47,6 +49,11 @@ bool Base::FlowWithComboEdit::isValid() const
 	return false;
 }
 
+void Base::FlowWithComboEdit::setPlaceholderText(const QString& text)
+{
+	_placeholder_text = text;
+}
+
 Base::ComboEdit* Base::FlowWithComboEdit::comboEditAt(int index) const
 {
 	return dynamic_cast<ComboEdit*>(widgetAt(index));
@@ -57,6 +64,11 @@ void Base::FlowWithComboEdit::addComboEdit(const QString& text)
 	auto item = new Base::FlowItem(this);
 	auto edit = new Base::ComboEdit(item);
 	edit->setTextAndList(text, _list_of_strings);
+	edit->lineEdit()->setPlaceholderText(_placeholder_text);
+	connect(edit, &ComboEdit::currentTextChanged, this, [item,this](const QString& text) {
+		int index = indexOf(item);
+		if (index != -1) { emit currentTextChanged(index, text); }
+	});
 	item->addWidget(edit);
 	addWidget(item);
 }

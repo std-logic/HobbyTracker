@@ -19,8 +19,13 @@ public:
 	bool isValid() const;
 	QLineEdit* lineEditAt(int index) const;
 
+	void setPlaceholderText(const QString& text);
+
 public slots:
 	void addLineEdit(const QString& text);
+
+private:
+	QString _placeholder_text;
 };
 
 } // namespace Base

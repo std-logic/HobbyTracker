@@ -29,13 +29,21 @@ public:
 
 	int count() const;
 	QWidget* widgetAt(int index) const;
+	int indexOf(const QWidget* widget);
 
-public slots:
-	void addWidget(FlowItem* widget);
-	void delWidget(QWidget* widget);
+	void connectContainers(const FlowContainer* another);
 
 signals:
 	void addWidgetRequest();
+	void widgetAdded();
+	void widgetDeleted(int index);
+	void widgetMoved(int from, int to);
+
+protected slots:
+	void addWidget(FlowItem* widget);
+	void delWidget(QWidget* widget);
+	void delWidgetAt(int index);
+	void moveWidget(int from, int to);
 
 protected:
 	void dragEnterEvent(QDragEnterEvent* event) override;
@@ -63,6 +71,7 @@ private:
 	FlowLayout* _layout_flow = nullptr;
 
 	FlowItem* _dragged_widget = nullptr;
+	int _dragged_index = -1;
 	FlowPlaceholder* _placeholder_widget = nullptr;
 	int _placeholder_index = -1;
 

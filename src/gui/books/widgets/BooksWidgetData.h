@@ -9,6 +9,7 @@ class QLineEdit;
 namespace Base
 {
 class ComboEdit;
+class FlowWithComboEdit;
 class WidgetRating;
 }
 
@@ -35,11 +36,11 @@ private:
 
 private slots:
 	void save() override;
-	void authorTrChanged(const QString& author_tr);
+	void authorTrChanged(int index, const QString& author_tr);
 
 private:
-	Base::ComboEdit* _combo_author_tr = nullptr;
-	Base::ComboEdit* _combo_author_orig = nullptr;
+	Base::FlowWithComboEdit* _flow_author_tr = nullptr;
+	Base::FlowWithComboEdit* _flow_author_orig = nullptr;
 	QLineEdit* _edit_title_tr = nullptr;
 	QLineEdit* _edit_title_orig = nullptr;
 	Base::ComboEdit* _combo_genre = nullptr;

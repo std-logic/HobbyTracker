@@ -48,11 +48,17 @@ QLineEdit* Base::FlowWithLineEdit::lineEditAt(int index) const
 	return dynamic_cast<QLineEdit*>(widgetAt(index));
 }
 
+void Base::FlowWithLineEdit::setPlaceholderText(const QString& text)
+{
+	_placeholder_text = text;
+}
+
 void Base::FlowWithLineEdit::addLineEdit(const QString& text)
 {
 	auto item = new Base::FlowItem(this);
 	auto edit = new QLineEdit(item);
 	edit->setText(text);
+	edit->setPlaceholderText(_placeholder_text);
 	item->addWidget(edit);
 	addWidget(item);
 }

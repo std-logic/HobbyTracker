@@ -1,6 +1,7 @@
 #include "BooksWidgetData.h"
 
 #include <gui/base/widgets/BaseComboEdit.h>
+#include <gui/base/widgets/BaseFlowWithComboEdit.h>
 #include <gui/base/widgets/BaseWidgetRating.h>
 
 #include <QLineEdit>
@@ -15,7 +16,7 @@ Books::WidgetData::WidgetData(size_t index, const DataList& data_list, QWidget* 
 	copyDataToGui();
 
 	// strictly after initialization finished, because we need only real changes
-	connect(_combo_author_tr, &Base::ComboEdit::currentTextChanged,
+	connect(_flow_author_tr, &Base::FlowWithComboEdit::currentTextChanged,
 			this, &WidgetData::authorTrChanged);
 }
 
@@ -29,15 +30,20 @@ void Books::WidgetData::initCommonParams()
 	setWindowTitle(_mode_edit_data ?
 			tr("Редактирование данных произведения") :
 			tr("Добавление нового произведения"));
-	setMinimumWidth(550);
+	setMinimumWidth(650);
 }
 
 void Books::WidgetData::initWidgets()
 {
-	add(tr("Автор:"), _combo_author_tr);
+	add(tr("Автор:"), _flow_author_tr);
+	_flow_author_tr->setFixedItemWidth(250);
 
-	add(tr("Автор (ориг.):"), _combo_author_orig);
-	_combo_author_orig->lineEdit()->setPlaceholderText(tr("Необязательное поле"));
+	addLine();
+
+	add(tr("Автор (ориг.):"), _flow_author_orig);
+	_flow_author_orig->setPlaceholderText(tr("Необязательное поле"));
+	_flow_author_orig->setFixedItemWidth(250);
+	_flow_author_orig->connectContainers(_flow_author_tr);
 
 	add(tr("Название:"), _edit_title_tr);
 
@@ -54,9 +60,11 @@ void Books::WidgetData::initWidgets()
 
 void Books::WidgetData::copyDataToGui()
 {
-	_combo_author_tr->setTextAndList(_data.authorTr(), _data_list.listOfAuthorsTr());
+	_flow_author_tr->setList(_data_list.listOfAuthorsTr());
+	_flow_author_tr->setValues(QStringList(_data.authorTr()), true);
 
-	_combo_author_orig->setTextAndList(_data.authorOrig(), _data_list.listOfAuthorsOrig());
+	_flow_author_orig->setList(_data_list.listOfAuthorsOrig());
+	_flow_author_orig->setValues(QStringList(_data.authorOrig()), true);
 
 	_edit_title_tr->setText(_data.titleTr());
 
@@ -71,13 +79,13 @@ void Books::WidgetData::copyDataToGui()
 
 bool Books::WidgetData::copyGuiToData()
 {
-	if (_combo_author_tr->currentText().isEmpty()) {
+	if (!_flow_author_tr->isValid()) {
 		emit showMessage(tr("Не введён автор!"));
 		return false;
 	}
-	_data.setAuthorTr(_combo_author_tr->currentText());
+	_data.setAuthorTr(_flow_author_tr->values().value(0));
 
-	_data.setAuthorOrig(_combo_author_orig->currentText());
+	_data.setAuthorOrig(_flow_author_orig->values().value(0));
 
 	if (_edit_title_tr->text().isEmpty()) {
 		emit showMessage(tr("Не введено название!"));
@@ -116,11 +124,15 @@ void Books::WidgetData::save()
 	}
 }
 
-void Books::WidgetData::authorTrChanged(const QString& author_tr)
+void Books::WidgetData::authorTrChanged(int index, const QString& author_tr)
 {
-	if (!author_tr.isEmpty() && (_combo_author_tr->findText(author_tr) >= 0)) {
-		_combo_author_orig->lineEdit()->setText(_data_list.findAuthorOrigByTr(author_tr));
+	auto combo_author_tr = _flow_author_tr->comboEditAt(index);
+	auto combo_author_orig = _flow_author_orig->comboEditAt(index);
+	if (!combo_author_tr || !combo_author_orig) { return; }
+
+	if (!author_tr.isEmpty() && (combo_author_tr->findText(author_tr) >= 0)) {
+		combo_author_orig->lineEdit()->setText(_data_list.findAuthorOrigByTr(author_tr));
 	} else {
-		_combo_author_orig->lineEdit()->clear();
+		combo_author_orig->lineEdit()->clear();
 	}
 }

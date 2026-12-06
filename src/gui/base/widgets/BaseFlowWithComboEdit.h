@@ -22,11 +22,17 @@ public:
 	bool isValid() const;
 	ComboEdit* comboEditAt(int index) const;
 
+	void setPlaceholderText(const QString& text);
+
 public slots:
 	void addComboEdit(const QString& text);
 
+signals:
+	void currentTextChanged(int index, const QString& text);
+
 private:
 	std::set<QString> _list_of_strings;
+	QString _placeholder_text;
 };
 
 } // namespace Base
