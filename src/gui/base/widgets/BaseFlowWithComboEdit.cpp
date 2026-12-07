@@ -26,12 +26,12 @@ void Base::FlowWithComboEdit::setValues(const QStringList& texts, bool add_one_i
 	}
 }
 
-QStringList Base::FlowWithComboEdit::values() const
+QStringList Base::FlowWithComboEdit::values(bool do_not_skip_empty) const
 {
 	QStringList texts;
 	for (int i = 0; i < count(); ++i) {
 		auto edit = comboEditAt(i);
-		if (edit && !edit->currentText().isEmpty()) {
+		if (edit && (!edit->currentText().isEmpty() || do_not_skip_empty)) {
 			texts.emplace_back(edit->currentText());
 		}
 	}

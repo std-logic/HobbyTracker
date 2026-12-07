@@ -61,10 +61,10 @@ void Books::WidgetData::initWidgets()
 void Books::WidgetData::copyDataToGui()
 {
 	_flow_author_tr->setList(_data_list.listOfAuthorsTr());
-	_flow_author_tr->setValues(QStringList(_data.authorTr()), true);
+	_flow_author_tr->setValues(_data.authorsTr(), true);
 
 	_flow_author_orig->setList(_data_list.listOfAuthorsOrig());
-	_flow_author_orig->setValues(QStringList(_data.authorOrig()), true);
+	_flow_author_orig->setValues(_data.authorsOrig(), true);
 
 	_edit_title_tr->setText(_data.titleTr());
 
@@ -83,9 +83,9 @@ bool Books::WidgetData::copyGuiToData()
 		emit showMessage(tr("Не введён автор!"));
 		return false;
 	}
-	_data.setAuthorTr(_flow_author_tr->values().value(0));
+	_data.setAuthorsTr(_flow_author_tr->values());
 
-	_data.setAuthorOrig(_flow_author_orig->values().value(0));
+	_data.setAuthorsOrig(_flow_author_orig->values(true));
 
 	if (_edit_title_tr->text().isEmpty()) {
 		emit showMessage(tr("Не введено название!"));

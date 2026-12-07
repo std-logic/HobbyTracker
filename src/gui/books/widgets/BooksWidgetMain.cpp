@@ -174,7 +174,7 @@ void Books::WidgetMain::saveData(size_t index, const Data& data)
 void Books::WidgetMain::deleteData(const QString& id)
 {
 	if (auto i = _data_list.findIndexById(id); i >= 0) {
-		if (askDel(tr("Удалить \"%1\"?").arg(_data_list[i].autorAndTitleTr()))) {
+		if (askDel(tr("Удалить \"%1\"?").arg(_data_list[i].authorsAndTitleTr()))) {
 			_data_list.del(i);
 			updateDependentOnData();
 			_widget_control->highlightButtonSave(true);

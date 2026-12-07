@@ -7,7 +7,9 @@ Books::DataList::Summary Books::DataList::summary() const
 	Summary sum;
 	std::unordered_set<QString> list_of_authors, list_of_genres;
 	for (const auto& data : _data_list) {
-		list_of_authors.insert(data.author());
+		for (size_t i = 0; i < data.authorsNum(); ++i) {
+			list_of_authors.insert(data.author(i));
+		}
 		list_of_genres.insert(data.genre());
 		Helper::checkMinMax(data.year(), &sum.min_year, &sum.max_year);
 		sum.rating += data.rating();
@@ -22,35 +24,37 @@ Books::DataList::Summary Books::DataList::summary() const
 void Books::DataList::sort()
 {
 	std::ranges::stable_sort(_data_list, {}, [](const Data& data) {
-		return std::make_tuple(data.authorTr(), data.year());
+		return std::make_tuple(data.authorsTr(), data.year());
 	});
 }
 
 Books::DataList::SublistsByStrings Books::DataList::booksByAuthors() const
 {
-	return sublistsByStrings(&Data::author);
+	return sublistsByStrings(&Data::authors);
 }
 
 Books::DataList::NumbersByStringsVec Books::DataList::numbersByAuthors(size_t max_num) const
 {
-	return sortedVec(numbersByStrings(&Data::authorTr), max_num);
+	return sortedVec(numbersByStrings(&Data::authorsTr), max_num);
 }
 
 Books::DataList::ListOfStrings Books::DataList::listOfAuthorsTr() const
 {
-	return listOfStrings(&Data::authorTr);
+	return listOfStrings(&Data::authorsTr);
 }
 
 Books::DataList::ListOfStrings Books::DataList::listOfAuthorsOrig() const
 {
-	return listOfStrings(&Data::authorOrig);
+	return listOfStrings(&Data::authorsOrig);
 }
 
 QString Books::DataList::findAuthorOrigByTr(const QString& author_tr) const
 {
 	for (const auto& data : _data_list) {
-		if (author_tr == data.authorTr()) {
-			return data.authorOrig();
+		for (size_t i = 0; i < data.authorsNum(); ++i) {
+			if (author_tr == data.authorTr(i)) {
+				return data.authorOrig(i);
+			}
 		}
 	}
 	return QString();

@@ -18,7 +18,7 @@ public:
 
 	void setList(const std::set<QString>& list_of_strings);
 	void setValues(const QStringList& texts, bool add_one_if_empty = false);
-	QStringList values() const;
+	QStringList values(bool do_not_skip_empty = false) const;
 	bool isValid() const;
 	ComboEdit* comboEditAt(int index) const;
 

@@ -28,10 +28,10 @@ Books::DataList Books::DataConverter::conv(const Csv::Data& csv_data)
 		Data data;
 
 		if (CLMN_AUTHOR_TR < line_size) {
-			data.setAuthorTr(line[CLMN_AUTHOR_TR]);
+			data.setAuthorsTrFromString(line[CLMN_AUTHOR_TR], QStringLiteral("|"));
 		}
 		if (CLMN_AUTHOR_ORIG < line_size) {
-			data.setAuthorOrig(line[CLMN_AUTHOR_ORIG]);
+			data.setAuthorsOrigFromString(line[CLMN_AUTHOR_ORIG], QStringLiteral("|"));
 		}
 		if (CLMN_TITLE_TR < line_size) {
 			data.setTitleTr(line[CLMN_TITLE_TR]);
@@ -64,8 +64,8 @@ Csv::Data Books::DataConverter::conv(const DataList& data_list)
 	for (const auto& data : data_list) {
 		QStringList line(NUM_OF_COLUMNS);
 
-		line[CLMN_AUTHOR_TR]	= data.authorTr();
-		line[CLMN_AUTHOR_ORIG]	= data.authorOrig();
+		line[CLMN_AUTHOR_TR]	= data.authorsTrToString(QStringLiteral("|"));
+		line[CLMN_AUTHOR_ORIG]	= data.authorsOrigToString(QStringLiteral("|"));
 		line[CLMN_TITLE_TR]		= data.titleTr();
 		line[CLMN_TITLE_ORIG]	= data.titleOrig();
 		line[CLMN_GENRE]		= data.genre();

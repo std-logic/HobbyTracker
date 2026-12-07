@@ -71,7 +71,7 @@ void Books::WidgetDataList::showByGenres(const DataList& data_list)
 
 		for (const auto book : books) {
 			auto item_book = new Base::WidgetTreeItem(item_genre);
-			item_book->setText(CLMN_TITLE, book->autorAndTitle());
+			item_book->setText(CLMN_TITLE, book->authorsAndTitle());
 			item_book->setText(CLMN_YEAR, book->yearString());
 			item_book->setRating(CLMN_RATING, book->rating());
 			item_book->setHoveredToolTip(book->summaryString());
@@ -98,7 +98,7 @@ void Books::WidgetDataList::showByDecades(const DataList& data_list)
 
 		for (const auto book : books) {
 			auto item_book = new Base::WidgetTreeItem(item_decade);
-			item_book->setText(CLMN_TITLE, book->autorAndTitle());
+			item_book->setText(CLMN_TITLE, book->authorsAndTitle());
 			item_book->setText(CLMN_GENRE, book->genre());
 			item_book->setText(CLMN_YEAR, book->yearString());
 			item_book->setRating(CLMN_RATING, book->rating());
@@ -126,7 +126,7 @@ void Books::WidgetDataList::showByCenturies(const DataList& data_list)
 
 		for (const auto book : books) {
 			auto item_book = new Base::WidgetTreeItem(item_century);
-			item_book->setText(CLMN_TITLE, book->autorAndTitle());
+			item_book->setText(CLMN_TITLE, book->authorsAndTitle());
 			item_book->setText(CLMN_GENRE, book->genre());
 			item_book->setText(CLMN_YEAR, book->yearString());
 			item_book->setRating(CLMN_RATING, book->rating());
@@ -154,7 +154,7 @@ void Books::WidgetDataList::showByRatings(const DataList& data_list)
 
 		for (const auto book : books) {
 			auto item_book = new Base::WidgetTreeItem(item_rating);
-			item_book->setText(CLMN_TITLE, book->autorAndTitle());
+			item_book->setText(CLMN_TITLE, book->authorsAndTitle());
 			item_book->setText(CLMN_GENRE, book->genre());
 			item_book->setText(CLMN_YEAR, book->yearString());
 			item_book->setHoveredToolTip(book->summaryString());
@@ -173,7 +173,7 @@ void Books::WidgetDataList::showSimple(const DataList& data_list)
 
 	for (const auto& book : data_list) {
 		auto item_book = new Base::WidgetTreeItem(this);
-		item_book->setText(CLMN_TITLE, book.autorAndTitle());
+		item_book->setText(CLMN_TITLE, book.authorsAndTitle());
 		item_book->setText(CLMN_GENRE, book.genre());
 		item_book->setText(CLMN_YEAR, book.yearString());
 		item_book->setRating(CLMN_RATING, book.rating());
