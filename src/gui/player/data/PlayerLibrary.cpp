@@ -1,6 +1,56 @@
 #include "PlayerLibrary.h"
+#include "../common/PlayerCommon.h"
 
 #include <unordered_set>
+
+uint32_t Player::Library::playCount() const
+{
+	uint32_t sum = 0;
+	for (const auto& item : _artists) { sum += item.second.playCount(); }
+	return sum;
+}
+
+uint64_t Player::Library::size() const
+{
+	auto sum = uint64_t(0);
+	for (const auto& item : _artists) { sum += item.second.size(); }
+	return sum;
+}
+
+uint64_t Player::Library::time() const
+{
+	auto sum = uint64_t(0);
+	for (const auto& item : _artists) { sum += item.second.time(); }
+	return sum;
+}
+
+size_t Player::Library::artistsCount(bool expand_misc) const
+{
+	size_t sum = _artists.size();
+	if (expand_misc) {
+		for (const auto& [artist_title, artist] : _artists) {
+			if (artist_title == artist_title_misc) {
+				sum += artist.albumsCount() - 1;
+				break;
+			}
+		}
+	}
+	return sum;
+}
+
+size_t Player::Library::albumsCount() const
+{
+	size_t sum = 0;
+	for (const auto& item : _artists) { sum += item.second.albumsCount(); }
+	return sum;
+}
+
+size_t Player::Library::tracksCount() const
+{
+	size_t sum = 0;
+	for (const auto& item : _artists) { sum += item.second.tracksCount(); }
+	return sum;
+}
 
 std::vector<Player::Library::TopArtistsData> Player::Library::topArtists(int top_size) const
 {

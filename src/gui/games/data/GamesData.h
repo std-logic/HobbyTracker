@@ -56,19 +56,7 @@ public:
 	inline uint32_t rating() const
 	{ return _rating; }
 
-	QString summaryString() const
-	{
-		QString text;
-		text += _title;
-		text += "<br>";
-		text += Helper::htmlTableStart();
-		text += Helper::htmlTableRow(tr("Разработчик"), _developer);
-		text += Helper::htmlTableRow(tr("Жанр"), _genre);
-		text += Helper::htmlTableRow(tr("Год"), yearString());
-		text += Helper::htmlTableRow(tr("Оценка"), QString::number(_rating));
-		text += Helper::htmlTableEnd();
-		return text;
-	}
+	QString summaryString() const;
 
 	bool operator==(const Data& other) const noexcept = default;
 

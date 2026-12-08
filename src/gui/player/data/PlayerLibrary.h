@@ -1,7 +1,6 @@
 #pragma once
 
 #include "PlayerArtist.h"
-#include "../common/PlayerCommon.h"
 
 #include <common/Global.h>
 #include <common/Helper.h>
@@ -69,54 +68,15 @@ public:
 	QString yearString() const
 	{ return Helper::yearString(minYear(), maxYear()); }
 
-	uint32_t playCount() const
-	{
-		uint32_t sum = 0;
-		for (const auto& item : _artists) { sum += item.second.playCount(); }
-		return sum;
-	}
+	uint32_t playCount() const;
 
-	uint64_t size() const
-	{
-		auto sum = uint64_t(0);
-		for (const auto& item : _artists) { sum += item.second.size(); }
-		return sum;
-	}
+	uint64_t size() const;
 
-	uint64_t time() const
-	{
-		auto sum = uint64_t(0);
-		for (const auto& item : _artists) { sum += item.second.time(); }
-		return sum;
-	}
+	uint64_t time() const;
 
-	auto artistsCount(bool expand_misc = false) const
-	{
-		size_t sum = _artists.size();
-		if (expand_misc) {
-			for (const auto& [artist_title, artist] : _artists) {
-				if (artist_title == artist_title_misc) {
-					sum += artist.albumsCount() - 1;
-					break;
-				}
-			}
-		}
-		return sum;
-	}
-
-	auto albumsCount() const
-	{
-		size_t sum = 0;
-		for (const auto& item : _artists) { sum += item.second.albumsCount(); }
-		return sum;
-	}
-
-	auto tracksCount() const
-	{
-		size_t sum = 0;
-		for (const auto& item : _artists) { sum += item.second.tracksCount(); }
-		return sum;
-	}
+	size_t artistsCount(bool expand_misc = false) const;
+	size_t albumsCount() const;
+	size_t tracksCount() const;
 
 	using TopArtistsData = std::pair<const Artist*, uint32_t>;
 	std::vector<TopArtistsData> topArtists(int top_size) const;

@@ -73,9 +73,11 @@ SOURCES += \
 	src/gui/base/widgets/BaseWidgetSummary.cpp \
 	src/gui/base/widgets/BaseWidgetTree.cpp \
 	src/gui/base/widgets/BaseWidgetTreeItem.cpp \
+	src/gui/bike/data/BikeData.cpp \
 	src/gui/bike/data/BikeDataConverter.cpp \
 	src/gui/bike/data/BikeDataList.cpp \
 	src/gui/bike/data/BikeSettings.cpp \
+	src/gui/bike/data/BikeTrip.cpp \
 	src/gui/bike/data/BikeTripConverter.cpp \
 	src/gui/bike/data/BikeTripList.cpp \
 	src/gui/bike/widgets/BikeWidgetChart.cpp \
@@ -87,6 +89,7 @@ SOURCES += \
 	src/gui/bike/widgets/BikeWidgetSummary.cpp \
 	src/gui/bike/widgets/BikeWidgetTrip.cpp \
 	src/gui/bike/widgets/BikeWidgetTripList.cpp \
+	src/gui/books/data/BooksData.cpp \
 	src/gui/books/data/BooksDataConverter.cpp \
 	src/gui/books/data/BooksDataList.cpp \
 	src/gui/books/data/BooksSettings.cpp \
@@ -97,6 +100,7 @@ SOURCES += \
 	src/gui/books/widgets/BooksWidgetMain.cpp \
 	src/gui/books/widgets/BooksWidgetSettings.cpp \
 	src/gui/books/widgets/BooksWidgetSummary.cpp \
+	src/gui/coins/data/CoinsData.cpp \
 	src/gui/coins/data/CoinsDataConverter.cpp \
 	src/gui/coins/data/CoinsDataList.cpp \
 	src/gui/coins/data/CoinsSettings.cpp \
@@ -107,6 +111,7 @@ SOURCES += \
 	src/gui/coins/widgets/CoinsWidgetMain.cpp \
 	src/gui/coins/widgets/CoinsWidgetSettings.cpp \
 	src/gui/coins/widgets/CoinsWidgetSummary.cpp \
+	src/gui/concerts/data/ConcertsData.cpp \
 	src/gui/concerts/data/ConcertsDataConverter.cpp \
 	src/gui/concerts/data/ConcertsDataList.cpp \
 	src/gui/concerts/data/ConcertsSettings.cpp \
@@ -117,6 +122,7 @@ SOURCES += \
 	src/gui/concerts/widgets/ConcertsWidgetMain.cpp \
 	src/gui/concerts/widgets/ConcertsWidgetSettings.cpp \
 	src/gui/concerts/widgets/ConcertsWidgetSummary.cpp \
+	src/gui/flights/data/FlightsData.cpp \
 	src/gui/flights/data/FlightsDataConverter.cpp \
 	src/gui/flights/data/FlightsDataList.cpp \
 	src/gui/flights/data/FlightsSettings.cpp \
@@ -127,6 +133,7 @@ SOURCES += \
 	src/gui/flights/widgets/FlightsWidgetMain.cpp \
 	src/gui/flights/widgets/FlightsWidgetSettings.cpp \
 	src/gui/flights/widgets/FlightsWidgetSummary.cpp \
+	src/gui/games/data/GamesData.cpp \
 	src/gui/games/data/GamesDataConverter.cpp \
 	src/gui/games/data/GamesDataList.cpp \
 	src/gui/games/data/GamesSettings.cpp \
@@ -137,6 +144,7 @@ SOURCES += \
 	src/gui/games/widgets/GamesWidgetMain.cpp \
 	src/gui/games/widgets/GamesWidgetSettings.cpp \
 	src/gui/games/widgets/GamesWidgetSummary.cpp \
+	src/gui/movies/data/MoviesData.cpp \
 	src/gui/movies/data/MoviesDataConverter.cpp \
 	src/gui/movies/data/MoviesDataList.cpp \
 	src/gui/movies/data/MoviesFavoritesConverter.cpp \
@@ -148,6 +156,7 @@ SOURCES += \
 	src/gui/movies/widgets/MoviesWidgetMain.cpp \
 	src/gui/movies/widgets/MoviesWidgetSettings.cpp \
 	src/gui/movies/widgets/MoviesWidgetSummary.cpp \
+	src/gui/music/data/MusicData.cpp \
 	src/gui/music/data/MusicDataConverter.cpp \
 	src/gui/music/data/MusicDataList.cpp \
 	src/gui/music/data/MusicSettings.cpp \
@@ -158,8 +167,11 @@ SOURCES += \
 	src/gui/music/widgets/MusicWidgetMain.cpp \
 	src/gui/music/widgets/MusicWidgetSettings.cpp \
 	src/gui/music/widgets/MusicWidgetSummary.cpp \
+	src/gui/player/data/PlayerAlbum.cpp \
+	src/gui/player/data/PlayerArtist.cpp \
 	src/gui/player/data/PlayerLibrary.cpp \
 	src/gui/player/data/PlayerSettings.cpp \
+	src/gui/player/data/PlayerTrack.cpp \
 	src/gui/player/storage/PlayerStorage.cpp \
 	src/gui/player/storage/PlayerXmlParser.cpp \
 	src/gui/player/widgets/PlayerWidgetChart.cpp \
@@ -168,6 +180,7 @@ SOURCES += \
 	src/gui/player/widgets/PlayerWidgetMain.cpp \
 	src/gui/player/widgets/PlayerWidgetSettings.cpp \
 	src/gui/player/widgets/PlayerWidgetSummary.cpp \
+	src/gui/trekking/data/TrekkingData.cpp \
 	src/gui/trekking/data/TrekkingDataConverter.cpp \
 	src/gui/trekking/data/TrekkingDataList.cpp \
 	src/gui/trekking/data/TrekkingSettings.cpp \

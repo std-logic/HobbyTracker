@@ -105,20 +105,11 @@ public:
 	{ _time = time; }
 	inline uint32_t time() const
 	{ return _time; }
-	QString timeString() const
-	{
-		return	(_time < 60) ?
-				tr("%1 мин").arg(_time) :
-				tr("%1 ч %2 мин").arg(_time / 60).arg(_time % 60);
-	}
+	QString timeString() const;
 
 	inline void setYear(uint32_t year_start, uint32_t year_end = Global::undefined_value)
 	{ _year_start = year_start;  _year_end = year_end;}
-	void setYearFromString(const QString& str)
-	{
-		_year_start = (str.size() >= 4) ? str.first(4).toUInt() : Global::undefined_value;
-		_year_end = (str.size() == 9) ? str.last(4).toUInt() : Global::undefined_value;
-	}
+	void setYearFromString(const QString& str);
 	inline uint32_t year() const
 	{ return _year_start; }
 	inline uint32_t yearStart() const
@@ -138,31 +129,7 @@ public:
 	inline bool isFavorite() const
 	{ return _favorite; }
 
-	QString summaryString() const
-	{
-		QString text;
-		text += Helper::fullTrAndOrigString(_title_tr, _title_orig, true);
-		text += "<br>";
-		text += Helper::htmlTableStart();
-		text += Helper::htmlTableRow(tr("Тип"), _kind);
-		text += Helper::htmlTableRow(tr("Жанр"), genresToString());
-		text += Helper::htmlTableRow(tr("Страна"), countriesToString());
-		if (!_directors.isEmpty()) {
-			text += Helper::htmlTableRow(tr("Режиссёр"), directorsToString());
-		}
-		if (!_writers.isEmpty()) {
-			text += Helper::htmlTableRow(tr("Сценарист"), writersToString());
-		}
-		if (!_actors.isEmpty()) {
-			text += Helper::htmlTableRow(tr("Актёры"),
-					Helper::stringListToStringWithBreaks(_actors, ", ", 5));
-		}
-		text += Helper::htmlTableRow(tr("Длительность"), timeString());
-		text += Helper::htmlTableRow(tr("Год"), yearString());
-		text += Helper::htmlTableRow(tr("Оценка"), QString::number(_rating));
-		text += Helper::htmlTableEnd();
-		return text;
-	}
+	QString summaryString() const;
 
 	bool operator==(const Data& other) const noexcept = default;
 

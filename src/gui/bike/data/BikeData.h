@@ -37,16 +37,7 @@ public:
 	inline uint32_t dist() const
 	{ return _dist; }
 
-	QString summaryString() const
-	{
-		QString text;
-		text += Helper::htmlTableStart();
-		text += Helper::htmlTableRow(tr("Год"), yearString());
-		text += Helper::htmlTableRow(tr("Время"), tr("%1 ч").arg(_time));
-		text += Helper::htmlTableRow(tr("Расстояние"), tr("%1 км").arg(_dist));
-		text += Helper::htmlTableEnd();
-		return text;
-	}
+	QString summaryString() const;
 
 	bool operator==(const Data& other) const noexcept = default;
 
