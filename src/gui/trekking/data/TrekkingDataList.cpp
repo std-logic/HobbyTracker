@@ -10,7 +10,7 @@ Trekking::DataList::Summary Trekking::DataList::summary() const
 		sum.total_dist += data.dist();
 		sum.total_time += data.time();
 		sum.highest_peak = std::max(sum.highest_peak, data.peak());
-		auto countries = data.countries();
+		const auto countries = data.countries();
 		for (const auto& country : countries) { sum.list_of_countries.insert(country); }
 	}
 	sum.tracks_num = _data_list.size();
@@ -50,7 +50,7 @@ Trekking::DataList::Sublists2ByStrings Trekking::DataList::tracksByRegions() con
 {
 	Sublists2ByStrings list;
 	for (const auto& data : _data_list) {
-		auto countries = data.countries();
+		const auto countries = data.countries();
 		for (const auto& country : countries) {
 			auto region = Regions::region(country);
 			list[region][country].push_back(&data);
@@ -63,7 +63,7 @@ Trekking::DataList::NumbersByStringsVec Trekking::DataList::numbersByRegions(siz
 {
 	NumbersByStrings list;
 	for (const auto& data : _data_list) {
-		auto countries = data.countries();
+		const auto countries = data.countries();
 		std::set<QString> unique_regions;
 		for (const auto& country : countries) {
 			auto region = Regions::region(country);

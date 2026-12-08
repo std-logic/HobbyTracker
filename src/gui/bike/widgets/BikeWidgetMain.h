@@ -37,20 +37,20 @@ private:
 
 private slots:
 	void showSettings();
-	void saveSettings(const Settings& settings);
+	void saveSettings(const Bike::Settings& settings);
 	void readCsvData(const Csv::Settings& csv_settings);
 	void saveCsvData();
 
 	void addData();
 	void editData(const QString& id);
 	void showData(size_t index);
-	void saveData(size_t index, const Data& data);
+	void saveData(size_t index, const Bike::Data& data);
 	void deleteData(const QString& id);
 
 	void addTrip();
 	void editTrip(const QString& id);
 	void showTrip(size_t index);
-	void saveTrip(size_t index, const Trip& trip);
+	void saveTrip(size_t index, const Bike::Trip& trip);
 	void deleteTrip(const QString& id);
 
 	void updateAll();

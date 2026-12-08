@@ -140,7 +140,7 @@ public:
 	{
 		SublistsByStrings list;
 		for (const auto& data : _data_list) {
-			auto str_list = (data.*method)();
+			const auto str_list = (data.*method)();
 			for (const auto& str : str_list) {
 				list[str].push_back(&data);
 			}
@@ -154,7 +154,7 @@ public:
 	{
 		SublistsByStrings list;
 		for (const auto& data : _data_list) {
-			auto str_list = (data.*method)();
+			const auto str_list = (data.*method)();
 			std::set<QString> unique_strs;
 			for (const auto& str : str_list) {
 				auto synonym_for_str = synonyms.contains(str) ? synonyms.at(str) : str;
@@ -174,7 +174,7 @@ public:
 		SublistsByStrings list;
 		for (const auto& data : _data_list) {
 			if (condition_on && !(data.*condition)()) { continue; }
-			auto str_list = (data.*method)();
+			const auto str_list = (data.*method)();
 			for (const auto& str : str_list) {
 				list[str].push_back(&data);
 			}
@@ -190,7 +190,7 @@ public:
 		SublistsByStrings list;
 		for (const auto& data : _data_list) {
 			if (condition_on && !(data.*condition)()) { continue; }
-			auto str_list = (data.*method)();
+			const auto str_list = (data.*method)();
 			std::set<QString> unique_strs;
 			for (const auto& str : str_list) {
 				auto synonym_for_str = synonyms.contains(str) ? synonyms.at(str) : str;
@@ -264,7 +264,7 @@ public:
 	{
 		ListOfStrings list;
 		for (const auto& data : _data_list) {
-			auto str_list = (data.*method)();
+			const auto str_list = (data.*method)();
 			for (const auto& str : str_list) {
 				list.insert(str);
 			}
@@ -327,7 +327,7 @@ public:
 	{
 		NumbersByStrings list;
 		for (const auto& data : _data_list) {
-			auto str_list = (data.*method)();
+			const auto str_list = (data.*method)();
 			for (const auto& str : str_list) {
 				++list[str];
 			}
@@ -341,7 +341,7 @@ public:
 	{
 		NumbersByStrings list;
 		for (const auto& data : _data_list) {
-			auto str_list = (data.*method)();
+			const auto str_list = (data.*method)();
 			std::set<QString> unique_strs;
 			for (const auto& str : str_list) {
 				auto synonym_for_str = synonyms.contains(str) ? synonyms.at(str) : str;
@@ -361,7 +361,7 @@ public:
 		NumbersByStrings list;
 		for (const auto& data : _data_list) {
 			if (condition_on && !(data.*condition)()) { continue; }
-			auto str_list = (data.*method)();
+			const auto str_list = (data.*method)();
 			for (const auto& str : str_list) {
 				++list[str];
 			}
@@ -377,7 +377,7 @@ public:
 		NumbersByStrings list;
 		for (const auto& data : _data_list) {
 			if (condition_on && !(data.*condition)()) { continue; }
-			auto str_list = (data.*method)();
+			const auto str_list = (data.*method)();
 			std::set<QString> unique_strs;
 			for (const auto& str : str_list) {
 				auto synonym_for_str = synonyms.contains(str) ? synonyms.at(str) : str;

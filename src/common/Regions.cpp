@@ -141,7 +141,7 @@ QString Regions::progress(const QString& region,
 
 	text += Helper::htmlTableEnd();
 
-	auto missing_countries = missingCountries(region, present_countries);
+	const auto missing_countries = missingCountries(region, present_countries);
 	if (!missing_countries.isEmpty()) {
 		text += "<br><br>";
 		text += Helper::htmlColorGray(tr("Остались:"));

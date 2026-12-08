@@ -18,7 +18,7 @@ public:
 	~WidgetSettings() = default;
 
 signals:
-	void saveSettings(const Settings& settings);
+	void saveSettings(const Player::Settings& settings);
 
 private:
 	void initWidgets();

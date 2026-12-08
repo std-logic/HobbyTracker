@@ -40,7 +40,7 @@ signals:
 	void widgetMoved(int from, int to);
 
 protected slots:
-	void addWidget(FlowItem* widget);
+	void addWidget(Base::FlowItem* widget);
 	void delWidget(QWidget* widget);
 	void delWidgetAt(int index);
 	void moveWidget(int from, int to);

@@ -21,7 +21,7 @@ public:
 
 signals:
 	void readCsvData(const Csv::Settings& csv_settings);
-	void saveSettings(const Settings& settings);
+	void saveSettings(const Music::Settings& settings);
 
 private:
 	void initWidgets();

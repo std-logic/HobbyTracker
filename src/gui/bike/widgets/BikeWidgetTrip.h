@@ -25,7 +25,7 @@ public:
 	~WidgetTrip() = default;
 
 signals:
-	void saveData(size_t index, const Trip& data);
+	void saveData(size_t index, const Bike::Trip& data);
 
 private:
 	void initData();

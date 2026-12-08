@@ -7,7 +7,7 @@ Concerts::DataList::Summary Concerts::DataList::summary() const
 	Summary sum;
 	std::unordered_set<QString> list_of_artists, list_of_cities, list_of_places;
 	for (const auto& data : _data_list) {
-		auto artists = data.artists();
+		const auto artists = data.artists();
 		for (const auto& artist : artists) { list_of_artists.insert(artist); }
 		sum.list_of_countries.insert(data.country());
 		list_of_cities.insert(data.city());

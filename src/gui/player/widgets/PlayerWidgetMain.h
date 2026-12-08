@@ -48,7 +48,7 @@ private slots:
 	void clearAll();
 
 	void showSettings();
-	void saveSettings(const Settings& settings);
+	void saveSettings(const Player::Settings& settings);
 
 	void updateAll();
 	void updateSummary();

@@ -22,7 +22,7 @@ Base::ExtraList::Synonyms Base::ExtraList::getSynonyms(const QString& group) con
 	Synonyms synonyms;
 	for (const auto& extra : _data_list) {
 		if (extra.group() == group) {
-			auto names = extra.title().split(", ", Qt::SkipEmptyParts);
+			const auto names = extra.title().split(", ", Qt::SkipEmptyParts);
 			for (const auto& name : names) {
 				synonyms[name] = extra.notes();
 			}

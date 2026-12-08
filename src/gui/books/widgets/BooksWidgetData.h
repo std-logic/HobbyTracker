@@ -24,7 +24,7 @@ public:
 	~WidgetData() = default;
 
 signals:
-	void saveData(size_t index, const Data& data);
+	void saveData(size_t index, const Books::Data& data);
 
 private:
 	void initData();

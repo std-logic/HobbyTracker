@@ -6,7 +6,7 @@ Bike::TripList::Summary Bike::TripList::summary() const
 	for (const auto& data : _data_list) {
 		sum.total_dist += data.dist();
 		sum.total_time += data.time();
-		auto countries = data.countries();
+		const auto countries = data.countries();
 		for (const auto& country : countries) { sum.list_of_countries.insert(country); }
 	}
 	sum.trips_num = _data_list.size();

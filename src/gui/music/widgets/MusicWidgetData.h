@@ -23,7 +23,7 @@ public:
 	~WidgetData() = default;
 
 signals:
-	void saveData(size_t index, const Data& data);
+	void saveData(size_t index, const Music::Data& data);
 
 private:
 	void initData();
