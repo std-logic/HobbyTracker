@@ -65,6 +65,17 @@ public:
 	}
 	inline QString author(size_t index) const
 	{ return Helper::fullTrAndOrigString(_authors_tr[index], _authors_orig[index]); }
+	inline QString coauthors(const QString& one_of_authors) const
+	{
+		QString res;
+		for (size_t i = 0; i < authorsNum(); ++i) {
+			if (one_of_authors != author(i)) {
+				if (!res.isEmpty()) { res += ", "; }
+				res += _authors_tr[i];
+			}
+		}
+		return res;
+	}
 
 	template<typename T>
 	inline void setTitleTr(T&& title_tr)

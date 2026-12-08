@@ -43,7 +43,12 @@ void Books::WidgetDataList::showByAuthors(const DataList& data_list)
 
 		for (const auto book : books) {
 			auto item_book = new Base::WidgetTreeItem(item_author);
-			item_book->setText(CLMN_TITLE, book->title());
+			if (book->authorsNum() == 1) {
+				item_book->setText(CLMN_TITLE, book->title());
+			} else {
+				item_book->setText(CLMN_TITLE, book->title() +
+						tr(" • совместно с ") + book->coauthors(author));
+			}
 			item_book->setText(CLMN_GENRE, book->genre());
 			item_book->setText(CLMN_YEAR, book->yearString());
 			item_book->setRating(CLMN_RATING, book->rating());
@@ -57,7 +62,7 @@ void Books::WidgetDataList::showByGenres(const DataList& data_list)
 {
 	enum Columns {CLMN_TITLE, CLMN_COUNT, CLMN_YEAR, CLMN_RATING};
 	setSearchColumns({CLMN_TITLE});
-	initColumns({tr("Жанр / Название"), tr("К-во"), tr("Год"), tr("Оценка")},
+	initColumns({tr("Жанр / Автор - Название"), tr("К-во"), tr("Год"), tr("Оценка")},
 				{WIDTH_TITLE, WIDTH_COUNT, WIDTH_YEAR, WIDTH_RATING});
 	initSorting(CLMN_TITLE);
 
@@ -84,7 +89,7 @@ void Books::WidgetDataList::showByDecades(const DataList& data_list)
 {
 	enum Columns {CLMN_TITLE, CLMN_COUNT, CLMN_GENRE, CLMN_YEAR, CLMN_RATING};
 	setSearchColumns({CLMN_TITLE, CLMN_GENRE});
-	initColumns({tr("Десятилетие / Название"), tr("К-во"), tr("Жанр"), tr("Год"), tr("Оценка")},
+	initColumns({tr("Десятилетие / Автор - Название"), tr("К-во"), tr("Жанр"), tr("Год"), tr("Оценка")},
 				{WIDTH_TITLE, WIDTH_COUNT, WIDTH_GENRE, WIDTH_YEAR, WIDTH_RATING});
 	initSorting(CLMN_TITLE);
 
@@ -112,7 +117,7 @@ void Books::WidgetDataList::showByCenturies(const DataList& data_list)
 {
 	enum Columns {CLMN_TITLE, CLMN_COUNT, CLMN_GENRE, CLMN_YEAR, CLMN_RATING};
 	setSearchColumns({CLMN_TITLE, CLMN_GENRE});
-	initColumns({tr("Столетие / Название"), tr("К-во"), tr("Жанр"), tr("Год"), tr("Оценка")},
+	initColumns({tr("Столетие / Автор - Название"), tr("К-во"), tr("Жанр"), tr("Год"), tr("Оценка")},
 				{WIDTH_TITLE, WIDTH_COUNT, WIDTH_GENRE, WIDTH_YEAR, WIDTH_RATING});
 	initSorting(CLMN_TITLE);
 
@@ -140,7 +145,7 @@ void Books::WidgetDataList::showByRatings(const DataList& data_list)
 {
 	enum Columns {CLMN_TITLE, CLMN_COUNT, CLMN_GENRE, CLMN_YEAR};
 	setSearchColumns({CLMN_TITLE, CLMN_GENRE});
-	initColumns({tr("Оценка / Название"), tr("К-во"), tr("Жанр"), tr("Год")},
+	initColumns({tr("Оценка / Автор - Название"), tr("К-во"), tr("Жанр"), tr("Год")},
 				{WIDTH_TITLE, WIDTH_COUNT, WIDTH_GENRE, WIDTH_YEAR});
 	initSorting(CLMN_TITLE);
 
@@ -167,7 +172,7 @@ void Books::WidgetDataList::showSimple(const DataList& data_list)
 {
 	enum Columns {CLMN_TITLE, CLMN_GENRE, CLMN_YEAR, CLMN_RATING};
 	setSearchColumns({CLMN_TITLE, CLMN_GENRE});
-	initColumns({tr("Название"), tr("Жанр"), tr("Год"), tr("Оценка")},
+	initColumns({tr("Автор - Название"), tr("Жанр"), tr("Год"), tr("Оценка")},
 				{WIDTH_TITLE, WIDTH_GENRE, WIDTH_YEAR, WIDTH_RATING});
 	initSorting(CLMN_TITLE);
 
