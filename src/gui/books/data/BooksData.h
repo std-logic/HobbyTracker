@@ -88,6 +88,20 @@ public:
 	inline QString genre() const
 	{ return _genre; }
 
+	template<typename T>
+	inline void setTags(T&& tags)
+	{ _tags = std::forward<T>(tags); }
+	inline void setTagsFromString(const QString& str, const QString& delimiter = ", ")
+	{ _tags = str.split(delimiter, Qt::SkipEmptyParts); }
+	inline QStringList tags() const
+	{ return _tags; }
+	inline size_t tagsNum() const
+	{ return _tags.size(); }
+	inline QString tag(size_t index) const
+	{ return _tags[index]; }
+	inline QString tagsToString(const QString& delimiter = ", ") const
+	{ return _tags.join(delimiter); }
+
 	inline void setYear(uint32_t year)
 	{ _year = year; }
 	inline uint32_t year() const
@@ -110,6 +124,7 @@ private:
 	QString _title_tr;
 	QString _title_orig;
 	QString _genre;
+	QStringList _tags;
 	uint32_t _year = Global::undefined_value;
 	uint32_t _rating = Global::undefined_value;
 };

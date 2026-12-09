@@ -7,6 +7,7 @@ enum class DataListViewModes
 {
 	ByAuthors,
 	ByGenres,
+	ByTags,
 	ByDecades,
 	ByCenturies,
 	ByRatings,
@@ -17,6 +18,7 @@ enum class ChartViewModes
 {
 	ByAuthors,
 	ByGenres,
+	ByTags,
 	ByDecades,
 	ByCenturies,
 	ByRatings,

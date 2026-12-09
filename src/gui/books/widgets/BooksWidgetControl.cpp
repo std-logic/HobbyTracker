@@ -26,6 +26,7 @@ void Books::WidgetControl::initWidgets()
 		addComboBox(_combo_data_list_view_mode, &WidgetControl::setDataListViewMode, {
 				{tr("По авторам"), static_cast<int>(DataListViewModes::ByAuthors)},
 				{tr("По жанрам"), static_cast<int>(DataListViewModes::ByGenres)},
+				{tr("По тегам"), static_cast<int>(DataListViewModes::ByTags)},
 				{tr("По десятилетиям"), static_cast<int>(DataListViewModes::ByDecades)},
 				{tr("По столетиям"), static_cast<int>(DataListViewModes::ByCenturies)},
 				{tr("По оценкам"), static_cast<int>(DataListViewModes::ByRatings)},
@@ -62,6 +63,7 @@ void Books::WidgetControl::initWidgets()
 		addComboBox(_combo_chart_view_mode, &WidgetControl::setChartViewMode, {
 				{tr("По авторам"), static_cast<int>(ChartViewModes::ByAuthors)},
 				{tr("По жанрам"), static_cast<int>(ChartViewModes::ByGenres)},
+				{tr("По тегам"), static_cast<int>(ChartViewModes::ByTags)},
 				{tr("По десятилетиям"), static_cast<int>(ChartViewModes::ByDecades)},
 				{tr("По столетиям"), static_cast<int>(ChartViewModes::ByCenturies)},
 				{tr("По оценкам"), static_cast<int>(ChartViewModes::ByRatings)},

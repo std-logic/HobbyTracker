@@ -44,6 +44,7 @@ private:
 	QLineEdit* _edit_title_tr = nullptr;
 	QLineEdit* _edit_title_orig = nullptr;
 	Base::ComboEdit* _combo_genre = nullptr;
+	Base::FlowWithComboEdit* _flow_tags = nullptr;
 	QLineEdit* _edit_year = nullptr;
 	Base::WidgetRating* _widget_rating = nullptr;
 

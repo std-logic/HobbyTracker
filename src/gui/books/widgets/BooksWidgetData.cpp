@@ -52,6 +52,9 @@ void Books::WidgetData::initWidgets()
 
 	add(tr("Жанр:"), _combo_genre);
 
+	add(tr("Теги:"), _flow_tags);
+	_flow_tags->setFixedItemWidth(250);
+
 	add(tr("Год:"), _edit_year);
 	_edit_year->setValidator(new QIntValidator(1, 2100, _edit_year));
 
@@ -71,6 +74,9 @@ void Books::WidgetData::copyDataToGui()
 	_edit_title_orig->setText(_data.titleOrig());
 
 	_combo_genre->setTextAndList(_data.genre(), _data_list.listOfGenres());
+
+	_flow_tags->setList(_data_list.listOfTags());
+	_flow_tags->setValues(_data.tags());
 
 	_edit_year->setText(_data.yearString());
 
@@ -100,6 +106,8 @@ bool Books::WidgetData::copyGuiToData()
 		return false;
 	}
 	_data.setGenre(_combo_genre->currentText());
+
+	_data.setTags(_flow_tags->values());
 
 	if (!_edit_year->hasAcceptableInput()) {
 		emit showMessage(tr("Не введён год!"));

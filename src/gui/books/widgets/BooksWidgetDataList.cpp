@@ -16,6 +16,7 @@ void Books::WidgetDataList::update(const DataList& data_list)
 	switch (static_cast<DataListViewModes>(_view_mode)) {
 		case DataListViewModes::ByAuthors:		showByAuthors(data_list);		break;
 		case DataListViewModes::ByGenres:		showByGenres(data_list);		break;
+		case DataListViewModes::ByTags:			showByTags(data_list);			break;
 		case DataListViewModes::ByDecades:		showByDecades(data_list);		break;
 		case DataListViewModes::ByCenturies:	showByCenturies(data_list);		break;
 		case DataListViewModes::ByRatings:		showByRatings(data_list);		break;
@@ -77,6 +78,34 @@ void Books::WidgetDataList::showByGenres(const DataList& data_list)
 		for (const auto book : books) {
 			auto item_book = new Base::WidgetTreeItem(item_genre);
 			item_book->setText(CLMN_TITLE, book->authorsAndTitle());
+			item_book->setText(CLMN_YEAR, book->yearString());
+			item_book->setRating(CLMN_RATING, book->rating());
+			item_book->setHoveredToolTip(book->summaryString());
+			item_book->setId(book->id());
+		}
+	}
+}
+
+void Books::WidgetDataList::showByTags(const DataList& data_list)
+{
+	enum Columns {CLMN_TITLE, CLMN_COUNT, CLMN_GENRE, CLMN_YEAR, CLMN_RATING};
+	setSearchColumns({CLMN_TITLE, CLMN_GENRE});
+	initColumns({tr("Тег / Автор - Название"), tr("К-во"), tr("Жанр"), tr("Год"), tr("Оценка")},
+				{WIDTH_TITLE, WIDTH_COUNT, WIDTH_GENRE, WIDTH_YEAR, WIDTH_RATING});
+	initSorting(CLMN_TITLE);
+
+	auto books_by_tags = data_list.booksByTags();
+
+	for (const auto& [tag, books] : books_by_tags) {
+		auto item_tag = new Base::WidgetTreeItem(this, Global::Colors::tree_level_1);
+		item_tag->setText(CLMN_TITLE, tag);
+		item_tag->setNumb(CLMN_COUNT, books.size());
+		item_tag->setText(CLMN_YEAR, Helper::yearString(books));
+
+		for (const auto book : books) {
+			auto item_book = new Base::WidgetTreeItem(item_tag);
+			item_book->setText(CLMN_TITLE, book->authorsAndTitle());
+			item_book->setText(CLMN_GENRE, book->genre());
 			item_book->setText(CLMN_YEAR, book->yearString());
 			item_book->setRating(CLMN_RATING, book->rating());
 			item_book->setHoveredToolTip(book->summaryString());

@@ -5,18 +5,22 @@
 Books::DataList::Summary Books::DataList::summary() const
 {
 	Summary sum;
-	std::unordered_set<QString> list_of_authors, list_of_genres;
+	std::unordered_set<QString> list_of_authors, list_of_genres, list_of_tags;
 	for (const auto& data : _data_list) {
 		for (size_t i = 0; i < data.authorsNum(); ++i) {
 			list_of_authors.insert(data.author(i));
 		}
 		list_of_genres.insert(data.genre());
+		for (size_t i = 0; i < data.tagsNum(); ++i) {
+			list_of_tags.insert(data.tag(i));
+		}
 		Helper::checkMinMax(data.year(), &sum.min_year, &sum.max_year);
 		sum.rating += data.rating();
 	}
 	sum.authors_num = list_of_authors.size();
 	sum.books_num = _data_list.size();
 	sum.genres_num = list_of_genres.size();
+	sum.tags_num = list_of_tags.size();
 	if (sum.books_num) { sum.rating /= sum.books_num; }
 	return sum;
 }
@@ -73,6 +77,21 @@ Books::DataList::NumbersByStringsVec Books::DataList::numbersByGenres(size_t max
 Books::DataList::ListOfStrings Books::DataList::listOfGenres() const
 {
 	return listOfStrings(&Data::genre);
+}
+
+Books::DataList::SublistsByStrings Books::DataList::booksByTags() const
+{
+	return sublistsByStrings(&Data::tags);
+}
+
+Books::DataList::NumbersByStringsVec Books::DataList::numbersByTags(size_t max_num) const
+{
+	return sortedVec(numbersByStrings(&Data::tags), max_num);
+}
+
+Books::DataList::ListOfStrings Books::DataList::listOfTags() const
+{
+	return listOfStrings(&Data::tags);
 }
 
 Books::DataList::SublistsByStrings Books::DataList::booksByYears(uint32_t step) const

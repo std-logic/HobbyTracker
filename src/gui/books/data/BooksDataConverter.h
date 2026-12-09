@@ -34,6 +34,7 @@ private:
 		CLMN_GENRE,
 		CLMN_YEAR,
 		CLMN_RATING,
+		CLMN_TAGS,
 		NUM_OF_COLUMNS
 	};
 };

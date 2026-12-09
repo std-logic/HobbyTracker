@@ -13,6 +13,7 @@ void Books::WidgetChart::update(const DataList& data_list)
 	switch (static_cast<ChartViewModes>(_view_mode)) {
 		case ChartViewModes::ByAuthors:		showByAuthors(data_list);		break;
 		case ChartViewModes::ByGenres:		showByGenres(data_list);		break;
+		case ChartViewModes::ByTags:		showByTags(data_list);			break;
 		case ChartViewModes::ByDecades:		showByDecades(data_list);		break;
 		case ChartViewModes::ByCenturies:	showByCenturies(data_list);		break;
 		case ChartViewModes::ByRatings:		showByRatings(data_list);		break;
@@ -30,6 +31,12 @@ void Books::WidgetChart::showByGenres(const DataList& data_list)
 {
 	chart()->setTitle(tr("Распределение по жанрам"));
 	updateBars(data_list.numbersByGenres(10));
+}
+
+void Books::WidgetChart::showByTags(const DataList& data_list)
+{
+	chart()->setTitle(tr("Распределение по тегам"));
+	updateBars(data_list.numbersByTags(10));
 }
 
 void Books::WidgetChart::showByDecades(const DataList& data_list)

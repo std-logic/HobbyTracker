@@ -57,6 +57,9 @@ QString Books::Data::summaryString() const
 	text += "<br>";
 	text += Helper::htmlTableStart();
 	text += Helper::htmlTableRow(tr("Жанр"), _genre);
+	if (!_tags.isEmpty()) {
+		text += Helper::htmlTableRow(tr("Теги"), tagsToString(QStringLiteral(" • ")));
+	}
 	text += Helper::htmlTableRow(tr("Год"), yearString());
 	text += Helper::htmlTableRow(tr("Оценка"), QString::number(_rating));
 	text += Helper::htmlTableEnd();

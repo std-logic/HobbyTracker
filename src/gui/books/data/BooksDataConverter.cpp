@@ -7,13 +7,14 @@ QStringList Books::DataConverter::getDefaultCsvHeader()
 {
 	QStringList header(NUM_OF_COLUMNS);
 
-	header[CLMN_AUTHOR_TR]		= tr("Автор (пер.)");
+	header[CLMN_AUTHOR_TR]		= tr("Автор");
 	header[CLMN_AUTHOR_ORIG]	= tr("Автор (ориг.)");
-	header[CLMN_TITLE_TR]		= tr("Произведение (пер.)");
-	header[CLMN_TITLE_ORIG]		= tr("Произведение (ориг.)");
+	header[CLMN_TITLE_TR]		= tr("Название");
+	header[CLMN_TITLE_ORIG]		= tr("Название (ориг.)");
 	header[CLMN_GENRE]			= tr("Жанр");
 	header[CLMN_YEAR]			= tr("Год");
 	header[CLMN_RATING]			= tr("Оценка");
+	header[CLMN_TAGS]			= tr("Теги");
 
 	return header;
 }
@@ -50,6 +51,9 @@ Books::DataList Books::DataConverter::conv(const Csv::Data& csv_data)
 			auto rating = line[CLMN_RATING].toUInt(&conv_ok);
 			if (conv_ok) { data.setRating(rating); }
 		}
+		if (CLMN_TAGS < line_size) {
+			data.setTagsFromString(line[CLMN_TAGS], QStringLiteral("|"));
+		}
 
 		data_list.add(data);
 	}
@@ -71,6 +75,7 @@ Csv::Data Books::DataConverter::conv(const DataList& data_list)
 		line[CLMN_GENRE]		= data.genre();
 		line[CLMN_YEAR]			= QString::number(data.year());
 		line[CLMN_RATING]		= QString::number(data.rating());
+		line[CLMN_TAGS]			= data.tagsToString(QStringLiteral("|"));
 
 		csv_data.push_back(line);
 	}

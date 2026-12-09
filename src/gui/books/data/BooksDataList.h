@@ -17,6 +17,7 @@ public:
 		int authors_num = 0;
 		int books_num = 0;
 		int genres_num = 0;
+		int tags_num = 0;
 		uint32_t min_year = Global::undefined_value;
 		uint32_t max_year = Global::undefined_value;
 		double rating = 0.;
@@ -34,6 +35,10 @@ public:
 	SublistsByStrings booksByGenres() const;
 	NumbersByStringsVec numbersByGenres(size_t max_num) const;
 	ListOfStrings listOfGenres() const;
+
+	SublistsByStrings booksByTags() const;
+	NumbersByStringsVec numbersByTags(size_t max_num) const;
+	ListOfStrings listOfTags() const;
 
 	SublistsByStrings booksByYears(uint32_t step = 1) const;
 	NumbersByStrings numbersByYears(uint32_t step = 1,
