@@ -53,7 +53,7 @@ void Base::WidgetTreeItem::setCountry(int column, const QString& country)
 		setText(column, country);
 	} else {
 		setText(column, country + "*");
-		setHoveredToolTip(data.comment.replace(": ", ":<br>"));
+		setHoveredToolTip(data.comment.replace(QStringLiteral(": "), QStringLiteral(":<br>")));
 	}
 	if (!data.icon.isNull()) {
 		setIcon(column, data.icon);

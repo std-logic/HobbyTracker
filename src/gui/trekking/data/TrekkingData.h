@@ -71,7 +71,10 @@ public:
 
 	template<typename T>
 	inline void setPlaces(T&& places)
-	{ _places = std::forward<T>(places); }
+	{
+		_places = std::forward<T>(places);
+		_places.replace(QStringLiteral(" - "), QStringLiteral(" → "));
+	}
 	inline QString places() const
 	{ return _places; }
 

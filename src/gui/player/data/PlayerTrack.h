@@ -81,7 +81,10 @@ public:
 
 	template<typename T>
 	inline void setComments(T&& comments)
-	{ _comments = std::forward<T>(comments); _comments.replace("\n", "<br>"); }
+	{
+		_comments = std::forward<T>(comments);
+		_comments.replace(QStringLiteral("\n"), QStringLiteral("<br>"));
+	}
 	inline QString comments() const
 	{ return _comments; }
 
