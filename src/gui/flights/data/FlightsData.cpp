@@ -59,7 +59,7 @@ QString Flights::Data::flightReversedToString(size_t index, const QString& delim
 	return str;
 }
 
-QStringList Flights::Data::countries() const
+QStringList Flights::Data::countriesUnique() const
 {
 	QStringList list_of_countries;
 	for (const auto& point : _points) {
@@ -70,7 +70,7 @@ QStringList Flights::Data::countries() const
 	return list_of_countries;
 }
 
-QStringList Flights::Data::countriesRawList() const
+QStringList Flights::Data::countriesAll() const
 {
 	QStringList list_of_countries;
 	for (const auto& point : _points) {
@@ -79,7 +79,7 @@ QStringList Flights::Data::countriesRawList() const
 	return list_of_countries;
 }
 
-QStringList Flights::Data::cities() const
+QStringList Flights::Data::citiesUnique() const
 {
 	QStringList list_of_cities;
 	for (const auto& point : _points) {
@@ -91,7 +91,7 @@ QStringList Flights::Data::cities() const
 	return list_of_cities;
 }
 
-QStringList Flights::Data::citiesRawList() const
+QStringList Flights::Data::citiesAll() const
 {
 	QStringList list_of_cities;
 	for (const auto& point : _points) {
@@ -100,7 +100,7 @@ QStringList Flights::Data::citiesRawList() const
 	return list_of_cities;
 }
 
-QStringList Flights::Data::airports() const
+QStringList Flights::Data::airportsUnique() const
 {
 	QStringList list_of_airports;
 	for (const auto& point : _points) {
@@ -112,7 +112,7 @@ QStringList Flights::Data::airports() const
 	return list_of_airports;
 }
 
-QStringList Flights::Data::airportsRawList() const
+QStringList Flights::Data::airportsAll() const
 {
 	QStringList list_of_airports;
 	for (const auto& point : _points) {

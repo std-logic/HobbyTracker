@@ -53,7 +53,7 @@ Flights::DataList::Sublists2ByStrings Flights::DataList::flightsByRegions() cons
 {
 	Sublists2ByStrings list;
 	for (const auto& data : _data_list) {
-		auto countries = data.countries();
+		const auto countries = data.countriesUnique();
 		for (const auto& country : countries) {
 			auto region = Regions::region(country);
 			list[region][country].push_back(&data);
@@ -66,7 +66,7 @@ Flights::DataList::NumbersByStringsVec Flights::DataList::numbersByRegions(size_
 {
 	NumbersByStrings list;
 	for (const auto& data : _data_list) {
-		auto countries = data.countriesRawList();
+		const auto countries = data.countriesAll();
 		for (const auto& country : countries) {
 			auto region = Regions::region(country);
 			++list[region];
@@ -77,27 +77,27 @@ Flights::DataList::NumbersByStringsVec Flights::DataList::numbersByRegions(size_
 
 Flights::DataList::SublistsByStrings Flights::DataList::flightsByCountries() const
 {
-	return sublistsByStrings(&Data::countries);
+	return sublistsByStrings(&Data::countriesUnique);
 }
 
 Flights::DataList::NumbersByStringsVec Flights::DataList::numbersByCountries(size_t max_num) const
 {
-	return sortedVec(numbersByStrings(&Data::countriesRawList), max_num);
+	return sortedVec(numbersByStrings(&Data::countriesAll), max_num);
 }
 
 Flights::DataList::ListOfStrings Flights::DataList::listOfCountries() const
 {
-	return listOfStrings(&Data::countries);
+	return listOfStrings(&Data::countriesUnique);
 }
 
 Flights::DataList::SublistsByStrings Flights::DataList::flightsByCities() const
 {
-	return sublistsByStrings(&Data::cities);
+	return sublistsByStrings(&Data::citiesUnique);
 }
 
 Flights::DataList::NumbersByStringsVec Flights::DataList::numbersByCities(size_t max_num) const
 {
-	return sortedVec(numbersByStrings(&Data::citiesRawList), max_num);
+	return sortedVec(numbersByStrings(&Data::citiesAll), max_num);
 }
 
 Flights::DataList::ListOfStrings Flights::DataList::listOfCities(const QString& country) const
@@ -115,12 +115,12 @@ Flights::DataList::ListOfStrings Flights::DataList::listOfCities(const QString& 
 
 Flights::DataList::SublistsByStrings Flights::DataList::flightsByAirports() const
 {
-	return sublistsByStrings(&Data::airports);
+	return sublistsByStrings(&Data::airportsUnique);
 }
 
 Flights::DataList::NumbersByStringsVec Flights::DataList::numbersByAirports(size_t max_num) const
 {
-	return sortedVec(numbersByStrings(&Data::airportsRawList), max_num);
+	return sortedVec(numbersByStrings(&Data::airportsAll), max_num);
 }
 
 Flights::DataList::ListOfStrings Flights::DataList::listOfAirports(const QString& city) const

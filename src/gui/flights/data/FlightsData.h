@@ -64,18 +64,18 @@ public:
 
 	inline QString country(size_t index) const
 	{ return _points[index].country; }
-	QStringList countries() const;
-	QStringList countriesRawList() const;
+	QStringList countriesUnique() const;
+	QStringList countriesAll() const;
 
 	inline QString city(size_t index) const
 	{ return _points[index].city; }
-	QStringList cities() const;
-	QStringList citiesRawList() const;
+	QStringList citiesUnique() const;
+	QStringList citiesAll() const;
 
 	inline QString airport(size_t index) const
 	{ return _points[index].airport; }
-	QStringList airports() const;
-	QStringList airportsRawList() const;
+	QStringList airportsUnique() const;
+	QStringList airportsAll() const;
 
 	inline QString cityAirport(size_t index) const
 	{ return _points[index].city + ", " + _points[index].airport; }
