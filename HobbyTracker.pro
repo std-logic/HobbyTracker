@@ -191,6 +191,10 @@ SOURCES += \
 	src/gui/trekking/widgets/TrekkingWidgetMain.cpp \
 	src/gui/trekking/widgets/TrekkingWidgetSettings.cpp \
 	src/gui/trekking/widgets/TrekkingWidgetSummary.cpp \
+	src/gui/trips/data/TripsData.cpp \
+	src/gui/trips/data/TripsDataConverter.cpp \
+	src/gui/trips/data/TripsDataList.cpp \
+	src/gui/trips/data/TripsSettings.cpp \
 	src/storage/Storage.cpp \
 	src/storage/csv/CsvSettings.cpp \
 	src/storage/csv/CsvStorage.cpp
@@ -367,6 +371,11 @@ HEADERS += \
 	src/gui/trekking/widgets/TrekkingWidgetMain.h \
 	src/gui/trekking/widgets/TrekkingWidgetSettings.h \
 	src/gui/trekking/widgets/TrekkingWidgetSummary.h \
+	src/gui/trips/common/TripsCommon.h \
+	src/gui/trips/data/TripsData.h \
+	src/gui/trips/data/TripsDataConverter.h \
+	src/gui/trips/data/TripsDataList.h \
+	src/gui/trips/data/TripsSettings.h \
 	src/storage/Storage.h \
 	src/storage/csv/CsvData.h \
 	src/storage/csv/CsvSettings.h \
