@@ -1,0 +1,58 @@
+#include "TripsWidgetChart.h"
+#include "../common/TripsCommon.h"
+#include "../data/TripsDataList.h"
+
+Trips::WidgetChart::WidgetChart(QWidget* parent)
+	: Base::WidgetChart{parent}
+{
+}
+
+void Trips::WidgetChart::update(const DataList& data_list)
+{
+	clearChart();
+	switch (static_cast<ChartViewModes>(_view_mode)) {
+		case ChartViewModes::ByYears:		showByYears(data_list);			break;
+		case ChartViewModes::ByRegions:		showByRegions(data_list);		break;
+		case ChartViewModes::ByCountries:	showByCountries(data_list);		break;
+		case ChartViewModes::ByCities:		showByCities(data_list);		break;
+		case ChartViewModes::ByCitiesNum:	showByCitiesNum(data_list);		break;
+		case ChartViewModes::ByTags:		showByTags(data_list);			break;
+		default: return;
+	}
+}
+
+void Trips::WidgetChart::showByYears(const DataList& data_list)
+{
+	chart()->setTitle(tr("Распределение по годам"));
+	updateBars(data_list.numbersByYears(1, DataList::RangeTypes::Linear));
+}
+
+void Trips::WidgetChart::showByRegions(const DataList& data_list)
+{
+	chart()->setTitle(tr("Распределение по регионам"));
+	updateBars(data_list.numbersByRegions(10));
+}
+
+void Trips::WidgetChart::showByCountries(const DataList& data_list)
+{
+	chart()->setTitle(tr("Распределение по странам"));
+	updateBars(data_list.numbersByCountries(10));
+}
+
+void Trips::WidgetChart::showByCities(const DataList& data_list)
+{
+	chart()->setTitle(tr("Распределение по городам"));
+	updateBars(data_list.numbersByCities(10));
+}
+
+void Trips::WidgetChart::showByCitiesNum(const DataList& data_list)
+{
+	chart()->setTitle(tr("Распределение городов по странам"));
+	updateBars(data_list.numbersCitiesByCountries(10));
+}
+
+void Trips::WidgetChart::showByTags(const DataList& data_list)
+{
+	chart()->setTitle(tr("Распределение по аэропортам"));
+	updateBars(data_list.numbersByTags(10));
+}

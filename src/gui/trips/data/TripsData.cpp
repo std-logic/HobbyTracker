@@ -41,6 +41,11 @@ QString Trips::Data::pointToString(size_t index, const QString& delimiter) const
 	return str;
 }
 
+QString Trips::Data::pointsToString() const
+{
+	return {};
+}
+
 QStringList Trips::Data::countriesUnique() const
 {
 	QStringList list_of_countries;

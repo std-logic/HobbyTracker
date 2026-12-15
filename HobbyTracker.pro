@@ -195,6 +195,13 @@ SOURCES += \
 	src/gui/trips/data/TripsDataConverter.cpp \
 	src/gui/trips/data/TripsDataList.cpp \
 	src/gui/trips/data/TripsSettings.cpp \
+	src/gui/trips/widgets/TripsWidgetChart.cpp \
+	src/gui/trips/widgets/TripsWidgetControl.cpp \
+	src/gui/trips/widgets/TripsWidgetData.cpp \
+	src/gui/trips/widgets/TripsWidgetDataList.cpp \
+	src/gui/trips/widgets/TripsWidgetMain.cpp \
+	src/gui/trips/widgets/TripsWidgetSettings.cpp \
+	src/gui/trips/widgets/TripsWidgetSummary.cpp \
 	src/storage/Storage.cpp \
 	src/storage/csv/CsvSettings.cpp \
 	src/storage/csv/CsvStorage.cpp
@@ -376,6 +383,13 @@ HEADERS += \
 	src/gui/trips/data/TripsDataConverter.h \
 	src/gui/trips/data/TripsDataList.h \
 	src/gui/trips/data/TripsSettings.h \
+	src/gui/trips/widgets/TripsWidgetChart.h \
+	src/gui/trips/widgets/TripsWidgetControl.h \
+	src/gui/trips/widgets/TripsWidgetData.h \
+	src/gui/trips/widgets/TripsWidgetDataList.h \
+	src/gui/trips/widgets/TripsWidgetMain.h \
+	src/gui/trips/widgets/TripsWidgetSettings.h \
+	src/gui/trips/widgets/TripsWidgetSummary.h \
 	src/storage/Storage.h \
 	src/storage/csv/CsvData.h \
 	src/storage/csv/CsvSettings.h \

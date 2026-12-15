@@ -32,12 +32,20 @@ public:
 			RangeTypes range_type = RangeTypes::Discrete,
 			uint32_t required_min = 0, uint32_t required_max = 0) const;
 
+	Sublists2ByStrings tripsByRegions() const;
+	NumbersByStringsVec numbersByRegions(size_t max_num) const;
+
 	SublistsByStrings tripsByCountries() const;
 	NumbersByStringsVec numbersByCountries(size_t max_num) const;
 	ListOfStrings listOfCountries() const;
 
-	Sublists2ByStrings tripsByRegions() const;
-	NumbersByStringsVec numbersByRegions(size_t max_num) const;
+	SublistsByStrings tripsByCities() const;
+	NumbersByStringsVec numbersByCities(size_t max_num) const;
+	ListOfStrings listOfCities(const QString& country) const;
+
+	using CitiesByCountries = std::unordered_map<QString, std::unordered_set<QString>>;
+	CitiesByCountries citiesByCountries() const;
+	NumbersByStringsVec numbersCitiesByCountries(size_t max_num) const;
 
 	SublistsByStrings tripsByTags() const;
 	NumbersByStringsVec numbersByTags(size_t max_num) const;

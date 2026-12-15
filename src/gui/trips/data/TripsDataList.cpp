@@ -45,21 +45,6 @@ Trips::DataList::NumbersByStrings Trips::DataList::numbersByYears(uint32_t step,
 			[](uint32_t val, uint32_t step) { return Helper::epochString(val, step); });
 }
 
-Trips::DataList::SublistsByStrings Trips::DataList::tripsByCountries() const
-{
-	return sublistsByStrings(&Data::countriesUnique);
-}
-
-Trips::DataList::NumbersByStringsVec Trips::DataList::numbersByCountries(size_t max_num) const
-{
-	return sortedVec(numbersByStrings(&Data::countriesUnique), max_num);
-}
-
-Trips::DataList::ListOfStrings Trips::DataList::listOfCountries() const
-{
-	return listOfStrings(&Data::countriesUnique);
-}
-
 Trips::DataList::Sublists2ByStrings Trips::DataList::tripsByRegions() const
 {
 	Sublists2ByStrings list;
@@ -88,6 +73,60 @@ Trips::DataList::NumbersByStringsVec Trips::DataList::numbersByRegions(size_t ma
 		}
 	}
 	return sortedVec(list, max_num);
+}
+
+Trips::DataList::SublistsByStrings Trips::DataList::tripsByCountries() const
+{
+	return sublistsByStrings(&Data::countriesUnique);
+}
+
+Trips::DataList::NumbersByStringsVec Trips::DataList::numbersByCountries(size_t max_num) const
+{
+	return sortedVec(numbersByStrings(&Data::countriesAll), max_num);
+}
+
+Trips::DataList::ListOfStrings Trips::DataList::listOfCountries() const
+{
+	return listOfStrings(&Data::countriesUnique);
+}
+
+Trips::DataList::SublistsByStrings Trips::DataList::tripsByCities() const
+{
+	return sublistsByStrings(&Data::citiesUnique);
+}
+
+Trips::DataList::NumbersByStringsVec Trips::DataList::numbersByCities(size_t max_num) const
+{
+	return sortedVec(numbersByStrings(&Data::citiesAll), max_num);
+}
+
+Trips::DataList::ListOfStrings Trips::DataList::listOfCities(const QString& country) const
+{
+	ListOfStrings list;
+	for (const auto& data : _data_list) {
+		bool country_ok = false;
+		for (size_t i = 0; i < data.pointsNum(); ++i) {
+			const auto& point = data.point(i);
+			if (point.type == PointTypes::Country) {
+				country_ok = (point.name == country);
+			} else if (point.type == PointTypes::City) {
+				if (country_ok) {
+					list.insert(point.name);
+				}
+			}
+		}
+	}
+	return list;
+}
+
+Trips::DataList::CitiesByCountries Trips::DataList::citiesByCountries() const
+{
+	return {};
+}
+
+Trips::DataList::NumbersByStringsVec Trips::DataList::numbersCitiesByCountries(size_t max_num) const
+{
+	return {};
 }
 
 Trips::DataList::SublistsByStrings Trips::DataList::tripsByTags() const

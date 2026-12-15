@@ -14,6 +14,7 @@ namespace Movies { class WidgetMain; }
 namespace Music { class WidgetMain; }
 namespace Player { class WidgetMain; }
 namespace Trekking { class WidgetMain; }
+namespace Trips { class WidgetMain; }
 
 class MainWindow : public QMainWindow
 {
@@ -52,6 +53,7 @@ private:
 	Music::WidgetMain* _music;
 	Player::WidgetMain* _player;
 	Trekking::WidgetMain* _trekking;
+	Trips::WidgetMain* _trips;
 
 	QElapsedTimer _loading_timer;
 };

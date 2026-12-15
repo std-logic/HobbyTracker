@@ -9,6 +9,7 @@
 #include "music/widgets/MusicWidgetMain.h"
 #include "player/widgets/PlayerWidgetMain.h"
 #include "trekking/widgets/TrekkingWidgetMain.h"
+#include "trips/widgets/TripsWidgetMain.h"
 
 #include <common/Global.h>
 #include <common/Regions.h>
@@ -42,6 +43,7 @@ void MainWindow::start()
 	_music->start();
 	_player->start();
 	_trekking->start();
+	_trips->start();
 
 	showLoadingFinish();
 	show();
@@ -79,6 +81,7 @@ void MainWindow::initCentralWidget()
 	addTab(_trekking = new Trekking::WidgetMain, Trekking::WidgetMain::getName());
 	addTab(_flights = new Flights::WidgetMain, Flights::WidgetMain::getName());
 	addTab(_concerts = new Concerts::WidgetMain, Concerts::WidgetMain::getName());
+	addTab(_trips = new Trips::WidgetMain, Trips::WidgetMain::getName());
 
 	setCentralWidget(central_widget);
 }
