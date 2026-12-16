@@ -1,5 +1,6 @@
 #include "TripsWidgetData.h"
 
+#include <gui/base/widgets/BaseFlowWithComboEdit.h>
 #include <gui/base/widgets/BaseWidgetDateEdit.h>
 #include <gui/base/widgets/BaseWidgetFileEdit.h>
 
@@ -31,7 +32,7 @@ void Trips::WidgetData::initCommonParams()
 	setWindowTitle(_mode_edit_data ?
 			tr("Редактирование путешествия") :
 			tr("Добавление нового путешествия"));
-	setMinimumWidth(600);
+	setMinimumWidth(650);
 }
 
 void Trips::WidgetData::initWidgets()
@@ -45,6 +46,9 @@ void Trips::WidgetData::initWidgets()
 
 	add(tr("Фото:"), _widget_photos);
 	_widget_photos->setMode(Base::WidgetFileEdit::ChooseMode::File);
+
+	add(tr("Теги:"), _flow_tags);
+	_flow_tags->setFixedItemWidth(250);
 }
 
 void Trips::WidgetData::copyDataToGui()
@@ -58,6 +62,9 @@ void Trips::WidgetData::copyDataToGui()
 
 		_widget_photos->setText(_data.photoLink());
 	}
+
+	_flow_tags->setList(_data_list.listOfTags());
+	_flow_tags->setValues(_data.tags());
 }
 
 bool Trips::WidgetData::copyGuiToData()
@@ -77,6 +84,8 @@ bool Trips::WidgetData::copyGuiToData()
 	_data.setTime(_edit_time->text().toUInt());
 
 	_data.setPhotoLink(_widget_photos->text());
+
+	_data.setTags(_flow_tags->values());
 
 	return true;
 }

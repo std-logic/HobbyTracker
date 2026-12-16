@@ -23,7 +23,7 @@ void Trips::WidgetChart::update(const DataList& data_list)
 
 void Trips::WidgetChart::showByYears(const DataList& data_list)
 {
-	chart()->setTitle(tr("Распределение по годам"));
+	chart()->setTitle(tr("Распределение путешествий по годам"));
 	updateBars(data_list.numbersByYears(1, DataList::RangeTypes::Linear));
 }
 
@@ -53,6 +53,6 @@ void Trips::WidgetChart::showByCitiesNum(const DataList& data_list)
 
 void Trips::WidgetChart::showByTags(const DataList& data_list)
 {
-	chart()->setTitle(tr("Распределение по аэропортам"));
+	chart()->setTitle(tr("Распределение по тегам"));
 	updateBars(data_list.numbersByTags(10));
 }

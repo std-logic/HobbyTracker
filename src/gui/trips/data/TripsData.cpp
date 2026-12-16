@@ -43,7 +43,13 @@ QString Trips::Data::pointToString(size_t index, const QString& delimiter) const
 
 QString Trips::Data::pointsToString() const
 {
-	return {};
+	QString str;
+	if (!_tags.isEmpty()) {
+		str += " (";
+		str += tagsToString(QStringLiteral(" • "));
+		str += ")";
+	}
+	return str;
 }
 
 QStringList Trips::Data::countriesUnique() const
@@ -105,6 +111,9 @@ QString Trips::Data::summaryString() const
 	text += Helper::htmlTableRow(tr("Старт"), _date_start);
 	text += Helper::htmlTableRow(tr("Финиш"), _date_end);
 	text += Helper::htmlTableRow(tr("Дней"), QString::number(_time));
+	if (!_tags.isEmpty()) {
+		text += Helper::htmlTableRow(tr("Теги"), tagsToString(QStringLiteral(" • ")));
+	}
 	text += Helper::htmlTableEnd();
 	return text;
 }

@@ -174,28 +174,30 @@ void Trips::WidgetDataList::showByCitiesNum(const DataList& data_list)
 
 void Trips::WidgetDataList::showByTags(const DataList& data_list)
 {
-	// enum Columns {CLMN_DATE, CLMN_COUNT, CLMN_DIST, CLMN_POINTS};
-	// setSearchColumns({CLMN_DATE, CLMN_POINTS});
-	// initColumns({tr("Маршрут / Дата"), tr("К-во"), tr("Километров"), tr("Маршрут")},
-	// 			{WIDTH_ROUTE, WIDTH_COUNT, WIDTH_DIST, WIDTH_POINTS});
-	// initSorting(CLMN_DATE);
+	enum Columns {CLMN_DATE, CLMN_COUNT, CLMN_TIME, CLMN_POINTS, CLMN_PHOTOS};
+	setSearchColumns({CLMN_POINTS});
+	initColumns({tr("Тег / Даты"), tr("К-во"), tr("Дней"), tr("Маршрут"), ""},
+				{WIDTH_DATE, WIDTH_COUNT, WIDTH_TIME, WIDTH_POINTS, WIDTH_PHOTOS});
+	initPhotoColumn(CLMN_PHOTOS);
+	initSorting(CLMN_DATE);
 
-	// auto flights_by_routes = data_list.flightsByRoutes();
+	auto trips_by_tags = data_list.tripsByTags();
 
-	// for (const auto& [route, flights] : flights_by_routes) {
-	// 	auto item_route = new Base::WidgetTreeItem(this, Global::Colors::tree_level_1);
-	// 	item_route->setText(CLMN_DATE, route);
-	// 	item_route->setNumb(CLMN_COUNT, flights.size());
+	for (const auto& [tag, trips] : trips_by_tags) {
+		auto item_tag = new Base::WidgetTreeItem(this, Global::Colors::tree_level_1);
+		item_tag->setText(CLMN_DATE, tag);
+		item_tag->setNumb(CLMN_COUNT, trips.size());
 
-	// 	for (const auto flight : flights) {
-	// 		auto item_flight = new Base::WidgetTreeItem(item_route);
-	// 		item_flight->setText(CLMN_DATE, flight->date());
-	// 		item_flight->setNumb(CLMN_DIST, flight->distTotal());
-	// 		item_flight->setText(CLMN_POINTS, flight->pointsToString());
-	// 		item_flight->setHoveredToolTip(flight->summaryString());
-	// 		item_flight->setId(flight->id());
-	// 	}
-	// }
+		for (const auto trip : trips) {
+			auto item_trip = new Base::WidgetTreeItem(item_tag);
+			item_trip->setText(CLMN_DATE, trip->dates());
+			item_trip->setNumb(CLMN_TIME, trip->time());
+			item_trip->setText(CLMN_POINTS, trip->pointsToString());
+			item_trip->setPhotoLink(CLMN_PHOTOS, _photo_dir, trip->photoLink());
+			item_trip->setHoveredToolTip(trip->summaryString());
+			item_trip->setId(trip->id());
+		}
+	}
 }
 
 void Trips::WidgetDataList::showSimple(const DataList& data_list)

@@ -8,6 +8,7 @@ class QLineEdit;
 
 namespace Base
 {
+class FlowWithComboEdit;
 class WidgetDateEdit;
 class WidgetFileEdit;
 }
@@ -43,6 +44,7 @@ private:
 	Base::WidgetDateEdit* _edit_date_end = nullptr;
 	QLineEdit* _edit_time = nullptr;
 	Base::WidgetFileEdit* _widget_photos = nullptr;
+	Base::FlowWithComboEdit* _flow_tags = nullptr;
 
 	DataList _data_list;
 	Data _data;
