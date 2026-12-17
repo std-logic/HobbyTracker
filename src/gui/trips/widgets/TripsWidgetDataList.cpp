@@ -61,93 +61,99 @@ void Trips::WidgetDataList::showByYears(const DataList& data_list)
 
 void Trips::WidgetDataList::showByRegions(const DataList& data_list)
 {
-	// enum Columns {CLMN_DATE, CLMN_COUNT, CLMN_DIST, CLMN_POINTS};
-	// setSearchColumns({CLMN_DATE, CLMN_POINTS});
-	// initColumns({tr("Регион / Страна / Дата"), tr("К-во"), tr("Километров"), tr("Маршрут")},
-	// 			{WIDTH_DATE, WIDTH_COUNT, WIDTH_DIST, WIDTH_POINTS});
-	// initSorting(CLMN_DATE);
+	enum Columns {CLMN_DATE, CLMN_COUNT, CLMN_TIME, CLMN_POINTS, CLMN_PHOTOS};
+	setSearchColumns({CLMN_DATE, CLMN_POINTS});
+	initColumns({tr("Регион / Страна / Даты"), tr("К-во"), tr("Дней"), tr("Маршрут"), ""},
+				{WIDTH_DATE, WIDTH_COUNT, WIDTH_TIME, WIDTH_POINTS, WIDTH_PHOTOS});
+	initPhotoColumn(CLMN_PHOTOS);
+	initSorting(CLMN_DATE);
 
-	// auto flights_by_regions = data_list.flightsByRegions();
+	auto trips_by_regions = data_list.tripsByRegions();
 
-	// for (const auto& [region, flights_by_countries] : flights_by_regions) {
-	// 	auto item_region = new Base::WidgetTreeItem(this, Global::Colors::tree_level_2);
-	// 	item_region->setText(CLMN_DATE, region);
-	// 	uint32_t region_flights_num = 0;
-	// 	std::unordered_set<QString> present_countries;
+	for (const auto& [region, trips_by_countries] : trips_by_regions) {
+		auto item_region = new Base::WidgetTreeItem(this, Global::Colors::tree_level_2);
+		item_region->setText(CLMN_DATE, region);
+		uint32_t region_trips_num = 0;
+		std::unordered_set<QString> present_countries;
 
-	// 	for (const auto& [country, flights] : flights_by_countries) {
-	// 		auto item_country = new Base::WidgetTreeItem(item_region, Global::Colors::tree_level_1);
-	// 		item_country->setCountry(CLMN_DATE, country);
-	// 		uint32_t country_flights_num = DataList::countryNumInSublist(country, flights);
-	// 		region_flights_num += country_flights_num;
-	// 		item_country->setNumb(CLMN_COUNT, country_flights_num);
-	// 		present_countries.insert(country);
+		for (const auto& [country, trips] : trips_by_countries) {
+			auto item_country = new Base::WidgetTreeItem(item_region, Global::Colors::tree_level_1);
+			item_country->setCountry(CLMN_DATE, country);
+			uint32_t country_trips_num = DataList::countryNumInSublist(country, trips);
+			region_trips_num += country_trips_num;
+			item_country->setNumb(CLMN_COUNT, country_trips_num);
+			present_countries.insert(country);
 
-	// 		for (const auto flight : flights) {
-	// 			auto item_flight = new Base::WidgetTreeItem(item_country);
-	// 			item_flight->setText(CLMN_DATE, flight->date());
-	// 			item_flight->setNumb(CLMN_DIST, flight->distTotal());
-	// 			item_flight->setText(CLMN_POINTS, flight->pointsToString());
-	// 			item_flight->setHoveredToolTip(flight->summaryString());
-	// 			item_flight->setId(flight->id());
-	// 		}
-	// 	}
+			for (const auto trip : trips) {
+				auto item_trip = new Base::WidgetTreeItem(item_country);
+				item_trip->setText(CLMN_DATE, trip->dates());
+				item_trip->setNumb(CLMN_TIME, trip->time());
+				item_trip->setText(CLMN_POINTS, trip->pointsToString());
+				item_trip->setPhotoLink(CLMN_PHOTOS, _photo_dir, trip->photoLink());
+				item_trip->setHoveredToolTip(trip->summaryString());
+				item_trip->setId(trip->id());
+			}
+		}
 
-	// 	item_region->setNumb(CLMN_COUNT, region_flights_num);
-	// 	item_region->setHoveredToolTip(Regions::progress(region, present_countries));
-	// }
+		item_region->setNumb(CLMN_COUNT, region_trips_num);
+		item_region->setHoveredToolTip(Regions::progress(region, present_countries));
+	}
 }
 
 void Trips::WidgetDataList::showByCountries(const DataList& data_list)
 {
-	// enum Columns {CLMN_DATE, CLMN_COUNT, CLMN_DIST, CLMN_POINTS};
-	// setSearchColumns({CLMN_DATE, CLMN_POINTS});
-	// initColumns({tr("Страна / Дата"), tr("К-во"), tr("Километров"), tr("Маршрут")},
-	// 			{WIDTH_DATE, WIDTH_COUNT, WIDTH_DIST, WIDTH_POINTS});
-	// initSorting(CLMN_DATE);
+	enum Columns {CLMN_DATE, CLMN_COUNT, CLMN_TIME, CLMN_POINTS, CLMN_PHOTOS};
+	setSearchColumns({CLMN_DATE, CLMN_POINTS});
+	initColumns({tr("Страна / Даты"), tr("К-во"), tr("Дней"), tr("Маршрут"), ""},
+				{WIDTH_DATE, WIDTH_COUNT, WIDTH_TIME, WIDTH_POINTS, WIDTH_PHOTOS});
+	initPhotoColumn(CLMN_PHOTOS);
+	initSorting(CLMN_DATE);
 
-	// auto flights_by_countries = data_list.flightsByCountries();
+	auto trips_by_countries = data_list.tripsByCountries();
 
-	// for (const auto& [country, flights] : flights_by_countries) {
-	// 	auto item_country = new Base::WidgetTreeItem(this, Global::Colors::tree_level_1);
-	// 	item_country->setCountry(CLMN_DATE, country);
-	// 	item_country->setNumb(CLMN_COUNT, DataList::countryNumInSublist(country, flights));
+	for (const auto& [country, trips] : trips_by_countries) {
+		auto item_country = new Base::WidgetTreeItem(this, Global::Colors::tree_level_1);
+		item_country->setText(CLMN_DATE, country);
+		item_country->setNumb(CLMN_COUNT, DataList::countryNumInSublist(country, trips));
 
-	// 	for (const auto flight : flights) {
-	// 		auto item_flight = new Base::WidgetTreeItem(item_country);
-	// 		item_flight->setText(CLMN_DATE, flight->date());
-	// 		item_flight->setNumb(CLMN_DIST, flight->distTotal());
-	// 		item_flight->setText(CLMN_POINTS, flight->pointsToString());
-	// 		item_flight->setHoveredToolTip(flight->summaryString());
-	// 		item_flight->setId(flight->id());
-	// 	}
-	// }
+		for (const auto trip : trips) {
+			auto item_trip = new Base::WidgetTreeItem(item_country);
+			item_trip->setText(CLMN_DATE, trip->dates());
+			item_trip->setNumb(CLMN_TIME, trip->time());
+			item_trip->setText(CLMN_POINTS, trip->pointsToString());
+			item_trip->setPhotoLink(CLMN_PHOTOS, _photo_dir, trip->photoLink());
+			item_trip->setHoveredToolTip(trip->summaryString());
+			item_trip->setId(trip->id());
+		}
+	}
 }
 
 void Trips::WidgetDataList::showByCities(const DataList& data_list)
 {
-	// enum Columns {CLMN_DATE, CLMN_COUNT, CLMN_DIST, CLMN_POINTS};
-	// setSearchColumns({CLMN_DATE, CLMN_POINTS});
-	// initColumns({tr("Город / Дата"), tr("К-во"), tr("Километров"), tr("Маршрут")},
-	// 			{WIDTH_DATE, WIDTH_COUNT, WIDTH_DIST, WIDTH_POINTS});
-	// initSorting(CLMN_DATE);
+	enum Columns {CLMN_DATE, CLMN_COUNT, CLMN_TIME, CLMN_POINTS, CLMN_PHOTOS};
+	setSearchColumns({CLMN_DATE, CLMN_POINTS});
+	initColumns({tr("Город / Даты"), tr("К-во"), tr("Дней"), tr("Маршрут"), ""},
+				{WIDTH_DATE, WIDTH_COUNT, WIDTH_TIME, WIDTH_POINTS, WIDTH_PHOTOS});
+	initPhotoColumn(CLMN_PHOTOS);
+	initSorting(CLMN_DATE);
 
-	// auto flights_by_cities = data_list.flightsByCities();
+	auto trips_by_cities = data_list.tripsByCities();
 
-	// for (const auto& [city, flights] : flights_by_cities) {
-	// 	auto item_city = new Base::WidgetTreeItem(this, Global::Colors::tree_level_1);
-	// 	item_city->setText(CLMN_DATE, city);
-	// 	item_city->setNumb(CLMN_COUNT, DataList::cityNumInSublist(city.section(", ", -1), flights));
+	for (const auto& [city, trips] : trips_by_cities) {
+		auto item_city = new Base::WidgetTreeItem(this, Global::Colors::tree_level_1);
+		item_city->setText(CLMN_DATE, city);
+		item_city->setNumb(CLMN_COUNT, DataList::cityNumInSublist(city.section(", ", -1), trips));
 
-	// 	for (const auto flight : flights) {
-	// 		auto item_flight = new Base::WidgetTreeItem(item_city);
-	// 		item_flight->setText(CLMN_DATE, flight->date());
-	// 		item_flight->setNumb(CLMN_DIST, flight->distTotal());
-	// 		item_flight->setText(CLMN_POINTS, flight->pointsToString());
-	// 		item_flight->setHoveredToolTip(flight->summaryString());
-	// 		item_flight->setId(flight->id());
-	// 	}
-	// }
+		for (const auto trip : trips) {
+			auto item_trip = new Base::WidgetTreeItem(item_city);
+			item_trip->setText(CLMN_DATE, trip->dates());
+			item_trip->setNumb(CLMN_TIME, trip->time());
+			item_trip->setText(CLMN_POINTS, trip->pointsToString());
+			item_trip->setPhotoLink(CLMN_PHOTOS, _photo_dir, trip->photoLink());
+			item_trip->setHoveredToolTip(trip->summaryString());
+			item_trip->setId(trip->id());
+		}
+	}
 }
 
 void Trips::WidgetDataList::showByCitiesNum(const DataList& data_list)

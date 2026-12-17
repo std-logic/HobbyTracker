@@ -143,3 +143,33 @@ Trips::DataList::ListOfStrings Trips::DataList::listOfTags() const
 {
 	return listOfStrings(&Data::tags);
 }
+
+uint32_t Trips::DataList::countryNumInSublist(const QString& country,
+											  const SubListContainer& sublist)
+{
+	uint32_t country_num = 0;
+	for (auto data : sublist) {
+		for (size_t i = 0; i < data->pointsNum(); ++i) {
+			const auto& point = data->point(i);
+			if ((point.type == PointTypes::Country) && (point.name == country)) {
+				++country_num;
+			}
+		}
+	}
+	return country_num;
+}
+
+uint32_t Trips::DataList::cityNumInSublist(const QString& city,
+										   const SubListContainer& sublist)
+{
+	uint32_t city_num = 0;
+	for (auto data : sublist) {
+		for (size_t i = 0; i < data->pointsNum(); ++i) {
+			const auto& point = data->point(i);
+			if ((point.type == PointTypes::City) && (point.name == city)) {
+				++city_num;
+			}
+		}
+	}
+	return city_num;
+}

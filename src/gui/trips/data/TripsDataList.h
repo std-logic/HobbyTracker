@@ -50,6 +50,9 @@ public:
 	SublistsByStrings tripsByTags() const;
 	NumbersByStringsVec numbersByTags(size_t max_num) const;
 	ListOfStrings listOfTags() const;
+
+	static uint32_t countryNumInSublist(const QString& country, const SubListContainer& sublist);
+	static uint32_t cityNumInSublist(const QString& city, const SubListContainer& sublist);
 };
 
 } // namespace Trips
