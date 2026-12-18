@@ -53,6 +53,9 @@ public:
 			((_date_end.size() == 10) ? _date_end.mid(5) : QStringLiteral("...")));
 	}
 
+	inline bool isCurr() const
+	{ return _date_end.isEmpty(); }
+
 	inline uint32_t year() const
 	{ return (_date_start.size() >= 4) ? _date_start.first(4).toUInt() : Global::undefined_value; }
 

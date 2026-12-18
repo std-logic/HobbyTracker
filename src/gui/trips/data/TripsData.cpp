@@ -109,7 +109,8 @@ QString Trips::Data::summaryString() const
 	QString text;
 	text += Helper::htmlTableStart();
 	text += Helper::htmlTableRow(tr("Старт"), _date_start);
-	text += Helper::htmlTableRow(tr("Финиш"), _date_end);
+	text += Helper::htmlTableRow(tr("Финиш"),
+			!_date_end.isEmpty() ? _date_end : QStringLiteral("..."));
 	text += Helper::htmlTableRow(tr("Дней"), QString::number(_time));
 	if (!_tags.isEmpty()) {
 		text += Helper::htmlTableRow(tr("Теги"), tagsToString(QStringLiteral(" • ")));

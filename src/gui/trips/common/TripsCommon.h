@@ -1,5 +1,7 @@
 #pragma once
 
+#include <QColor>
+
 #include <cstdint>
 
 namespace Trips
@@ -67,5 +69,10 @@ inline const char* csv_file_names[NumOfCsvFiles] =
 };
 
 inline const char settings_group_name[] = "trips";
+
+namespace Colors
+{
+	inline const QColor curr_trip = QColor(180, 245, 190);
+} // namespace Colors
 
 } // namespace Trips

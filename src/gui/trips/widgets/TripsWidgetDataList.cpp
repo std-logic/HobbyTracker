@@ -92,6 +92,7 @@ void Trips::WidgetDataList::showByRegions(const DataList& data_list)
 				item_trip->setPhotoLink(CLMN_PHOTOS, _photo_dir, trip->photoLink());
 				item_trip->setHoveredToolTip(trip->summaryString());
 				item_trip->setId(trip->id());
+				if (trip->isCurr()) { item_trip->setBackgroundEverywhere(Colors::curr_trip); }
 			}
 		}
 
@@ -124,6 +125,7 @@ void Trips::WidgetDataList::showByCountries(const DataList& data_list)
 			item_trip->setPhotoLink(CLMN_PHOTOS, _photo_dir, trip->photoLink());
 			item_trip->setHoveredToolTip(trip->summaryString());
 			item_trip->setId(trip->id());
+			if (trip->isCurr()) { item_trip->setBackgroundEverywhere(Colors::curr_trip); }
 		}
 	}
 }
@@ -152,6 +154,7 @@ void Trips::WidgetDataList::showByCities(const DataList& data_list)
 			item_trip->setPhotoLink(CLMN_PHOTOS, _photo_dir, trip->photoLink());
 			item_trip->setHoveredToolTip(trip->summaryString());
 			item_trip->setId(trip->id());
+			if (trip->isCurr()) { item_trip->setBackgroundEverywhere(Colors::curr_trip); }
 		}
 	}
 }
@@ -202,6 +205,7 @@ void Trips::WidgetDataList::showByTags(const DataList& data_list)
 			item_trip->setPhotoLink(CLMN_PHOTOS, _photo_dir, trip->photoLink());
 			item_trip->setHoveredToolTip(trip->summaryString());
 			item_trip->setId(trip->id());
+			if (trip->isCurr()) { item_trip->setBackgroundEverywhere(Colors::curr_trip); }
 		}
 	}
 }
@@ -223,5 +227,6 @@ void Trips::WidgetDataList::showSimple(const DataList& data_list)
 		item_trip->setPhotoLink(CLMN_PHOTOS, _photo_dir, trip.photoLink());
 		item_trip->setHoveredToolTip(trip.summaryString());
 		item_trip->setId(trip.id());
+		if (trip.isCurr()) { item_trip->setBackgroundEverywhere(Colors::curr_trip); }
 	}
 }
