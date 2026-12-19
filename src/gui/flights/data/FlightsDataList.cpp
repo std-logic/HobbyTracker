@@ -192,12 +192,13 @@ uint32_t Flights::DataList::distInSublist(const SubListContainer& sublist)
 	return dist;
 }
 
-uint32_t Flights::DataList::countryNumInSublist(const QString& country, const SubListContainer& sublist)
+uint32_t Flights::DataList::countryNumInSublist(const QString& country,
+												const SubListContainer& sublist)
 {
 	uint32_t country_num = 0;
 	for (auto data : sublist) {
-		for (size_t point = 0; point < data->pointsNum(); ++point) {
-			if (data->country(point) == country) {
+		for (size_t i = 0; i < data->pointsNum(); ++i) {
+			if (data->country(i) == country) {
 				++country_num;
 			}
 		}
@@ -205,12 +206,13 @@ uint32_t Flights::DataList::countryNumInSublist(const QString& country, const Su
 	return country_num;
 }
 
-uint32_t Flights::DataList::cityNumInSublist(const QString& city, const SubListContainer& sublist)
+uint32_t Flights::DataList::cityNumInSublist(const QString& city,
+											 const SubListContainer& sublist)
 {
 	uint32_t city_num = 0;
 	for (auto data : sublist) {
-		for (size_t point = 0; point < data->pointsNum(); ++point) {
-			if (data->city(point) == city) {
+		for (size_t i = 0; i < data->pointsNum(); ++i) {
+			if (data->city(i) == city) {
 				++city_num;
 			}
 		}
@@ -218,12 +220,13 @@ uint32_t Flights::DataList::cityNumInSublist(const QString& city, const SubListC
 	return city_num;
 }
 
-uint32_t Flights::DataList::airportNumInSublist(const QString& airport, const SubListContainer& sublist)
+uint32_t Flights::DataList::airportNumInSublist(const QString& airport,
+												const SubListContainer& sublist)
 {
 	uint32_t airport_num = 0;
 	for (auto data : sublist) {
-		for (size_t point = 0; point < data->pointsNum(); ++point) {
-			if (data->airport(point) == airport) {
+		for (size_t i = 0; i < data->pointsNum(); ++i) {
+			if (data->airport(i) == airport) {
 				++airport_num;
 			}
 		}
