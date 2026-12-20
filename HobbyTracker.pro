@@ -195,6 +195,8 @@ SOURCES += \
 	src/gui/trips/data/TripsDataConverter.cpp \
 	src/gui/trips/data/TripsDataList.cpp \
 	src/gui/trips/data/TripsSettings.cpp \
+	src/gui/trips/widgets/TripsFlowPoint.cpp \
+	src/gui/trips/widgets/TripsFlowPoints.cpp \
 	src/gui/trips/widgets/TripsWidgetChart.cpp \
 	src/gui/trips/widgets/TripsWidgetControl.cpp \
 	src/gui/trips/widgets/TripsWidgetData.cpp \
@@ -383,6 +385,8 @@ HEADERS += \
 	src/gui/trips/data/TripsDataConverter.h \
 	src/gui/trips/data/TripsDataList.h \
 	src/gui/trips/data/TripsSettings.h \
+	src/gui/trips/widgets/TripsFlowPoint.h \
+	src/gui/trips/widgets/TripsFlowPoints.h \
 	src/gui/trips/widgets/TripsWidgetChart.h \
 	src/gui/trips/widgets/TripsWidgetControl.h \
 	src/gui/trips/widgets/TripsWidgetData.h \

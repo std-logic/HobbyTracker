@@ -16,6 +16,8 @@ class WidgetFileEdit;
 namespace Trips
 {
 
+class FlowPoints;
+
 class WidgetData : public Base::WidgetData
 {
 	Q_OBJECT
@@ -45,6 +47,7 @@ private:
 	QLineEdit* _edit_time = nullptr;
 	Base::WidgetFileEdit* _widget_photos = nullptr;
 	Base::FlowWithComboEdit* _flow_tags = nullptr;
+	FlowPoints* _flow_points = nullptr;
 
 	DataList _data_list;
 	Data _data;

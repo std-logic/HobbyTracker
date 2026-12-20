@@ -1,4 +1,5 @@
 #include "TripsWidgetData.h"
+#include "TripsFlowPoints.h"
 
 #include <gui/base/widgets/BaseFlowWithComboEdit.h>
 #include <gui/base/widgets/BaseWidgetDateEdit.h>
@@ -32,7 +33,7 @@ void Trips::WidgetData::initCommonParams()
 	setWindowTitle(_mode_edit_data ?
 			tr("Редактирование путешествия") :
 			tr("Добавление нового путешествия"));
-	setMinimumWidth(650);
+	setMinimumWidth(900);
 }
 
 void Trips::WidgetData::initWidgets()
@@ -48,7 +49,12 @@ void Trips::WidgetData::initWidgets()
 	_widget_photos->setMode(Base::WidgetFileEdit::ChooseMode::File);
 
 	add(tr("Теги:"), _flow_tags);
-	_flow_tags->setFixedItemWidth(250);
+	_flow_tags->setFixedItemWidth(260);
+
+	addLine();
+
+	add(tr("Маршрут:"), _flow_points);
+	_flow_points->setFixedItemWidth(393);
 }
 
 void Trips::WidgetData::copyDataToGui()
@@ -65,6 +71,8 @@ void Trips::WidgetData::copyDataToGui()
 
 	_flow_tags->setList(_data_list.listOfTags());
 	_flow_tags->setValues(_data.tags());
+
+	_flow_points->setCountries(_data_list.listOfCountries());
 }
 
 bool Trips::WidgetData::copyGuiToData()
@@ -86,6 +94,12 @@ bool Trips::WidgetData::copyGuiToData()
 	_data.setPhotoLink(_widget_photos->text());
 
 	_data.setTags(_flow_tags->values());
+
+	if (!_flow_points->isValid()) {
+		emit showMessage(tr("Не введён маршрут!"));
+		return false;
+	}
+	_data.setPoints(_flow_points->values());
 
 	return true;
 }

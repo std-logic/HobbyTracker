@@ -11,7 +11,7 @@ void Trips::Data::addPointFromString(const QString& str, const QString& delimite
 		const auto str_list = values[2].split(QChar('+'), Qt::SkipEmptyParts);
 		for (const auto& str : str_list) {
 			for (size_t i = 0; i < num_of_accommodation_types; ++i) {
-				if (str == accommodation_names[i]) {
+				if (str == accommodation_universal_names[i]) {
 					point.accommodation.push_back(static_cast<AccommodationTypes>(i));
 					break;
 				}
@@ -33,7 +33,7 @@ QString Trips::Data::pointToString(size_t index, const QString& delimiter) const
 				if (accommodation < AccommodationTypes::NumOfAccommodationTypes) {
 					if (first)	{ first = false; }
 					else		{ str += QChar('+'); }
-					str += accommodation_names[static_cast<int>(accommodation)];
+					str += accommodation_universal_names[static_cast<int>(accommodation)];
 				}
 			}
 		}
@@ -117,4 +117,37 @@ QString Trips::Data::summaryString() const
 	}
 	text += Helper::htmlTableEnd();
 	return text;
+}
+
+QString Trips::Data::pointName(PointTypes type)
+{
+	switch (type) {
+		case PointTypes::Country:				return tr("Страна");
+		case PointTypes::City:					return tr("Город");
+		case PointTypes::Place:					return tr("Место");
+		case PointTypes::NewYear:				return tr("Новый год");
+		default:								return tr("?");
+	}
+}
+
+QString Trips::Data::accommodationShortName(AccommodationTypes type)
+{
+	switch (type) {
+		case AccommodationTypes::Hotel:			return tr("О");
+		case AccommodationTypes::Hostel:		return tr("Х");
+		case AccommodationTypes::Apartment:		return tr("А");
+		case AccommodationTypes::GuestHouse:	return tr("Г");
+		default:								return tr("?");
+	}
+}
+
+QString Trips::Data::accommodationFullName(AccommodationTypes type)
+{
+	switch (type) {
+		case AccommodationTypes::Hotel:			return tr("Отели");
+		case AccommodationTypes::Hostel:		return tr("Хостелы");
+		case AccommodationTypes::Apartment:		return tr("Апартаменты");
+		case AccommodationTypes::GuestHouse:	return tr("Гостевые дома");
+		default:								return tr("?");
+	}
 }

@@ -109,6 +109,10 @@ public:
 
 	QString summaryString() const;
 
+	static QString pointName(PointTypes type);
+	static QString accommodationShortName(AccommodationTypes type);
+	static QString accommodationFullName(AccommodationTypes type);
+
 	bool operator==(const Data& other) const noexcept = default;
 
 private:
