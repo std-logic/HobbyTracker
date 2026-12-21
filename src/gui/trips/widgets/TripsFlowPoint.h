@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../common/TripsCommon.h"
+#include "../data/TripsData.h"
 
 #include <QWidget>
 
@@ -22,16 +22,19 @@ class FlowPoint : public QWidget
 public:
 	explicit FlowPoint(QWidget* parent = nullptr);
 
+	void enableName(bool enabled);
+	void enableAccommodation(bool enabled);
+
 	void setNames(const std::set<QString>& names);
+	void setValue(const Data::TripPoint& point);
+
+	Data::TripPoint value() const;
 
 signals:
-	void typeChanged(Trips::PointTypes type);
+	void typeChanged(int type);
 
 private:
 	void initWidgets();
-
-private slots:
-	void onTypeChanged(int type);
 
 private:
 	QHBoxLayout* _layout_main = nullptr;

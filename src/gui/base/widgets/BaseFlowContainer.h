@@ -29,7 +29,7 @@ public:
 
 	int count() const;
 	QWidget* widgetAt(int index) const;
-	int indexOf(const QWidget* widget);
+	int indexOf(const QWidget* widget) const;
 
 	void connectContainers(const FlowContainer* another);
 

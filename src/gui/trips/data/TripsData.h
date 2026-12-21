@@ -16,11 +16,12 @@ class Data : public Base::Data
 {
 	Q_DECLARE_TR_FUNCTIONS(Data)
 public:
+	using AccommodationList = std::vector<AccommodationTypes>;
 	struct TripPoint
 	{
 		PointTypes type = PointTypes::City;
 		QString name;
-		std::vector<AccommodationTypes> accommodation;
+		AccommodationList accommodation_list;
 
 		bool operator==(const TripPoint& other) const noexcept = default;
 	};
@@ -112,6 +113,14 @@ public:
 	static QString pointName(PointTypes type);
 	static QString accommodationShortName(AccommodationTypes type);
 	static QString accommodationFullName(AccommodationTypes type);
+	static AccommodationList accommodationFromUniversalNamesString(
+			const QString& universal_str);
+	static QString accommodationToUniversalNamesString(
+			const AccommodationList& accommodation_list);
+	static AccommodationList accommodationFromShortNamesString(
+			const QString& short_str);
+	static QString accommodationToShortNamesString(
+			const AccommodationList& accommodation_list);
 
 	bool operator==(const Data& other) const noexcept = default;
 

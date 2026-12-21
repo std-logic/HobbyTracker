@@ -12,12 +12,8 @@ enum class PointTypes
 	Country,
 	City,
 	Place,
-	NewYear,
-	NumOfPointTypes,
+	NewYear = 100,
 };
-
-constexpr size_t num_of_point_types =
-		static_cast<size_t>(PointTypes::NumOfPointTypes);
 
 enum class AccommodationTypes : uint8_t
 {
@@ -34,9 +30,9 @@ constexpr size_t num_of_accommodation_types =
 inline const char* accommodation_universal_names[num_of_accommodation_types] =
 {
 	"Hotel",
-	"GuestHouse",
-	"Apartment",
 	"Hostel",
+	"Apartment",
+	"GuestHouse",
 };
 
 enum class DataListViewModes

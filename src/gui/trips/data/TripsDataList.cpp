@@ -18,8 +18,8 @@ Trips::DataList::Summary Trips::DataList::summary() const
 			} else if (point.type == PointTypes::City) {
 				list_of_cities.insert(point.name);
 			}
-			sum.accommodation_num += point.accommodation.size();
-			for (auto accommodation : point.accommodation) {
+			sum.accommodation_num += point.accommodation_list.size();
+			for (auto accommodation : point.accommodation_list) {
 				if (accommodation < AccommodationTypes::NumOfAccommodationTypes) {
 					++sum.accommodation_num_by_types[static_cast<size_t>(accommodation)];
 				}
@@ -121,7 +121,21 @@ Trips::DataList::ListOfStrings Trips::DataList::listOfCities(const QString& coun
 
 Trips::DataList::CitiesByCountries Trips::DataList::citiesByCountries() const
 {
-	return {};
+	CitiesByCountries list;
+	QString country;
+	for (const auto& data : _data_list) {
+		for (size_t i = 0; i < data.pointsNum(); ++i) {
+			const auto& point = data.point(i);
+			if (point.type == PointTypes::Country) {
+				country = point.name;
+			} else if (point.type == PointTypes::City) {
+				if (!country.isEmpty()) {
+					list[country].insert(point.name);
+				}
+			}
+		}
+	}
+	return list;
 }
 
 Trips::DataList::NumbersByStringsVec Trips::DataList::numbersCitiesByCountries(size_t max_num) const

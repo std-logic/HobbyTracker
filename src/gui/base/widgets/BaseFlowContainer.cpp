@@ -30,7 +30,7 @@ QWidget* Base::FlowContainer::widgetAt(int index) const
 	return dynamic_cast<Base::FlowItem*>(_layout_flow->itemAt(index)->widget())->widget();
 }
 
-int Base::FlowContainer::indexOf(const QWidget* widget)
+int Base::FlowContainer::indexOf(const QWidget* widget) const
 {
 	return _layout_flow->indexOf(widget);
 }

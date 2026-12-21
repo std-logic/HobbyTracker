@@ -17,9 +17,37 @@ Trips::FlowPoint::FlowPoint(QWidget* parent)
 	initWidgets();
 }
 
+void Trips::FlowPoint::enableName(bool enabled)
+{
+	if (!enabled) { _combo_name->clear(); _combo_name->clearEditText(); }
+	_combo_name->setEnabled(enabled);
+}
+
+void Trips::FlowPoint::enableAccommodation(bool enabled)
+{
+	if (!enabled) { _edit_accommodation->clear(); }
+	_edit_accommodation->setEnabled(enabled);
+}
+
 void Trips::FlowPoint::setNames(const std::set<QString>& names)
 {
 	_combo_name->setList(names);
+}
+
+void Trips::FlowPoint::setValue(const Data::TripPoint& point)
+{
+	_combo_type->setCurrentText(Data::pointName(point.type));
+	_combo_name->setCurrentText(point.name);
+	_edit_accommodation->setText(Data::accommodationToShortNamesString(point.accommodation_list));
+}
+
+Trips::Data::TripPoint Trips::FlowPoint::value() const
+{
+	Data::TripPoint point;
+	point.type = static_cast<PointTypes>(_combo_type->currentData().toInt());
+	point.name = _combo_name->currentText();
+	point.accommodation_list = Data::accommodationFromShortNamesString(_edit_accommodation->text());
+	return point;
 }
 
 void Trips::FlowPoint::initWidgets()
@@ -29,22 +57,34 @@ void Trips::FlowPoint::initWidgets()
 	_layout_main->setSpacing(Global::Sizes::default_spacing);
 
 	_combo_type = new Base::ComboBox(this);
-	for (size_t i = 0; i < num_of_point_types; ++i) {
-		_combo_type->addItem(Data::pointName(static_cast<PointTypes>(i)), i);
-	}
+	_combo_type->addItem(Data::pointName(PointTypes::Country), static_cast<int>(PointTypes::Country));
+	_combo_type->addItem(Data::pointName(PointTypes::City), static_cast<int>(PointTypes::City));
+	_combo_type->addItem(Data::pointName(PointTypes::Place), static_cast<int>(PointTypes::Place));
+	_combo_type->addItem(Data::pointName(PointTypes::NewYear), static_cast<int>(PointTypes::NewYear));
 	_combo_type->setCurrentIndex(-1);
 	connect(_combo_type, &Base::ComboBox::currentDataChanged,
-			this, &FlowPoint::onTypeChanged);
+			this, &FlowPoint::typeChanged);
 	_layout_main->addWidget(_combo_type, 25);
 
 	_combo_name = new Base::ComboEdit(this);
+	_combo_name->lineEdit()->setPlaceholderText(tr("Название"));
 	_layout_main->addWidget(_combo_name, 50);
 
 	_edit_accommodation = new QLineEdit(this);
+	_edit_accommodation->setPlaceholderText(tr("Жильё"));
+	QString accommodation_tooltip;
+	accommodation_tooltip += tr("Список жилья, разделённый знаками '+'");
+	accommodation_tooltip += "<br>";
+	accommodation_tooltip += Helper::htmlTableStart();
+	for (size_t i = 0; i < num_of_accommodation_types; ++i) {
+		accommodation_tooltip += Helper::htmlTableRow(
+			Data::accommodationShortName(static_cast<AccommodationTypes>(i)),
+			Data::accommodationFullName(static_cast<AccommodationTypes>(i)),
+			20
+		);
+	}
+	accommodation_tooltip += Helper::htmlTableEnd();
+	_edit_accommodation->setToolTip(accommodation_tooltip);
+	_edit_accommodation->setToolTipDuration(1000000);
 	_layout_main->addWidget(_edit_accommodation, 25);
-}
-
-void Trips::FlowPoint::onTypeChanged(int type)
-{
-	emit typeChanged(static_cast<PointTypes>(type));
 }

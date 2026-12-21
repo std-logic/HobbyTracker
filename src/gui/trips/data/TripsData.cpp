@@ -5,18 +5,14 @@ void Trips::Data::addPointFromString(const QString& str, const QString& delimite
 	if (str.isEmpty()) { return; }
 	auto values = str.split(delimiter, Qt::KeepEmptyParts);
 	TripPoint point;
-	if (values.size() >= 1) { point.type = static_cast<PointTypes>(values[0].toInt()); }
-	if (values.size() >= 2) { point.name = values[1]; }
+	if (values.size() >= 1) {
+		point.type = static_cast<PointTypes>(values[0].toInt());
+	}
+	if (values.size() >= 2) {
+		point.name = values[1];
+	}
 	if (values.size() >= 3) {
-		const auto str_list = values[2].split(QChar('+'), Qt::SkipEmptyParts);
-		for (const auto& str : str_list) {
-			for (size_t i = 0; i < num_of_accommodation_types; ++i) {
-				if (str == accommodation_universal_names[i]) {
-					point.accommodation.push_back(static_cast<AccommodationTypes>(i));
-					break;
-				}
-			}
-		}
+		point.accommodation_list = accommodationFromUniversalNamesString(values[2]);
 	}
 	_points.push_back(point);
 }
@@ -28,14 +24,10 @@ QString Trips::Data::pointToString(size_t index, const QString& delimiter) const
 		const auto& point = _points[index];
 		str = QString::number(static_cast<int>(point.type));
 		if (point.type < PointTypes::NewYear) {
-			str += delimiter + point.name + delimiter;
-			for (bool first = true; auto accommodation : point.accommodation) {
-				if (accommodation < AccommodationTypes::NumOfAccommodationTypes) {
-					if (first)	{ first = false; }
-					else		{ str += QChar('+'); }
-					str += accommodation_universal_names[static_cast<int>(accommodation)];
-				}
-			}
+			str += delimiter;
+			str += point.name;
+			str += delimiter;
+			str += accommodationToUniversalNamesString(point.accommodation_list);
 		}
 	}
 	return str;
@@ -44,10 +36,25 @@ QString Trips::Data::pointToString(size_t index, const QString& delimiter) const
 QString Trips::Data::pointsToString() const
 {
 	QString str;
+	QString delimiter;
+	for (const auto& point : _points) {
+		if (point.type == PointTypes::Country) {
+			str += delimiter;
+			str += QStringLiteral("[");
+			str += point.name;
+			str += QStringLiteral("]");
+			delimiter = QStringLiteral(" ");
+		} else if ((point.type == PointTypes::City) ||
+				   (point.type == PointTypes::Place)) {
+			str += delimiter;
+			str += point.name;
+			delimiter = QStringLiteral(" → ");
+		}
+	}
 	if (!_tags.isEmpty()) {
-		str += " (";
+		str += QStringLiteral(" (");
 		str += tagsToString(QStringLiteral(" • "));
-		str += ")";
+		str += QStringLiteral(")");
 	}
 	return str;
 }
@@ -84,7 +91,7 @@ QStringList Trips::Data::citiesUnique() const
 		if (point.type == PointTypes::Country) {
 			country = point.name;
 		} else if (point.type == PointTypes::City) {
-			QString city_str = country + ", " + point.name;
+			QString city_str = country + QStringLiteral(", ") + point.name;
 			if (!list_of_cities.contains(city_str)) {
 				list_of_cities.append(city_str);
 			}
@@ -150,4 +157,62 @@ QString Trips::Data::accommodationFullName(AccommodationTypes type)
 		case AccommodationTypes::GuestHouse:	return tr("Гостевые дома");
 		default:								return tr("?");
 	}
+}
+
+Trips::Data::AccommodationList Trips::Data::accommodationFromUniversalNamesString(
+		const QString& universal_str)
+{
+	AccommodationList accommodation;
+	const auto str_list = universal_str.split(QChar('+'), Qt::SkipEmptyParts);
+	for (const auto& str : str_list) {
+		for (size_t i = 0; i < num_of_accommodation_types; ++i) {
+			if (str == accommodation_universal_names[i]) {
+				accommodation.push_back(static_cast<AccommodationTypes>(i));
+				break;
+			}
+		}
+	}
+	return accommodation;
+}
+
+QString Trips::Data::accommodationToUniversalNamesString(
+		const AccommodationList& accommodation_list)
+{
+	QString str;
+	for (bool first = true; auto accommodation : accommodation_list) {
+		if (accommodation < AccommodationTypes::NumOfAccommodationTypes) {
+			if (first) { first = false; } else { str += QChar('+'); }
+			str += accommodation_universal_names[static_cast<int>(accommodation)];
+		}
+	}
+	return str;
+}
+
+Trips::Data::AccommodationList Trips::Data::accommodationFromShortNamesString(
+		const QString& short_str)
+{
+	AccommodationList accommodation;
+	const auto str_list = short_str.split(QChar('+'), Qt::SkipEmptyParts);
+	for (const auto& str : str_list) {
+		for (size_t i = 0; i < num_of_accommodation_types; ++i) {
+			if (str == accommodationShortName(static_cast<AccommodationTypes>(i))) {
+				accommodation.push_back(static_cast<AccommodationTypes>(i));
+				break;
+			}
+		}
+	}
+	return accommodation;
+}
+
+QString Trips::Data::accommodationToShortNamesString(
+		const AccommodationList& accommodation_list)
+{
+	QString str;
+	for (bool first = true; auto accommodation : accommodation_list) {
+		if (accommodation < AccommodationTypes::NumOfAccommodationTypes) {
+			if (first) { first = false; } else { str += QChar('+'); }
+			str += accommodationShortName(accommodation);
+		}
+	}
+	return str;
 }

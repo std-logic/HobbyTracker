@@ -73,6 +73,8 @@ void Trips::WidgetData::copyDataToGui()
 	_flow_tags->setValues(_data.tags());
 
 	_flow_points->setCountries(_data_list.listOfCountries());
+	_flow_points->setCities(_data_list.citiesByCountries());
+	_flow_points->setValues(_data.points());
 }
 
 bool Trips::WidgetData::copyGuiToData()
