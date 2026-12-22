@@ -29,9 +29,12 @@ private slots:
 	void addPoint(const Trips::Data::TripPoint& data_point);
 	void onTypeChanged(Trips::FlowPoint* flow_point, Trips::PointTypes type);
 	void onCountryChanged(Trips::FlowPoint* country_flow_point, const QString& country);
+	void onWidgetDeleted(int index);
+	void onWidgetMoved(int from, int to);
 
 private:
 	QString countryAtPoint(FlowPoint* flow_point) const;
+	void updateNamesEverywhere();
 
 private:
 	DataList::ListOfStrings _list_of_countries;

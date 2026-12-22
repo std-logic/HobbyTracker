@@ -11,6 +11,10 @@ Trips::FlowPoints::FlowPoints(QWidget* parent)
 		if (isEmpty()) { data_point.type = PointTypes::Country; }
 		addPoint(data_point);
 	});
+	connect(this, &FlowPoints::widgetDeleted,
+			this, &FlowPoints::onWidgetDeleted);
+	connect(this, &FlowPoints::widgetMoved,
+			this, &FlowPoints::onWidgetMoved);
 }
 
 void Trips::FlowPoints::setCountries(const DataList::ListOfStrings& list_of_countries)
@@ -145,12 +149,27 @@ void Trips::FlowPoints::onCountryChanged(FlowPoint* country_flow_point, const QS
 	for (int i = index + 1; i < count(); ++i) {
 		auto flow_point = pointAt(i);
 		switch (flow_point->type()) {
-			case PointTypes::Country:	return; // ... till the next country
-			case PointTypes::City:		flow_point->updateNames(cities);	break;
-			case PointTypes::Place:		flow_point->updateNames(places);	break;
+			case PointTypes::Country:
+				return; // ... till the next country
+			case PointTypes::City:
+				flow_point->updateNames(cities);
+			break;
+			case PointTypes::Place:
+				flow_point->updateNames(places);
+			break;
 			default: break;
 		}
 	}
+}
+
+void Trips::FlowPoints::onWidgetDeleted(int /*index*/)
+{
+	updateNamesEverywhere();
+}
+
+void Trips::FlowPoints::onWidgetMoved(int /*from*/, int /*to*/)
+{
+	updateNamesEverywhere();
 }
 
 QString Trips::FlowPoints::countryAtPoint(FlowPoint* flow_point) const
@@ -165,4 +184,36 @@ QString Trips::FlowPoints::countryAtPoint(FlowPoint* flow_point) const
 		--index;
 	}
 	return QString();
+}
+
+void Trips::FlowPoints::updateNamesEverywhere()
+{
+	std::set<QString> cities, places;
+	for (int i = 0; i < count(); ++i) {
+		auto flow_point = pointAt(i);
+		switch (flow_point->type()) {
+			case PointTypes::Country:
+			{
+				auto country = flow_point->name();
+				if (!country.isEmpty() && _cities_by_countries.contains(country)) {
+					cities = _cities_by_countries[country];
+				} else {
+					cities.clear();
+				}
+				if (!country.isEmpty() && _places_by_countries.contains(country)) {
+					places = _places_by_countries[country];
+				} else {
+					places.clear();
+				}
+			}
+			break;
+			case PointTypes::City:
+				flow_point->updateNames(cities);
+			break;
+			case PointTypes::Place:
+				flow_point->updateNames(places);
+			break;
+			default: break;
+		}
+	}
 }
