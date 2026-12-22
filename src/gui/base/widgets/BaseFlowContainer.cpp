@@ -62,8 +62,8 @@ void Base::FlowContainer::addWidget(FlowItem* widget)
 {
 	connect(widget, &FlowItem::delWidget, this, [this](QWidget* widget) {
 		int index = _layout_flow->indexOf(widget);
-		if (index != -1) { emit widgetDeleted(index); }
 		delWidget(widget);
+		if (index != -1) { emit widgetDeleted(index); }
 	});
 	widget->setFixedWidth(_fixed_item_width);
 	_layout_flow->addWidget(widget);
@@ -215,11 +215,11 @@ void Base::FlowContainer::movePlaceholder(const QPoint& position)
 
 void Base::FlowContainer::finishDragging()
 {
+	_layout_flow->changeWidget(_placeholder_index, _dragged_widget);
+
 	if (_placeholder_index != _dragged_index) {
 		emit widgetMoved(_dragged_index, _placeholder_index);
 	}
-
-	_layout_flow->changeWidget(_placeholder_index, _dragged_widget);
 
 	_dragged_widget = nullptr;
 	_dragged_index = -1;
