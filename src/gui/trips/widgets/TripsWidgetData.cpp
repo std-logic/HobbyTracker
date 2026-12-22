@@ -45,9 +45,6 @@ void Trips::WidgetData::initWidgets()
 	add(tr("Дней:"), _edit_time);
 	_edit_time->setValidator(new QIntValidator(0, 1000, _edit_time));
 
-	add(tr("Фото:"), _widget_photos);
-	_widget_photos->setMode(Base::WidgetFileEdit::ChooseMode::File);
-
 	add(tr("Теги:"), _flow_tags);
 	_flow_tags->setFixedItemWidth(260);
 
@@ -55,6 +52,9 @@ void Trips::WidgetData::initWidgets()
 
 	add(tr("Маршрут:"), _flow_points);
 	_flow_points->setFixedItemWidth(393);
+
+	add(tr("Фото:"), _widget_photos);
+	_widget_photos->setMode(Base::WidgetFileEdit::ChooseMode::File);
 }
 
 void Trips::WidgetData::copyDataToGui()
@@ -74,6 +74,7 @@ void Trips::WidgetData::copyDataToGui()
 
 	_flow_points->setCountries(_data_list.listOfCountries());
 	_flow_points->setCities(_data_list.citiesByCountries());
+	_flow_points->setPlaces(_data_list.placesByCountries());
 	_flow_points->setValues(_data.points());
 }
 
@@ -93,8 +94,6 @@ bool Trips::WidgetData::copyGuiToData()
 	}
 	_data.setTime(_edit_time->text().toUInt());
 
-	_data.setPhotoLink(_widget_photos->text());
-
 	_data.setTags(_flow_tags->values());
 
 	if (!_flow_points->isValid()) {
@@ -102,6 +101,8 @@ bool Trips::WidgetData::copyGuiToData()
 		return false;
 	}
 	_data.setPoints(_flow_points->values());
+
+	_data.setPhotoLink(_widget_photos->text());
 
 	return true;
 }

@@ -6,11 +6,14 @@
 Trips::FlowPoints::FlowPoints(QWidget* parent)
 	: Base::FlowContainer{parent}
 {
-	connect(this, &FlowPoints::addWidgetRequest,
-			this, [this]() { addPoint({}); });
+	connect(this, &FlowPoints::addWidgetRequest, this, [this]() {
+		Data::TripPoint data_point;
+		if (isEmpty()) { data_point.type = PointTypes::Country; }
+		addPoint(data_point);
+	});
 }
 
-void Trips::FlowPoints::setCountries(const std::set<QString>& list_of_countries)
+void Trips::FlowPoints::setCountries(const DataList::ListOfStrings& list_of_countries)
 {
 	_list_of_countries = list_of_countries;
 }
@@ -18,6 +21,11 @@ void Trips::FlowPoints::setCountries(const std::set<QString>& list_of_countries)
 void Trips::FlowPoints::setCities(const DataList::CitiesByCountries& cities_by_countries)
 {
 	_cities_by_countries = cities_by_countries;
+}
+
+void Trips::FlowPoints::setPlaces(const DataList::PlacesByCountries& places_by_countries)
+{
+	_places_by_countries = places_by_countries;
 }
 
 void Trips::FlowPoints::setValues(const Data::TripPoints& data_points)
@@ -53,11 +61,6 @@ bool Trips::FlowPoints::isValid() const
 	return true;
 }
 
-QString Trips::FlowPoints::countryAtPoint(FlowPoint* flow_point) const
-{
-	// int index = indexOf(flow_point->parent());
-}
-
 Trips::FlowPoint* Trips::FlowPoints::pointAt(int index) const
 {
 	return dynamic_cast<Trips::FlowPoint*>(widgetAt(index));
@@ -69,8 +72,13 @@ void Trips::FlowPoints::addPoint(const Trips::Data::TripPoint& data_point)
 	auto flow_point = new FlowPoint(item);
 	onTypeChanged(flow_point, data_point.type);
 	flow_point->setValue(data_point);
-	connect(flow_point, &FlowPoint::typeChanged, this, [flow_point,this](int type) {
+	connect(flow_point, &FlowPoint::typeChanged,
+			this, [flow_point,this](int type) {
 		onTypeChanged(flow_point, static_cast<PointTypes>(type));
+	});
+	connect(flow_point, &FlowPoint::countryChanged,
+			this, [flow_point,this](const QString& country) {
+		onCountryChanged(flow_point, country);
 	});
 	item->addWidget(flow_point);
 	addWidget(item);
@@ -85,15 +93,28 @@ void Trips::FlowPoints::onTypeChanged(Trips::FlowPoint* flow_point, PointTypes t
 			flow_point->setNames(_list_of_countries);
 		break;
 		case PointTypes::City:
+		{
 			flow_point->enableName(true);
 			flow_point->enableAccommodation(true);
-			// if (_cities_by_countries.contains())
-			flow_point->setNames({});
+			auto country = countryAtPoint(flow_point);
+			if (!country.isEmpty() && _cities_by_countries.contains(country)) {
+				flow_point->updateNames(_cities_by_countries[country]);
+			} else {
+				flow_point->clearNames();
+			}
+		}
 		break;
 		case PointTypes::Place:
+		{
 			flow_point->enableName(true);
 			flow_point->enableAccommodation(true);
-			flow_point->setNames({});
+			auto country = countryAtPoint(flow_point);
+			if (!country.isEmpty() && _places_by_countries.contains(country)) {
+				flow_point->updateNames(_places_by_countries[country]);
+			} else {
+				flow_point->clearNames();
+			}
+		}
 		break;
 		case PointTypes::NewYear:
 			flow_point->enableName(false);
@@ -104,4 +125,44 @@ void Trips::FlowPoints::onTypeChanged(Trips::FlowPoint* flow_point, PointTypes t
 			flow_point->enableAccommodation(false);
 		break;
 	}
+}
+
+void Trips::FlowPoints::onCountryChanged(FlowPoint* country_flow_point, const QString& country)
+{
+	int index = indexOf(country_flow_point->parentWidget());
+	if ((index < 0) || (index == (count() - 1))) { return; }
+
+	std::set<QString> cities;
+	if (!country.isEmpty() && _cities_by_countries.contains(country)) {
+		cities = _cities_by_countries[country];
+	}
+	std::set<QString> places;
+	if (!country.isEmpty() && _places_by_countries.contains(country)) {
+		places = _places_by_countries[country];
+	}
+
+	// change cities and places names from the next point ...
+	for (int i = index + 1; i < count(); ++i) {
+		auto flow_point = pointAt(i);
+		switch (flow_point->type()) {
+			case PointTypes::Country:	return; // ... till the next country
+			case PointTypes::City:		flow_point->updateNames(cities);	break;
+			case PointTypes::Place:		flow_point->updateNames(places);	break;
+			default: break;
+		}
+	}
+}
+
+QString Trips::FlowPoints::countryAtPoint(FlowPoint* flow_point) const
+{
+	int index = indexOf(flow_point->parentWidget());
+	if (index < 0) { index = count() - 1; }
+	while (index >= 0) {
+		auto flow_point = pointAt(index);
+		if (flow_point->type() == PointTypes::Country) {
+			return flow_point->name();
+		}
+		--index;
+	}
+	return QString();
 }

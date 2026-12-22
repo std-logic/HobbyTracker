@@ -34,6 +34,16 @@ void Trips::FlowPoint::setNames(const std::set<QString>& names)
 	_combo_name->setList(names);
 }
 
+void Trips::FlowPoint::updateNames(const std::set<QString>& names)
+{
+	_combo_name->updateList(names);
+}
+
+void Trips::FlowPoint::clearNames()
+{
+	_combo_name->updateList({});
+}
+
 void Trips::FlowPoint::setValue(const Data::TripPoint& point)
 {
 	_combo_type->setCurrentText(Data::pointName(point.type));
@@ -44,10 +54,20 @@ void Trips::FlowPoint::setValue(const Data::TripPoint& point)
 Trips::Data::TripPoint Trips::FlowPoint::value() const
 {
 	Data::TripPoint point;
-	point.type = static_cast<PointTypes>(_combo_type->currentData().toInt());
-	point.name = _combo_name->currentText();
+	point.type = type();
+	point.name = name();
 	point.accommodation_list = Data::accommodationFromShortNamesString(_edit_accommodation->text());
 	return point;
+}
+
+Trips::PointTypes Trips::FlowPoint::type() const
+{
+	return static_cast<PointTypes>(_combo_type->currentData().toInt());
+}
+
+QString Trips::FlowPoint::name() const
+{
+	return _combo_name->currentText();
 }
 
 void Trips::FlowPoint::initWidgets()
@@ -57,10 +77,14 @@ void Trips::FlowPoint::initWidgets()
 	_layout_main->setSpacing(Global::Sizes::default_spacing);
 
 	_combo_type = new Base::ComboBox(this);
-	_combo_type->addItem(Data::pointName(PointTypes::Country), static_cast<int>(PointTypes::Country));
-	_combo_type->addItem(Data::pointName(PointTypes::City), static_cast<int>(PointTypes::City));
-	_combo_type->addItem(Data::pointName(PointTypes::Place), static_cast<int>(PointTypes::Place));
-	_combo_type->addItem(Data::pointName(PointTypes::NewYear), static_cast<int>(PointTypes::NewYear));
+	_combo_type->addItem(Data::pointName(PointTypes::Country),
+						 static_cast<int>(PointTypes::Country));
+	_combo_type->addItem(Data::pointName(PointTypes::City),
+						 static_cast<int>(PointTypes::City));
+	_combo_type->addItem(Data::pointName(PointTypes::Place),
+						 static_cast<int>(PointTypes::Place));
+	_combo_type->addItem(Data::pointName(PointTypes::NewYear),
+						 static_cast<int>(PointTypes::NewYear));
 	_combo_type->setCurrentIndex(-1);
 	connect(_combo_type, &Base::ComboBox::currentDataChanged,
 			this, &FlowPoint::typeChanged);
@@ -68,6 +92,12 @@ void Trips::FlowPoint::initWidgets()
 
 	_combo_name = new Base::ComboEdit(this);
 	_combo_name->lineEdit()->setPlaceholderText(tr("Название"));
+	connect(_combo_name, &Base::ComboEdit::currentTextChanged,
+			this, [this](const QString& text) {
+		if (type() == PointTypes::Country) {
+			emit countryChanged(text);
+		}
+	});
 	_layout_main->addWidget(_combo_name, 50);
 
 	_edit_accommodation = new QLineEdit(this);

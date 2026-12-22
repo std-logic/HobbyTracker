@@ -45,9 +45,9 @@ private:
 	Base::WidgetDateEdit* _edit_date_start = nullptr;
 	Base::WidgetDateEdit* _edit_date_end = nullptr;
 	QLineEdit* _edit_time = nullptr;
-	Base::WidgetFileEdit* _widget_photos = nullptr;
 	Base::FlowWithComboEdit* _flow_tags = nullptr;
 	FlowPoints* _flow_points = nullptr;
+	Base::WidgetFileEdit* _widget_photos = nullptr;
 
 	DataList _data_list;
 	Data _data;

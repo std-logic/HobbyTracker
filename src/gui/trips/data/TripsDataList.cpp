@@ -143,6 +143,25 @@ Trips::DataList::NumbersByStringsVec Trips::DataList::numbersCitiesByCountries(s
 	return {};
 }
 
+Trips::DataList::PlacesByCountries Trips::DataList::placesByCountries() const
+{
+	PlacesByCountries list;
+	QString country;
+	for (const auto& data : _data_list) {
+		for (size_t i = 0; i < data.pointsNum(); ++i) {
+			const auto& point = data.point(i);
+			if (point.type == PointTypes::Country) {
+				country = point.name;
+			} else if (point.type == PointTypes::Place) {
+				if (!country.isEmpty()) {
+					list[country].insert(point.name);
+				}
+			}
+		}
+	}
+	return list;
+}
+
 Trips::DataList::SublistsByStrings Trips::DataList::tripsByTags() const
 {
 	return sublistsByStrings(&Data::tags);

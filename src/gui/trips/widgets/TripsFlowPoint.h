@@ -26,12 +26,17 @@ public:
 	void enableAccommodation(bool enabled);
 
 	void setNames(const std::set<QString>& names);
+	void updateNames(const std::set<QString>& names);
+	void clearNames();
 	void setValue(const Data::TripPoint& point);
 
 	Data::TripPoint value() const;
+	PointTypes type() const;
+	QString name() const;
 
 signals:
 	void typeChanged(int type);
+	void countryChanged(const QString& country);
 
 private:
 	void initWidgets();

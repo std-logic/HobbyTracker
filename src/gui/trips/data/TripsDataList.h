@@ -43,9 +43,12 @@ public:
 	NumbersByStringsVec numbersByCities(size_t max_num) const;
 	ListOfStrings listOfCities(const QString& country) const;
 
-	using CitiesByCountries = std::unordered_map<QString, std::unordered_set<QString>>;
+	using CitiesByCountries = std::unordered_map<QString, std::set<QString>>;
 	CitiesByCountries citiesByCountries() const;
 	NumbersByStringsVec numbersCitiesByCountries(size_t max_num) const;
+
+	using PlacesByCountries = std::unordered_map<QString, std::set<QString>>;
+	PlacesByCountries placesByCountries() const;
 
 	SublistsByStrings tripsByTags() const;
 	NumbersByStringsVec numbersByTags(size_t max_num) const;
