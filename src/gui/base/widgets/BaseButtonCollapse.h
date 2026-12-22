@@ -11,9 +11,6 @@ class ButtonCollapse : public QPushButton
 public:
 	explicit ButtonCollapse(QWidget* parent = nullptr);
 	virtual ~ButtonCollapse() = default;
-
-signals:
-
 };
 
 } // namespace Base

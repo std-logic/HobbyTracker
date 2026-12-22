@@ -25,6 +25,11 @@ int Base::FlowContainer::count() const
 	return _layout_flow->count();
 }
 
+bool Base::FlowContainer::isEmpty() const
+{
+	return _layout_flow->isEmpty();
+}
+
 QWidget* Base::FlowContainer::widgetAt(int index) const
 {
 	return dynamic_cast<Base::FlowItem*>(_layout_flow->itemAt(index)->widget())->widget();

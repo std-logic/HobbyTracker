@@ -10,6 +10,11 @@ Base::FlowWithLineEdit::FlowWithLineEdit(QWidget* parent)
 			this, [this]() { addLineEdit(QString()); });
 }
 
+void Base::FlowWithLineEdit::setPlaceholderText(const QString& text)
+{
+	_placeholder_text = text;
+}
+
 void Base::FlowWithLineEdit::setValues(const QStringList& texts, bool add_one_if_empty)
 {
 	for (const auto& text : texts) {
@@ -46,11 +51,6 @@ bool Base::FlowWithLineEdit::isValid() const
 QLineEdit* Base::FlowWithLineEdit::lineEditAt(int index) const
 {
 	return dynamic_cast<QLineEdit*>(widgetAt(index));
-}
-
-void Base::FlowWithLineEdit::setPlaceholderText(const QString& text)
-{
-	_placeholder_text = text;
 }
 
 void Base::FlowWithLineEdit::addLineEdit(const QString& text)

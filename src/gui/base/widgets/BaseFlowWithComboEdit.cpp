@@ -11,6 +11,11 @@ Base::FlowWithComboEdit::FlowWithComboEdit(QWidget* parent)
 			this, [this]() { addComboEdit(QString()); });
 }
 
+void Base::FlowWithComboEdit::setPlaceholderText(const QString& text)
+{
+	_placeholder_text = text;
+}
+
 void Base::FlowWithComboEdit::setList(const std::set<QString>& list_of_strings)
 {
 	_list_of_strings = list_of_strings;
@@ -47,11 +52,6 @@ bool Base::FlowWithComboEdit::isValid() const
 		}
 	}
 	return false;
-}
-
-void Base::FlowWithComboEdit::setPlaceholderText(const QString& text)
-{
-	_placeholder_text = text;
 }
 
 Base::ComboEdit* Base::FlowWithComboEdit::comboEditAt(int index) const

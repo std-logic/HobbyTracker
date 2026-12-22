@@ -28,6 +28,7 @@ public:
 	void setFixedItemWidth(int item_width) { _fixed_item_width = item_width; }
 
 	int count() const;
+	bool isEmpty() const;
 	QWidget* widgetAt(int index) const;
 	int indexOf(const QWidget* widget) const;
 

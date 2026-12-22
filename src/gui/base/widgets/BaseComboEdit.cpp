@@ -21,6 +21,13 @@ void Base::ComboEdit::setList(const std::set<QString>& list_of_strings, bool cho
 	setCurrentIndex(-1);
 }
 
+void Base::ComboEdit::updateList(const std::set<QString>& list_of_strings)
+{
+	auto text = lineEdit()->text();
+	setList(list_of_strings);
+	lineEdit()->setText(text);
+}
+
 void Base::ComboEdit::setTextAndList(const QString& text, const std::set<QString>& list_of_strings)
 {
 	setList(list_of_strings);

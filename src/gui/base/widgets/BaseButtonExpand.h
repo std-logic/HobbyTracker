@@ -11,9 +11,6 @@ class ButtonExpand : public QPushButton
 public:
 	explicit ButtonExpand(QWidget* parent = nullptr);
 	virtual ~ButtonExpand() = default;
-
-signals:
-
 };
 
 } // namespace Base

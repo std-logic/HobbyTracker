@@ -11,9 +11,6 @@ class ButtonSettings : public QPushButton
 public:
 	explicit ButtonSettings(QWidget* parent = nullptr);
 	virtual ~ButtonSettings() = default;
-
-signals:
-
 };
 
 } // namespace Base

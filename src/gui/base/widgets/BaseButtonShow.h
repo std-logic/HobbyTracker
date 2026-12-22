@@ -15,9 +15,6 @@ public:
 	virtual ~ButtonShow() = default;
 
 	void addSlaveWidgets(const std::vector<QWidget*>& widgets);
-
-signals:
-
 };
 
 } // namespace Base
