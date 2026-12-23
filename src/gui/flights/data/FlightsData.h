@@ -51,7 +51,7 @@ public:
 	{ return _points.size(); }
 	inline FlightPoints points() const
 	{ return _points; }
-	inline FlightPoint point(size_t index) const
+	inline const FlightPoint& point(size_t index) const
 	{ return _points[index]; }
 	QString pointToString(size_t index, const QString& delimiter = ", ", bool full = true) const;
 	QString pointsToString(const QString& delimiter_points = "  →  ",
