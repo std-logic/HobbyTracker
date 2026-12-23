@@ -35,7 +35,6 @@ public:
 	static QIcon icon(const QString& country);
 
 	static QString region(const QString& country);
-	static QStringList region(const QStringList& countries);
 
 	static QString comment(const QString& country);
 

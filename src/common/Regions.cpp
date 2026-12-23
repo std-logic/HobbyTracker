@@ -63,19 +63,7 @@ QString Regions::region(const QString& country)
 {
 	return	_country_data.contains(country) ?
 			_country_data[country].region :
-			QStringLiteral("Неизвестный");
-}
-
-QStringList Regions::region(const QStringList& countries)
-{
-	QStringList regions;
-	for (const auto& country : countries) {
-		auto reg = region(country);
-		if (!regions.contains(reg)) {
-			regions.append(reg);
-		}
-	}
-	return regions;
+			tr("Неизвестный");
 }
 
 QString Regions::comment(const QString& country)
@@ -115,21 +103,28 @@ QStringList Regions::missingCountries(const QString& region,
 QString Regions::progress(const QString& region,
 		const std::unordered_set<QString>& present_countries)
 {
-	int present_num = present_countries.size(), former_num = 0, union_num = 0;
+	int present_num = present_countries.size(), former_num = 0, union_num = 0, unknown_num = 0;
 	for (const auto& country : present_countries) {
-		const auto& data = _country_data[country];
-		if (data.is_former || data.is_union) {
+		if (_country_data.contains(country)) {
+			const auto& data = _country_data[country];
+			if (data.is_former || data.is_union) {
+				--present_num;
+				if (data.is_former) { ++former_num; }
+				if (data.is_union) { ++union_num; }
+			}
+		} else {
 			--present_num;
-			if (data.is_former) { ++former_num; }
-			if (data.is_union) { ++union_num; }
+			++unknown_num;
 		}
 	}
 
 	const int w = 130;
-	QString text;
-	text += Helper::htmlTableStart();
-	auto percent_str = Helper::percentString(present_num, _region_countries[region].size());
-	text += Helper::htmlTableRow(tr("Всего стран"), percent_str, w);
+	QString text = Helper::htmlTableStart();
+
+	if ((present_num > 0) && _region_countries.contains(region)) {
+		auto percent_str = Helper::percentString(present_num, _region_countries[region].size());
+		text += Helper::htmlTableRow(tr("Всего стран"), percent_str, w);
+	}
 
 	if (former_num > 0) {
 		text += Helper::htmlTableRow(tr("Исчезнувших"), QString::number(former_num), w);
@@ -137,6 +132,10 @@ QString Regions::progress(const QString& region,
 
 	if (union_num > 0) {
 		text += Helper::htmlTableRow(tr("Объединений"), QString::number(union_num), w);
+	}
+
+	if (unknown_num > 0) {
+		text += Helper::htmlTableRow(tr("Неизвестных стран"), QString::number(unknown_num), w);
 	}
 
 	text += Helper::htmlTableEnd();
@@ -157,22 +156,27 @@ QString Regions::progress(const QString& region,
 
 QString Regions::progress(const std::unordered_set<QString>& present_countries)
 {
-	int present_num = present_countries.size(), former_num = 0, union_num = 0;
+	int present_num = present_countries.size(), former_num = 0, union_num = 0, unknown_num = 0;
 	std::unordered_map<QString, int> present_num_by_regions;
 	for (const auto& country : present_countries) {
-		const auto& data = _country_data[country];
-		if (data.is_former || data.is_union) {
-			--present_num;
-			if (data.is_former) { ++former_num; }
-			if (data.is_union) { ++union_num; }
+		if (_country_data.contains(country)) {
+			const auto& data = _country_data[country];
+			if (data.is_former || data.is_union) {
+				--present_num;
+				if (data.is_former) { ++former_num; }
+				if (data.is_union) { ++union_num; }
+			} else {
+				++present_num_by_regions[data.region];
+			}
 		} else {
-			++present_num_by_regions[data.region];
+			--present_num;
+			++unknown_num;
 		}
 	}
 
 	const int w = 130;
-	QString text;
-	text += Helper::htmlTableStart();
+	QString text = Helper::htmlTableStart();
+
 	auto percent_str = Helper::percentString(present_num, _countries_total_num);
 	text += Helper::htmlTableRow(tr("Всего стран"), percent_str, w);
 
@@ -191,6 +195,10 @@ QString Regions::progress(const std::unordered_set<QString>& present_countries)
 
 	if (union_num > 0) {
 		text += Helper::htmlTableRow(tr("Объединений"), QString::number(union_num), w);
+	}
+
+	if (unknown_num > 0) {
+		text += Helper::htmlTableRow(tr("Неизвестных"), QString::number(unknown_num), w);
 	}
 
 	text += Helper::htmlTableEnd();
