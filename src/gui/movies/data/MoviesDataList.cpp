@@ -15,7 +15,7 @@ Movies::DataList::Summary Movies::DataList::summary(
 		if (data.kind() == QStringLiteral("Сериал")) { ++sum.series_num; }
 		if (data.kind() == QStringLiteral("Мультфильм")) { ++sum.animation_num; }
 		if (data.kind() == QStringLiteral("Мультсериал")) { ++sum.animation_series_num; }
-		auto countries = data.countries();
+		const auto countries = data.countries();
 		for (const auto& country : countries) {
 			auto synonym_for_country = synonyms.contains(country) ? synonyms.at(country) : country;
 			sum.list_of_countries.insert(synonym_for_country);
@@ -114,7 +114,7 @@ Movies::DataList::Sublists2ByStrings Movies::DataList::moviesByRegions(
 	Sublists2ByStrings list;
 	for (const auto& data : _data_list) {
 		if (favorites_only && !data.isFavorite()) { continue; }
-		auto countries = data.countries();
+		const auto countries = data.countries();
 		std::set<QString> unique_countries;
 		for (const auto& country : countries) {
 			auto synonym_for_country = synonyms.contains(country) ? synonyms.at(country) : country;
@@ -134,7 +134,7 @@ Movies::DataList::NumbersByStringsVec Movies::DataList::numbersByRegions(
 	NumbersByStrings list;
 	for (const auto& data : _data_list) {
 		if (favorites_only && !data.isFavorite()) { continue; }
-		auto countries = data.countries();
+		const auto countries = data.countries();
 		std::set<QString> unique_regions;
 		for (const auto& country : countries) {
 			auto synonym_for_country = synonyms.contains(country) ? synonyms.at(country) : country;
@@ -207,7 +207,7 @@ Movies::DataList::NumbersByStrings Movies::DataList::numbersByYears(uint32_t ste
 {
 	return numbersInRange(step, range_type, required_min, required_max,
 			[](const Data& data) { return data.yearStart(); },
-			[](const Data&)->int { return 1; },
+			[](const Data&)->uint32_t { return 1; },
 			[](uint32_t val, uint32_t step) { return Helper::epochString(val, step); },
 			[favorites_only](const Data& data)->bool { return !favorites_only || data.isFavorite(); }
 	);
