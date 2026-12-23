@@ -57,8 +57,9 @@ public:
 	inline bool isCurr() const
 	{ return _date_end.isEmpty(); }
 
-	inline uint32_t year() const
-	{ return (_date_start.size() >= 4) ? _date_start.first(4).toUInt() : Global::undefined_value; }
+	uint32_t yearStart() const;
+	uint32_t yearEnd() const;
+	std::pair<uint32_t, uint32_t> years() const;
 
 	inline void setTime(uint32_t time)
 	{ _time = time; }
@@ -98,13 +99,9 @@ public:
 	QString pointToString(size_t index, const QString& delimiter = ", ") const;
 	QString pointsToString() const;
 
-	// inline QString country(size_t index) const
-	// { return _points[index].country; }
 	QStringList countriesUnique() const;
 	QStringList countriesAll() const;
 
-	// inline QString city(size_t index) const
-	// { return _points[index].name; }
 	QStringList citiesUnique() const;
 	QStringList citiesAll() const;
 

@@ -9,7 +9,8 @@ Trips::DataList::Summary Trips::DataList::summary() const
 	Summary sum;
 	std::unordered_set<QString> list_of_cities;
 	for (const auto& data : _data_list) {
-		Helper::checkMinMax(data.year(), &sum.min_year, &sum.max_year);
+		Helper::checkMin(data.yearStart(), &sum.min_year);
+		Helper::checkMax(data.yearEnd(), &sum.max_year);
 		sum.total_time += data.time();
 		for (size_t i = 0; i < data.pointsNum(); ++i) {
 			const auto& point = data.point(i);
@@ -37,11 +38,16 @@ void Trips::DataList::sort()
 	std::ranges::sort(_data_list, {}, &Data::dateStart);
 }
 
+Trips::DataList::SublistsByStrings Trips::DataList::tripsByYears(uint32_t step) const
+{
+	return sublistsByEpochStrings(&Data::years, step);
+}
+
 Trips::DataList::NumbersByStrings Trips::DataList::numbersByYears(uint32_t step,
 		RangeTypes range_type, uint32_t required_min, uint32_t required_max) const
 {
 	return numbersInRange(step, range_type, required_min, required_max,
-			[](const Data& data) { return data.year(); },
+			[](const Data& data) { return data.years(); },
 			[](uint32_t val, uint32_t step) { return Helper::epochString(val, step); });
 }
 

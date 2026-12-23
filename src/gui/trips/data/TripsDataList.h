@@ -28,6 +28,7 @@ public:
 
 	void sort() override;
 
+	SublistsByStrings tripsByYears(uint32_t step = 1) const;
 	NumbersByStrings numbersByYears(uint32_t step = 1,
 			RangeTypes range_type = RangeTypes::Discrete,
 			uint32_t required_min = 0, uint32_t required_max = 0) const;

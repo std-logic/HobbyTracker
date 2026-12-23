@@ -32,31 +32,33 @@ void Trips::WidgetDataList::update(const DataList& data_list)
 
 void Trips::WidgetDataList::showByYears(const DataList& data_list)
 {
-	// enum Columns {CLMN_DATE, CLMN_COUNT, CLMN_DIST, CLMN_POINTS};
-	// setSearchColumns({CLMN_POINTS});
-	// initColumns({tr("Год / Дата"), tr("К-во"), tr("Километров"), tr("Маршрут")},
-	// 			{WIDTH_DATE, WIDTH_COUNT, WIDTH_DIST, WIDTH_POINTS});
-	// initSorting(CLMN_DATE, Qt::DescendingOrder);
+	enum Columns {CLMN_DATE, CLMN_COUNT, CLMN_TIME, CLMN_POINTS, CLMN_PHOTOS};
+	setSearchColumns({CLMN_DATE, CLMN_POINTS});
+	initColumns({tr("Год / Даты"), tr("К-во"), tr("Дней"), tr("Маршрут"), ""},
+				{WIDTH_DATE, WIDTH_COUNT, WIDTH_TIME, WIDTH_POINTS, WIDTH_PHOTOS});
+	initPhotoColumn(CLMN_PHOTOS);
+	initSorting(CLMN_DATE, Qt::DescendingOrder);
 
-	// auto flights_by_years = data_list.flightsByYears();
-	// auto curr_year = QString::number(QDate::currentDate().year());
+	auto trips_by_years = data_list.tripsByYears();
+	auto curr_year = QString::number(QDate::currentDate().year());
 
-	// for (const auto& [year, flights] : flights_by_years) {
-	// 	auto item_year = new Base::WidgetTreeItem(this, Global::Colors::tree_level_1);
-	// 	item_year->setText(CLMN_DATE, year);
-	// 	item_year->setNumb(CLMN_COUNT, DataList::flightsNumInSublist(flights));
-	// 	item_year->setNumb(CLMN_DIST, DataList::distInSublist(flights));
-	// 	if (year == curr_year) { item_year->setExpanded(true); }
+	for (const auto& [year, trips] : trips_by_years) {
+		auto item_year = new Base::WidgetTreeItem(this, Global::Colors::tree_level_1);
+		item_year->setText(CLMN_DATE, year);
+		item_year->setNumb(CLMN_COUNT, trips.size());
+		if (year == curr_year) { item_year->setExpanded(true); }
 
-	// 	for (const auto flight : flights) {
-	// 		auto item_flight = new Base::WidgetTreeItem(item_year);
-	// 		item_flight->setText(CLMN_DATE, flight->date());
-	// 		item_flight->setNumb(CLMN_DIST, flight->distTotal());
-	// 		item_flight->setText(CLMN_POINTS, flight->pointsToString());
-	// 		item_flight->setHoveredToolTip(flight->summaryString());
-	// 		item_flight->setId(flight->id());
-	// 	}
-	// }
+		for (const auto trip : trips) {
+			auto item_trip = new Base::WidgetTreeItem(item_year);
+			item_trip->setText(CLMN_DATE, trip->dates());
+			item_trip->setNumb(CLMN_TIME, trip->time());
+			item_trip->setText(CLMN_POINTS, trip->pointsToString());
+			item_trip->setPhotoLink(CLMN_PHOTOS, _photo_dir, trip->photoLink());
+			item_trip->setHoveredToolTip(trip->summaryString());
+			item_trip->setId(trip->id());
+			if (trip->isCurr()) { item_trip->setBackgroundEverywhere(Colors::curr_trip); }
+		}
+	}
 }
 
 void Trips::WidgetDataList::showByRegions(const DataList& data_list)

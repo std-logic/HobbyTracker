@@ -1,5 +1,26 @@
 #include "TripsData.h"
 
+#include <QDate>
+
+uint32_t Trips::Data::yearStart() const
+{
+	return (_date_start.size() >= 4) ?
+			_date_start.first(4).toUInt() :
+			Global::undefined_value;
+}
+
+uint32_t Trips::Data::yearEnd() const
+{
+	return (_date_end.size() >= 4) ?
+			_date_end.first(4).toUInt() :
+			QDate::currentDate().year();
+}
+
+std::pair<uint32_t, uint32_t> Trips::Data::years() const
+{
+	return {yearStart(), yearEnd()};
+}
+
 void Trips::Data::addPointFromString(const QString& str, const QString& delimiter)
 {
 	if (str.isEmpty()) { return; }
