@@ -140,7 +140,12 @@ Trips::DataList::CitiesByCountries Trips::DataList::citiesByCountries() const
 
 Trips::DataList::NumbersByStringsVec Trips::DataList::numbersCitiesByCountries(size_t max_num) const
 {
-	return {};
+	auto cities_by_countries = citiesByCountries();
+	NumbersByStrings list;
+	for (const auto& [country, cities] : cities_by_countries) {
+		list[country] = cities.size();
+	}
+	return sortedVec(list, max_num);
 }
 
 Trips::DataList::PlacesByCountries Trips::DataList::placesByCountries() const

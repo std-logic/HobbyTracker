@@ -161,24 +161,24 @@ void Trips::WidgetDataList::showByCities(const DataList& data_list)
 
 void Trips::WidgetDataList::showByCitiesNum(const DataList& data_list)
 {
-	// enum Columns {CLMN_AIRPORTS, CLMN_COUNT};
-	// setSearchColumns({CLMN_AIRPORTS});
-	// initColumns({tr("Страна / Аэропорт"), tr("К-во")},
-	// 			{WIDTH_DATE, 0});
-	// initSorting(CLMN_AIRPORTS);
+	enum Columns {CLMN_CITIES, CLMN_COUNT};
+	setSearchColumns({CLMN_CITIES});
+	initColumns({tr("Страна / Город"), tr("К-во")},
+				{WIDTH_DATE, 0});
+	initSorting(CLMN_CITIES);
 
-	// auto airports_by_countries = data_list.airportsByCountries();
+	auto cities_by_countries = data_list.citiesByCountries();
 
-	// for (const auto& [country, airports] : airports_by_countries) {
-	// 	auto item_country = new Base::WidgetTreeItem(this, Global::Colors::tree_level_1);
-	// 	item_country->setCountry(CLMN_AIRPORTS, country);
-	// 	item_country->setNumb(CLMN_COUNT, airports.size());
+	for (const auto& [country, cities] : cities_by_countries) {
+		auto item_country = new Base::WidgetTreeItem(this, Global::Colors::tree_level_1);
+		item_country->setCountry(CLMN_CITIES, country);
+		item_country->setNumb(CLMN_COUNT, cities.size());
 
-	// 	for (const auto& airport : airports) {
-	// 		auto item_airport = new Base::WidgetTreeItem(item_country);
-	// 		item_airport->setText(CLMN_AIRPORTS, airport);
-	// 	}
-	// }
+		for (const auto& city : cities) {
+			auto item_city = new Base::WidgetTreeItem(item_country);
+			item_city->setText(CLMN_CITIES, city);
+		}
+	}
 }
 
 void Trips::WidgetDataList::showByTags(const DataList& data_list)
