@@ -33,6 +33,7 @@ public:
 	using DataMethodReturningString = QString (T::*)() const;
 	using DataMethodReturningStringList = QStringList (T::*)() const;
 	using DataMethodReturningInteger = uint32_t (T::*)() const;
+	using DataMethodReturningIntegerRange = std::pair<uint32_t, uint32_t> (T::*)() const;
 	using DataMethodReturningBool = bool (T::*)() const;
 	using Synonyms = std::unordered_map<QString, QString>;
 	using Favorites = std::unordered_set<QString>;
@@ -223,6 +224,26 @@ public:
 		for (const auto& data : _data_list) {
 			if (condition_on && !(data.*condition)()) { continue; }
 			list[Helper::epochString((data.*method)(), step)].push_back(&data);
+		}
+		return list;
+	}
+
+	// Return items, grouped by epoch strings (years, decades, centuries) from method returning range
+	SublistsByStrings sublistsByEpochStrings(DataMethodReturningIntegerRange method,
+			uint32_t step) const
+	{
+		SublistsByStrings list;
+		for (const auto& data : _data_list) {
+			auto [val_min, val_max] = (data.*method)();
+			if ((val_min == Global::undefined_value) || (val_max == Global::undefined_value)) {
+				list[Helper::epochString(Global::undefined_value, step)].push_back(&data);
+			} else {
+				val_min = (val_min / step) * step;
+				val_max = (val_max / step) * step;
+				for (uint32_t val = val_min; val <= val_max; val += step) {
+					list[Helper::epochString(val, step)].push_back(&data);
+				}
+			}
 		}
 		return list;
 	}
@@ -459,7 +480,7 @@ public:
 	// Standard helper for functions, whose need to count
 	// number of items in _data_list by some criteria
 	// and return in container like a std::map<QString, uint32_t>
-	// funcIn - lambda to extract required member of data (must return uint32_t)
+	// funcIn - lambda to extract input data (must return uint32_t or std::pair<uint32_t,uint32_t>)
 	// funcAdd - lambda to calculate the added value (must return uint32_t)
 	// funcOut - lambda to create key for list (must return QString)
 	// funcCondition - lambda to check data validity condition (must return bool)
@@ -468,18 +489,40 @@ public:
 			RangeTypes range_type, uint32_t required_min, uint32_t required_max,
 			FuncIn&& funcIn, FuncAdd&& funcAdd, FuncOut&& funcOut, FuncCondition&& funcCondition) const
 	{
+		using InType = std::invoke_result_t<FuncIn&, const T&>;
 		NumbersByStrings list;
 		uint32_t real_min = Global::undefined_value, real_max = Global::undefined_value;
 		for (const auto& data : _data_list) {
 			if (!funcCondition(data)) { continue; }
-			auto val = funcIn(data);
-			Helper::checkMinMax(val, &real_min, &real_max);
-			if ((range_type == RangeTypes::LinearWithMin) && (val < required_min)) {
-				list[QStringLiteral("&lt;%1").arg(required_min)] += funcAdd(data);
-			} else if ((range_type == RangeTypes::LinearWithMax) && (val >= required_max)) {
-				list[QStringLiteral("%1+").arg(required_max)] += funcAdd(data);
-			} else {
-				list[funcOut(val, step)] += funcAdd(data);
+			if constexpr (std::is_same_v<InType, uint32_t>) {
+				auto val = funcIn(data);
+				Helper::checkMinMax(val, &real_min, &real_max);
+				if ((range_type == RangeTypes::LinearWithMin) && (val < required_min)) {
+					list[QStringLiteral("&lt;%1").arg(required_min)] += funcAdd(data);
+				} else if ((range_type == RangeTypes::LinearWithMax) && (val >= required_max)) {
+					list[QStringLiteral("%1+").arg(required_max)] += funcAdd(data);
+				} else {
+					list[funcOut(val, step)] += funcAdd(data);
+				}
+			} else if constexpr (std::is_same_v<InType, std::pair<uint32_t, uint32_t>>) {
+				auto [val_min, val_max] = funcIn(data);
+				Helper::checkMin(val_min, &real_min);
+				Helper::checkMax(val_max, &real_max);
+				if ((val_min == Global::undefined_value) || (val_max == Global::undefined_value)) {
+					list[funcOut(Global::undefined_value, step)] += funcAdd(data);
+				} else {
+					val_min = (val_min / step) * step;
+					val_max = (val_max / step) * step;
+					for (uint32_t val = val_min; val <= val_max; val += step) {
+						if ((range_type == RangeTypes::LinearWithMin) && (val < required_min)) {
+							list[QStringLiteral("&lt;%1").arg(required_min)] += funcAdd(data);
+						} else if ((range_type == RangeTypes::LinearWithMax) && (val >= required_max)) {
+							list[QStringLiteral("%1+").arg(required_max)] += funcAdd(data);
+						} else {
+							list[funcOut(val, step)] += funcAdd(data);
+						}
+					}
+				}
 			}
 		}
 		if (range_type != RangeTypes::Discrete) {
@@ -500,9 +543,9 @@ public:
 			FuncIn&& funcIn, FuncAdd&& funcAdd, FuncOut&& funcOut) const
 	{
 		return numbersInRange(step, range_type, required_min, required_max,
-				funcIn,
-				funcAdd,
-				funcOut,
+				std::forward<FuncIn>(funcIn),
+				std::forward<FuncAdd>(funcAdd),
+				std::forward<FuncOut>(funcOut),
 				[](const T&)->bool { return true; }
 		);
 	}
@@ -513,9 +556,9 @@ public:
 			FuncIn&& funcIn, FuncOut&& funcOut) const
 	{
 		return numbersInRange(step, range_type, required_min, required_max,
-				funcIn,
-				[](const T&)->int { return 1; },
-				funcOut,
+				std::forward<FuncIn>(funcIn),
+				[](const T&)->uint32_t { return 1; },
+				std::forward<FuncOut>(funcOut),
 				[](const T&)->bool { return true; }
 		);
 	}
