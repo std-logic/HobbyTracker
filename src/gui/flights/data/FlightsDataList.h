@@ -63,7 +63,9 @@ public:
 
 	using DistList = std::unordered_map<QString, uint32_t>;
 	DistList distList() const;
-	NumbersByIntegers distByYears() const;
+	NumbersByStrings distByYears(uint32_t step = 1,
+			RangeTypes range_type = RangeTypes::Discrete,
+			uint32_t required_min = 0, uint32_t required_max = 0) const;
 };
 
 } // namespace Flights

@@ -31,7 +31,7 @@ void Flights::WidgetChart::showByFlights(const DataList& data_list)
 void Flights::WidgetChart::showByDist(const DataList& data_list)
 {
 	chart()->setTitle(tr("Распределение километров по годам"));
-	updateBars(data_list.distByYears());
+	updateBars(data_list.distByYears(1, DataList::RangeTypes::Linear));
 }
 
 void Flights::WidgetChart::showByRegions(const DataList& data_list)

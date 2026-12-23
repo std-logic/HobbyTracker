@@ -250,7 +250,11 @@ Flights::DataList::DistList Flights::DataList::distList() const
 	return dist_list;
 }
 
-Flights::DataList::NumbersByIntegers Flights::DataList::distByYears() const
+Flights::DataList::NumbersByStrings Flights::DataList::distByYears(uint32_t step,
+		RangeTypes range_type, uint32_t required_min, uint32_t required_max) const
 {
-	return numbersByIntegers(&Data::year, &Data::distTotal);
+	return numbersInRange(step, range_type, required_min, required_max,
+			[](const Data& data) { return data.year(); },
+			[](const Data& data)->int { return data.distTotal(); },
+			[](uint32_t val, uint32_t step) { return Helper::epochString(val, step); });
 }
