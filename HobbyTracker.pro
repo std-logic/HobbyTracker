@@ -64,6 +64,7 @@ SOURCES += \
 	src/gui/base/widgets/BaseWidgetData.cpp \
 	src/gui/base/widgets/BaseWidgetDateEdit.cpp \
 	src/gui/base/widgets/BaseWidgetDateTimeEdit.cpp \
+	src/gui/base/widgets/BaseWidgetDurationEdit.cpp \
 	src/gui/base/widgets/BaseWidgetExtra.cpp \
 	src/gui/base/widgets/BaseWidgetExtraList.cpp \
 	src/gui/base/widgets/BaseWidgetFileEdit.cpp \
@@ -243,6 +244,7 @@ HEADERS += \
 	src/gui/base/widgets/BaseWidgetData.h \
 	src/gui/base/widgets/BaseWidgetDateEdit.h \
 	src/gui/base/widgets/BaseWidgetDateTimeEdit.h \
+	src/gui/base/widgets/BaseWidgetDurationEdit.h \
 	src/gui/base/widgets/BaseWidgetExtra.h \
 	src/gui/base/widgets/BaseWidgetExtraList.h \
 	src/gui/base/widgets/BaseWidgetFileEdit.h \
