@@ -10,6 +10,7 @@ namespace Base
 {
 class FlowWithComboEdit;
 class WidgetDateEdit;
+class WidgetDurationEdit;
 class WidgetFileEdit;
 }
 
@@ -41,7 +42,7 @@ private slots:
 private:
 	Base::WidgetDateEdit* _edit_date_start = nullptr;
 	Base::WidgetDateEdit* _edit_date_end = nullptr;
-	QLineEdit* _edit_time = nullptr;
+	Base::WidgetDurationEdit* _edit_time = nullptr;
 	QLineEdit* _edit_dist = nullptr;
 	Base::FlowWithComboEdit* _flow_countries = nullptr;
 	Base::FlowWithComboEdit* _flow_places = nullptr;

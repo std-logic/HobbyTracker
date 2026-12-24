@@ -2,6 +2,7 @@
 
 #include <gui/base/widgets/BaseFlowWithComboEdit.h>
 #include <gui/base/widgets/BaseWidgetDateEdit.h>
+#include <gui/base/widgets/BaseWidgetDurationEdit.h>
 #include <gui/base/widgets/BaseWidgetFileEdit.h>
 
 #include <QLineEdit>
@@ -38,7 +39,8 @@ void Bike::WidgetTrip::initWidgets(const QString& photo_dir)
 	add(tr("Финиш:"), _edit_date_end);
 
 	add(tr("Ночёвок:"), _edit_time);
-	_edit_time->setValidator(new QIntValidator(0, 10000, _edit_time));
+	_edit_time->setDateEdits(_edit_date_start, _edit_date_end);
+	_edit_time->setMode(Base::WidgetDurationEdit::Mode::Nights);
 
 	add(tr("Километров:"), _edit_dist);
 	_edit_dist->setValidator(new QIntValidator(0, 100000, _edit_dist));
@@ -63,7 +65,7 @@ void Bike::WidgetTrip::copyDataToGui()
 
 		_edit_date_end->setText(_data.dateEnd());
 
-		_edit_time->setText(QString::number(_data.time()));
+		_edit_time->setValue(_data.time());
 
 		_edit_dist->setText(QString::number(_data.dist()));
 
@@ -91,11 +93,11 @@ bool Bike::WidgetTrip::copyGuiToData()
 	}
 	_data.setDateEnd(_edit_date_end->text());
 
-	if (!_edit_time->hasAcceptableInput()) {
+	if (!_edit_time->isValid()) {
 		emit showMessage(tr("Не введено количество ночёвок!"));
 		return false;
 	}
-	_data.setTime(_edit_time->text().toUInt());
+	_data.setTime(_edit_time->value());
 
 	if (!_edit_dist->hasAcceptableInput()) {
 		emit showMessage(tr("Не введено количество километров!"));
