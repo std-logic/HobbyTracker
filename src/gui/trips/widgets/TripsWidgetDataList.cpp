@@ -75,15 +75,13 @@ void Trips::WidgetDataList::showByRegions(const DataList& data_list)
 	for (const auto& [region, trips_by_countries] : trips_by_regions) {
 		auto item_region = new Base::WidgetTreeItem(this, Global::Colors::tree_level_2);
 		item_region->setText(CLMN_DATE, region);
-		uint32_t region_trips_num = 0;
 		std::unordered_set<QString> present_countries;
+		std::unordered_set<QString> ids;
 
 		for (const auto& [country, trips] : trips_by_countries) {
 			auto item_country = new Base::WidgetTreeItem(item_region, Global::Colors::tree_level_1);
 			item_country->setCountry(CLMN_DATE, country);
-			uint32_t country_trips_num = DataList::countryNumInSublist(country, trips);
-			region_trips_num += country_trips_num;
-			item_country->setNumb(CLMN_COUNT, country_trips_num);
+			item_country->setNumb(CLMN_COUNT, DataList::countryNumInSublist(country, trips));
 			present_countries.insert(country);
 
 			for (const auto trip : trips) {
@@ -94,11 +92,12 @@ void Trips::WidgetDataList::showByRegions(const DataList& data_list)
 				item_trip->setPhotoLink(CLMN_PHOTOS, _photo_dir, trip->photoLink());
 				item_trip->setHoveredToolTip(trip->summaryString());
 				item_trip->setId(trip->id());
+				ids.insert(trip->id());
 				if (trip->isCurr()) { item_trip->setBackgroundEverywhere(Colors::curr_trip); }
 			}
 		}
 
-		item_region->setNumb(CLMN_COUNT, region_trips_num);
+		item_region->setNumb(CLMN_COUNT, ids.size());
 		item_region->setHoveredToolTip(Regions::progress(region, present_countries));
 	}
 }
