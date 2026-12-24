@@ -105,6 +105,8 @@ public:
 	QStringList citiesUnique() const;
 	QStringList citiesAll() const;
 
+	uint32_t accommodationNum() const;
+
 	QString summaryString() const;
 
 	static QString pointName(PointTypes type);

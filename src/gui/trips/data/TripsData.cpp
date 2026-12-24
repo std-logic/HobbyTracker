@@ -132,6 +132,15 @@ QStringList Trips::Data::citiesAll() const
 	return list_of_cities;
 }
 
+uint32_t Trips::Data::accommodationNum() const
+{
+	uint32_t accommodation_num = 0;
+	for (const auto& point : _points) {
+		accommodation_num += point.accommodation_list.size();
+	}
+	return accommodation_num;
+}
+
 QString Trips::Data::summaryString() const
 {
 	QString text;
@@ -140,6 +149,10 @@ QString Trips::Data::summaryString() const
 	text += Helper::htmlTableRow(tr("Финиш"),
 			!_date_end.isEmpty() ? _date_end : QStringLiteral("..."));
 	text += Helper::htmlTableRow(tr("Дней"), QString::number(_time));
+	uint32_t accommodation_num = accommodationNum();
+	if (accommodation_num > 0) {
+		text += Helper::htmlTableRow(tr("Жилья"), QString::number(accommodation_num));
+	}
 	if (!_tags.isEmpty()) {
 		text += Helper::htmlTableRow(tr("Теги"), tagsToString(QStringLiteral(" • ")));
 	}
