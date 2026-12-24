@@ -34,7 +34,7 @@ private:
 private:
 	static const int WIDTH_DATE = 200;
 	static const int WIDTH_COUNT = 50;
-	static const int WIDTH_TIME = 100;
+	static const int WIDTH_TIME = 50;
 	static const int WIDTH_POINTS = 0; // stretched
 	static const int WIDTH_PHOTOS = 30;
 

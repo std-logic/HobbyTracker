@@ -144,6 +144,20 @@ QString Trips::Data::summaryString() const
 		text += Helper::htmlTableRow(tr("Теги"), tagsToString(QStringLiteral(" • ")));
 	}
 	text += Helper::htmlTableEnd();
+	text += "<br>";
+	text += Helper::htmlTableStart();
+	QString country;
+	for (const auto& point : _points) {
+		if (point.type == PointTypes::Country) {
+			country = point.name;
+		} else if ((point.type == PointTypes::City) || (point.type == PointTypes::Place)) {
+			auto acc = Helper::htmlColorGray(
+					accommodationToShortNamesString(point.accommodation_list));
+			text += Helper::htmlTableRow(country, point.name, acc, 100, 150);
+			country.clear();
+		}
+	}
+	text += Helper::htmlTableEnd();
 	return text;
 }
 

@@ -26,23 +26,42 @@ namespace Helper
 	inline QString htmlTableEnd() { return QString("</table>"); }
 	inline QString htmlTableRow(const QString& name, const QString& val, int w = 100)
 	{
-		return	QStringLiteral(
-					"<tr>"
-					"<td width=\"%1\"><span style=\"color:#666666;\">%2:</span></td>"
-					"<td>%3</td>"
-					"</tr>"
-				).arg(w).arg(name, val);
+		if (!name.isEmpty()) {
+			return	QStringLiteral(
+						"<tr>"
+						"<td width=\"%1\"><span style=\"color:#666666;\">%2:</span></td>"
+						"<td>%3</td>"
+						"</tr>"
+					).arg(w).arg(name, val);
+		} else {
+			return	QStringLiteral(
+						"<tr>"
+						"<td width=\"%1\"></td>"
+						"<td>%2</td>"
+						"</tr>"
+					).arg(w).arg(val);
+		}
 	}
 	inline QString htmlTableRow(const QString& name,
 			const QString& val1, const QString& val2, int w1 = 100, int w2 = 100)
 	{
-		return	QStringLiteral(
-					"<tr>"
-					"<td width=\"%1\"><span style=\"color:#666666;\">%2:</span></td>"
-					"<td width=\"%3\">%4</td>"
-					"<td>%5</td>"
-					"</tr>"
-				).arg(w1).arg(name).arg(w2).arg(val1, val2);
+		if (!name.isEmpty()) {
+			return	QStringLiteral(
+						"<tr>"
+						"<td width=\"%1\"><span style=\"color:#666666;\">%2:</span></td>"
+						"<td width=\"%3\">%4</td>"
+						"<td>%5</td>"
+						"</tr>"
+					).arg(w1).arg(name).arg(w2).arg(val1, val2);
+		} else {
+			return	QStringLiteral(
+						"<tr>"
+						"<td width=\"%1\"></td>"
+						"<td width=\"%2\">%3</td>"
+						"<td>%4</td>"
+						"</tr>"
+					).arg(w1).arg(w2).arg(val1, val2);
+		}
 	}
 
 	inline QString stdPath(const QString& file_name)
