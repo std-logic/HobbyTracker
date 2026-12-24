@@ -3,6 +3,7 @@
 
 #include <gui/base/widgets/BaseFlowWithComboEdit.h>
 #include <gui/base/widgets/BaseWidgetDateEdit.h>
+#include <gui/base/widgets/BaseWidgetDurationEdit.h>
 #include <gui/base/widgets/BaseWidgetFileEdit.h>
 
 #include <QLineEdit>
@@ -43,7 +44,8 @@ void Trips::WidgetData::initWidgets()
 	add(tr("Финиш:"), _edit_date_end);
 
 	add(tr("Дней:"), _edit_time);
-	_edit_time->setValidator(new QIntValidator(0, 1000, _edit_time));
+	_edit_time->setDateEdits(_edit_date_start, _edit_date_end);
+	_edit_time->setMode(Base::WidgetDurationEdit::Mode::Days);
 
 	add(tr("Теги:"), _flow_tags);
 	_flow_tags->setFixedItemWidth(260);
@@ -64,7 +66,7 @@ void Trips::WidgetData::copyDataToGui()
 
 		_edit_date_end->setText(_data.dateEnd());
 
-		_edit_time->setText(QString::number(_data.time()));
+		_edit_time->setValue(_data.time());
 
 		_widget_photos->setText(_data.photoLink());
 	}
@@ -88,11 +90,11 @@ bool Trips::WidgetData::copyGuiToData()
 
 	_data.setDateEnd(_edit_date_end->text());
 
-	if (!_edit_time->hasAcceptableInput()) {
+	if (!_edit_time->isValid()) {
 		emit showMessage(tr("Не введено количество дней!"));
 		return false;
 	}
-	_data.setTime(_edit_time->text().toUInt());
+	_data.setTime(_edit_time->value());
 
 	_data.setTags(_flow_tags->values());
 
