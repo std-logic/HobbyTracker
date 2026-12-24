@@ -170,6 +170,9 @@ QString Trips::Data::summaryString() const
 			country.clear();
 		}
 	}
+	if (!country.isEmpty()) {
+		text += Helper::htmlTableRow(country, "");
+	}
 	text += Helper::htmlTableEnd();
 	return text;
 }
