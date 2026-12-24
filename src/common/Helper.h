@@ -187,6 +187,13 @@ namespace Helper
 					.arg(100. * actual_num / total_num, 0, 'f', 0);
 	}
 
+	inline QString percentShortString(int actual_num, int total_num)
+	{
+		return	QStringLiteral("%1 <span style=\"color:#666666;\">(%2%)</span>")
+					.arg(actual_num)
+					.arg(100. * actual_num / total_num, 0, 'f', 0);
+	}
+
 	inline QColor ratingColor(uint32_t rating)
 	{
 		return Global::Colors::rating[((1 <= rating) && (rating <= 10)) ? rating-1 : 4];

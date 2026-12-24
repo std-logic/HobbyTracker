@@ -19,10 +19,10 @@ Trips::DataList::Summary Trips::DataList::summary() const
 			} else if (point.type == PointTypes::City) {
 				list_of_cities.insert(point.name);
 			}
-			sum.accommodation_num += point.accommodation_list.size();
 			for (auto accommodation : point.accommodation_list) {
 				if (accommodation < AccommodationTypes::NumOfAccommodationTypes) {
 					++sum.accommodation_num_by_types[static_cast<size_t>(accommodation)];
+					++sum.accommodation_num;
 				}
 			}
 		}
