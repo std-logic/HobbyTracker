@@ -97,7 +97,8 @@ bool Trips::WidgetData::copyGuiToData()
 	_data.setTags(_flow_tags->values());
 
 	if (!_flow_points->isValid()) {
-		emit showMessage(tr("Не введён маршрут!"));
+		emit showMessage(tr("Маршрут должен начинаться с указания страны"
+							" и не содержать пустых названий!"));
 		return false;
 	}
 	_data.setPoints(_flow_points->values());

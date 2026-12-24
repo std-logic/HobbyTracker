@@ -56,12 +56,16 @@ Trips::Data::TripPoints Trips::FlowPoints::values() const
 
 bool Trips::FlowPoints::isValid() const
 {
-	// for (int i = 0; i < count(); ++i) {
-	// 	auto edit = comboEditAt(i);
-	// 	if (edit && !edit->currentText().isEmpty()) {
-	// 		return true;
-	// 	}
-	// }
+	if (isEmpty()) { return false; }
+	for (int i = 0; i < count(); ++i) {
+		auto flow_point = pointAt(i);
+		if ((i == 0) && (flow_point->type() != PointTypes::Country)) {
+			return false;
+		}
+		if ((flow_point->type() < PointTypes::NewYear) && flow_point->name().isEmpty()) {
+			return false;
+		}
+	}
 	return true;
 }
 
