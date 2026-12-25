@@ -51,6 +51,15 @@ Trips::DataList::NumbersByStrings Trips::DataList::numbersByYears(uint32_t step,
 			[](uint32_t val, uint32_t step) { return Helper::epochString(val, step); });
 }
 
+Trips::DataList::NumbersByStrings Trips::DataList::timeByYears(uint32_t step,
+		RangeTypes range_type, uint32_t required_min, uint32_t required_max) const
+{
+	return numbersInRange(step, range_type, required_min, required_max,
+			[](const Data& data) { return data.years(); },
+			[](const Data& data, uint32_t val) { return data.timeCalculated(val); },
+			[](uint32_t val, uint32_t step) { return Helper::epochString(val, step); });
+}
+
 Trips::DataList::Sublists2ByStrings Trips::DataList::tripsByRegions() const
 {
 	Sublists2ByStrings list;

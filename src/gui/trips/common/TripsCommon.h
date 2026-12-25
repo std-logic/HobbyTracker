@@ -49,6 +49,7 @@ enum class DataListViewModes
 enum class ChartViewModes
 {
 	ByYears,
+	ByTime,
 	ByRegions,
 	ByCountries,
 	ByCities,

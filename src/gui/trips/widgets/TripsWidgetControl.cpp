@@ -46,7 +46,8 @@ void Trips::WidgetControl::initWidgets()
 		addSpacing();
 		addButtonShow(_button_chart, tr("Статистика"), &WidgetControl::showChart);
 		addComboBox(_combo_chart_view_mode, &WidgetControl::setChartViewMode, {
-				{tr("По годам"), static_cast<int>(ChartViewModes::ByYears)},
+				{tr("По путешествиям"), static_cast<int>(ChartViewModes::ByYears)},
+				{tr("По дням"), static_cast<int>(ChartViewModes::ByTime)},
 				{tr("По регионам"), static_cast<int>(ChartViewModes::ByRegions)},
 				{tr("По странам"), static_cast<int>(ChartViewModes::ByCountries)},
 				{tr("По городам"), static_cast<int>(ChartViewModes::ByCities)},
