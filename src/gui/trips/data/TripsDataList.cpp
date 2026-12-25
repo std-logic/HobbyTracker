@@ -11,7 +11,7 @@ Trips::DataList::Summary Trips::DataList::summary() const
 	for (const auto& data : _data_list) {
 		Helper::checkMin(data.yearStart(), &sum.min_year);
 		Helper::checkMax(data.yearEnd(), &sum.max_year);
-		sum.total_time += data.time();
+		sum.total_time += data.timeCalculated();
 		for (size_t i = 0; i < data.pointsNum(); ++i) {
 			const auto& point = data.point(i);
 			if (point.type == PointTypes::Country) {

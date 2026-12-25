@@ -46,7 +46,7 @@ void Base::WidgetDurationEdit::initWidgets()
 	_layout_main->setSpacing(Global::Sizes::default_spacing);
 
 	_edit_duration = new QLineEdit(this);
-	_edit_duration->setValidator(new QIntValidator(0, 9999, _edit_duration));
+	_edit_duration->setValidator(new QIntValidator(1, 9999, _edit_duration));
 	_layout_main->addWidget(_edit_duration);
 
 	_button_calc = new QPushButton(QIcon::fromTheme(QIcon::ThemeIcon::ViewRefresh), "", this);

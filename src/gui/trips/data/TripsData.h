@@ -65,6 +65,7 @@ public:
 	{ _time = time; }
 	inline uint32_t time() const
 	{ return _time; }
+	uint32_t timeCalculated(int year = 0) const;
 
 	template<typename T>
 	inline void setTags(T&& tags)

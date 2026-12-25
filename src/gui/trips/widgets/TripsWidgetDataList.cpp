@@ -47,17 +47,22 @@ void Trips::WidgetDataList::showByYears(const DataList& data_list)
 		item_year->setText(CLMN_DATE, year);
 		item_year->setNumb(CLMN_COUNT, trips.size());
 		if (year == curr_year) { item_year->setExpanded(true); }
+		uint32_t year_time = 0;
 
 		for (const auto trip : trips) {
 			auto item_trip = new Base::WidgetTreeItem(item_year);
 			item_trip->setText(CLMN_DATE, trip->dates());
-			item_trip->setNumb(CLMN_TIME, trip->time());
+			auto trip_time = trip->timeCalculated(year.toInt());
+			item_trip->setNumb(CLMN_TIME, trip_time);
 			item_trip->setText(CLMN_POINTS, trip->pointsToString());
 			item_trip->setPhotoLink(CLMN_PHOTOS, _photo_dir, trip->photoLink());
 			item_trip->setHoveredToolTip(trip->summaryString());
 			item_trip->setId(trip->id());
 			if (trip->isCurr()) { item_trip->setBackgroundEverywhere(Colors::curr_trip); }
+			year_time += trip_time;
 		}
+
+		item_year->setNumb(CLMN_TIME, year_time);
 	}
 }
 
@@ -87,7 +92,7 @@ void Trips::WidgetDataList::showByRegions(const DataList& data_list)
 			for (const auto trip : trips) {
 				auto item_trip = new Base::WidgetTreeItem(item_country);
 				item_trip->setText(CLMN_DATE, trip->dates());
-				item_trip->setNumb(CLMN_TIME, trip->time());
+				item_trip->setNumb(CLMN_TIME, trip->timeCalculated());
 				item_trip->setText(CLMN_POINTS, trip->pointsToString());
 				item_trip->setPhotoLink(CLMN_PHOTOS, _photo_dir, trip->photoLink());
 				item_trip->setHoveredToolTip(trip->summaryString());
@@ -121,7 +126,7 @@ void Trips::WidgetDataList::showByCountries(const DataList& data_list)
 		for (const auto trip : trips) {
 			auto item_trip = new Base::WidgetTreeItem(item_country);
 			item_trip->setText(CLMN_DATE, trip->dates());
-			item_trip->setNumb(CLMN_TIME, trip->time());
+			item_trip->setNumb(CLMN_TIME, trip->timeCalculated());
 			item_trip->setText(CLMN_POINTS, trip->pointsToString());
 			item_trip->setPhotoLink(CLMN_PHOTOS, _photo_dir, trip->photoLink());
 			item_trip->setHoveredToolTip(trip->summaryString());
@@ -150,7 +155,7 @@ void Trips::WidgetDataList::showByCities(const DataList& data_list)
 		for (const auto trip : trips) {
 			auto item_trip = new Base::WidgetTreeItem(item_city);
 			item_trip->setText(CLMN_DATE, trip->dates());
-			item_trip->setNumb(CLMN_TIME, trip->time());
+			item_trip->setNumb(CLMN_TIME, trip->timeCalculated());
 			item_trip->setText(CLMN_POINTS, trip->pointsToString());
 			item_trip->setPhotoLink(CLMN_PHOTOS, _photo_dir, trip->photoLink());
 			item_trip->setHoveredToolTip(trip->summaryString());
@@ -201,7 +206,7 @@ void Trips::WidgetDataList::showByTags(const DataList& data_list)
 		for (const auto trip : trips) {
 			auto item_trip = new Base::WidgetTreeItem(item_tag);
 			item_trip->setText(CLMN_DATE, trip->dates());
-			item_trip->setNumb(CLMN_TIME, trip->time());
+			item_trip->setNumb(CLMN_TIME, trip->timeCalculated());
 			item_trip->setText(CLMN_POINTS, trip->pointsToString());
 			item_trip->setPhotoLink(CLMN_PHOTOS, _photo_dir, trip->photoLink());
 			item_trip->setHoveredToolTip(trip->summaryString());
@@ -223,7 +228,7 @@ void Trips::WidgetDataList::showSimple(const DataList& data_list)
 	for (const auto& trip : data_list) {
 		auto item_trip = new Base::WidgetTreeItem(this);
 		item_trip->setText(CLMN_DATE, trip.dates());
-		item_trip->setNumb(CLMN_TIME, trip.time());
+		item_trip->setNumb(CLMN_TIME, trip.timeCalculated());
 		item_trip->setText(CLMN_POINTS, trip.pointsToString());
 		item_trip->setPhotoLink(CLMN_PHOTOS, _photo_dir, trip.photoLink());
 		item_trip->setHoveredToolTip(trip.summaryString());

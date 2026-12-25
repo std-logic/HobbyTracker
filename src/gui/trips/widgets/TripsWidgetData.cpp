@@ -66,7 +66,9 @@ void Trips::WidgetData::copyDataToGui()
 
 		_edit_date_end->setText(_data.dateEnd());
 
-		_edit_time->setValue(_data.time());
+		if (_data.time() != 0) {
+			_edit_time->setValue(_data.time());
+		}
 
 		_widget_photos->setText(_data.photoLink());
 	}
@@ -90,11 +92,15 @@ bool Trips::WidgetData::copyGuiToData()
 
 	_data.setDateEnd(_edit_date_end->text());
 
-	if (!_edit_time->isValid()) {
-		emit showMessage(tr("Не введено количество дней!"));
-		return false;
+	if (_data.isCurr() && !_edit_time->isValid()) {
+		_data.setTime(0);
+	} else {
+		if (!_edit_time->isValid()) {
+			emit showMessage(tr("Не введено количество дней!"));
+			return false;
+		}
+		_data.setTime(_edit_time->value());
 	}
-	_data.setTime(_edit_time->value());
 
 	_data.setTags(_flow_tags->values());
 

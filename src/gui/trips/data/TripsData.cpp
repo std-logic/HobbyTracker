@@ -21,6 +21,26 @@ std::pair<uint32_t, uint32_t> Trips::Data::years() const
 	return {yearStart(), yearEnd()};
 }
 
+uint32_t Trips::Data::timeCalculated(int year) const
+{
+	if ((year == 0) && ((_time != 0) || !isCurr())) { return _time; }
+
+	auto date_start = QDate::fromString(_date_start, QStringLiteral("yyyy.MM.dd"));
+	if (!date_start.isValid()) { return _time; }
+	auto date_end = isCurr() ? QDate::currentDate() :
+			QDate::fromString(_date_end, QStringLiteral("yyyy.MM.dd"));
+
+	if (date_end < date_start) { return 0; }
+	if ((date_start.year() == date_end.year()) && (_time != 0)) { return _time; }
+
+	if (year != 0) {
+		if (date_start.year() < year) { date_start.setDate(year, 1, 1); }
+		if (date_end.year() > year) { date_end.setDate(year, 12, 31); }
+	}
+
+	return date_start.daysTo(date_end) + 1;
+}
+
 void Trips::Data::addPointFromString(const QString& str, const QString& delimiter)
 {
 	if (str.isEmpty()) { return; }
@@ -148,7 +168,7 @@ QString Trips::Data::summaryString() const
 	text += Helper::htmlTableRow(tr("Старт"), _date_start);
 	text += Helper::htmlTableRow(tr("Финиш"),
 			!_date_end.isEmpty() ? _date_end : QStringLiteral("..."));
-	text += Helper::htmlTableRow(tr("Дней"), QString::number(_time));
+	text += Helper::htmlTableRow(tr("Дней"), QString::number(timeCalculated()));
 	uint32_t accommodation_num = accommodationNum();
 	if (accommodation_num > 0) {
 		text += Helper::htmlTableRow(tr("Жилья"), QString::number(accommodation_num));
