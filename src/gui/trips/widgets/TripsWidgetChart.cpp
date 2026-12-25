@@ -13,6 +13,7 @@ void Trips::WidgetChart::update(const DataList& data_list)
 	switch (static_cast<ChartViewModes>(_view_mode)) {
 		case ChartViewModes::ByYears:		showByYears(data_list);			break;
 		case ChartViewModes::ByTime:		showByTime(data_list);			break;
+		case ChartViewModes::ByDuration:	showByDuration(data_list);		break;
 		case ChartViewModes::ByRegions:		showByRegions(data_list);		break;
 		case ChartViewModes::ByCountries:	showByCountries(data_list);		break;
 		case ChartViewModes::ByCities:		showByCities(data_list);		break;
@@ -32,6 +33,12 @@ void Trips::WidgetChart::showByTime(const DataList& data_list)
 {
 	chart()->setTitle(tr("Распределение дней по годам"));
 	updateBars(data_list.timeByYears(1, DataList::RangeTypes::Linear));
+}
+
+void Trips::WidgetChart::showByDuration(const DataList& data_list)
+{
+	chart()->setTitle(tr("Распределение путешествий по длительности"));
+	updateBars(data_list.numbersByDuration(1, DataList::RangeTypes::LinearWithMax, 0, 30));
 }
 
 void Trips::WidgetChart::showByRegions(const DataList& data_list)

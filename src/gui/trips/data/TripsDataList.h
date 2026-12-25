@@ -37,6 +37,10 @@ public:
 			RangeTypes range_type = RangeTypes::Discrete,
 			uint32_t required_min = 0, uint32_t required_max = 0) const;
 
+	NumbersByStrings numbersByDuration(uint32_t step = 1,
+			RangeTypes range_type = RangeTypes::Discrete,
+			uint32_t required_min = 0, uint32_t required_max = 0) const;
+
 	Sublists2ByStrings tripsByRegions() const;
 	NumbersByStringsVec numbersByRegions(size_t max_num) const;
 

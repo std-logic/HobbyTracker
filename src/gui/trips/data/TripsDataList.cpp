@@ -60,6 +60,15 @@ Trips::DataList::NumbersByStrings Trips::DataList::timeByYears(uint32_t step,
 			[](uint32_t val, uint32_t step) { return Helper::epochString(val, step); });
 }
 
+Trips::DataList::NumbersByStrings Trips::DataList::numbersByDuration(uint32_t step,
+		RangeTypes range_type, uint32_t required_min, uint32_t required_max) const
+{
+	return numbersInRange(step, range_type, required_min, required_max,
+			[](const Data& data) { return data.timeCalculated(); },
+			[](uint32_t val, uint32_t /*step*/)
+					{ return QStringLiteral("%1").arg(val, 2, 10, QChar(' ')); });
+}
+
 Trips::DataList::Sublists2ByStrings Trips::DataList::tripsByRegions() const
 {
 	Sublists2ByStrings list;

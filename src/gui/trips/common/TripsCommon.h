@@ -50,6 +50,7 @@ enum class ChartViewModes
 {
 	ByYears,
 	ByTime,
+	ByDuration,
 	ByRegions,
 	ByCountries,
 	ByCities,
