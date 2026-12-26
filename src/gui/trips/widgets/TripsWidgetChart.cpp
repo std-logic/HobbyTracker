@@ -37,7 +37,7 @@ void Trips::WidgetChart::showByTime(const DataList& data_list)
 
 void Trips::WidgetChart::showByDuration(const DataList& data_list)
 {
-	chart()->setTitle(tr("Распределение путешествий по длительности"));
+	chart()->setTitle(tr("Распределение по длительности"));
 	updateBars(data_list.numbersByDuration(1, DataList::RangeTypes::LinearWithMax, 0, 30));
 }
 

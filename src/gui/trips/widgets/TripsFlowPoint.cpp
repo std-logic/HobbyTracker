@@ -56,7 +56,7 @@ Trips::Data::TripPoint Trips::FlowPoint::value() const
 	Data::TripPoint point;
 	point.type = type();
 	point.name = name();
-	point.accommodation_list = Data::accommodationFromShortNamesString(_edit_accommodation->text());
+	point.accommodation_list = accommodationList();
 	return point;
 }
 
@@ -68,6 +68,17 @@ Trips::PointTypes Trips::FlowPoint::type() const
 QString Trips::FlowPoint::name() const
 {
 	return _combo_name->currentText();
+}
+
+Trips::Data::AccommodationList Trips::FlowPoint::accommodationList() const
+{
+	return Data::accommodationFromShortNamesString(_edit_accommodation->text());
+}
+
+Trips::Data::AccommodationList Trips::FlowPoint::lastAccommodation() const
+{
+	return Data::accommodationFromShortNamesString(
+			_edit_accommodation->text().section(QChar('+'), -1));
 }
 
 void Trips::FlowPoint::initWidgets()

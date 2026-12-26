@@ -74,29 +74,58 @@ QString Trips::Data::pointToString(size_t index, const QString& delimiter) const
 	return str;
 }
 
-QString Trips::Data::pointsToString() const
+QString Trips::Data::pointsToString(uint32_t year) const
 {
 	QString str;
 	QString delimiter;
+	QString curr_country;
+	QString curr_place;
+	bool country_printed = false;
+	bool cut_by_year = false;
+	auto curr_year = yearStart();
+	if ((year != 0) && (curr_year != yearEnd())) {
+		cut_by_year = true;
+	}
+
 	for (const auto& point : _points) {
-		if (point.type == PointTypes::Country) {
-			str += delimiter;
-			str += QStringLiteral("[");
-			str += point.name;
-			str += QStringLiteral("]");
-			delimiter = QStringLiteral(" ");
-		} else if ((point.type == PointTypes::City) ||
-				   (point.type == PointTypes::Place)) {
-			str += delimiter;
-			str += point.name;
-			delimiter = QStringLiteral(" → ");
+		switch (point.type) {
+			case PointTypes::Country:
+				if (cut_by_year && (curr_year != year)) {
+					curr_country = point.name;
+					continue;
+				}
+				str += delimiter + QStringLiteral("[") + point.name + QStringLiteral("]");
+				delimiter = QStringLiteral(" ");
+				country_printed = true;
+				curr_place.clear();
+			break;
+			case PointTypes::City:
+			case PointTypes::Place:
+				if (cut_by_year && (curr_year != year)) { continue; }
+				if (curr_place == point.name) { continue; }
+				if (!country_printed && !curr_country.isEmpty()) {
+					str += delimiter + QStringLiteral("[") + curr_country + QStringLiteral("]");
+					delimiter = QStringLiteral(" ");
+					country_printed = true;
+				}
+				str += delimiter;
+				str += point.name;
+				curr_place = point.name;
+				delimiter = QStringLiteral(" → ");
+			break;
+			case PointTypes::NewYear:
+				++curr_year;
+			break;
+			default: break;
 		}
 	}
+
 	if (!_tags.isEmpty()) {
 		str += QStringLiteral(" (");
 		str += tagsToString(QStringLiteral(" • "));
 		str += QStringLiteral(")");
 	}
+
 	return str;
 }
 
@@ -180,14 +209,27 @@ QString Trips::Data::summaryString() const
 	text += "<br>";
 	text += Helper::htmlTableStart();
 	QString country;
+	auto year = yearStart();
 	for (const auto& point : _points) {
-		if (point.type == PointTypes::Country) {
-			country = point.name;
-		} else if ((point.type == PointTypes::City) || (point.type == PointTypes::Place)) {
-			auto acc = Helper::htmlColorGray(
-					accommodationToShortNamesString(point.accommodation_list));
-			text += Helper::htmlTableRow(country, point.name, acc, 100, 150);
-			country.clear();
+		switch (point.type) {
+			case PointTypes::Country:
+				country = point.name;
+			break;
+			case PointTypes::City:
+			case PointTypes::Place:
+			{
+				auto acc = Helper::htmlColorGray(
+						accommodationToShortNamesString(point.accommodation_list));
+				text += Helper::htmlTableRow(country, point.name, acc, 100, 150);
+				country.clear();
+			}
+			break;
+			case PointTypes::NewYear:
+				text += Helper::htmlTableRow(QString(),
+								Helper::htmlColor(tr("Новый год %1").arg(++year),
+										QStringLiteral("#990099")));
+			break;
+			default: break;
 		}
 	}
 	if (!country.isEmpty()) {
@@ -263,7 +305,7 @@ Trips::Data::AccommodationList Trips::Data::accommodationFromShortNamesString(
 		const QString& short_str)
 {
 	AccommodationList accommodation;
-	const auto str_list = short_str.split(QChar('+'), Qt::SkipEmptyParts);
+	const auto str_list = short_str.toUpper().split(QChar('+'), Qt::SkipEmptyParts);
 	for (const auto& str : str_list) {
 		for (size_t i = 0; i < num_of_accommodation_types; ++i) {
 			if (str == accommodationShortName(static_cast<AccommodationTypes>(i))) {

@@ -98,7 +98,7 @@ public:
 	inline const TripPoint& point(size_t index) const noexcept
 	{ return _points[index]; }
 	QString pointToString(size_t index, const QString& delimiter = ", ") const;
-	QString pointsToString() const;
+	QString pointsToString(uint32_t year = 0) const;
 
 	QStringList countriesUnique() const;
 	QStringList countriesAll() const;

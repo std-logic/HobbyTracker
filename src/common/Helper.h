@@ -7,6 +7,11 @@
 
 namespace Helper
 {
+	inline QString htmlColor(const QString& val, const QString& clr)
+	{
+		return QStringLiteral("<span style=\"color:%1;\">%2</span>").arg(clr, val);
+	}
+
 	inline QString htmlColorGray(const QString& val)
 	{
 		return QStringLiteral("<span style=\"color:#666666;\">%1</span>").arg(val);
@@ -74,7 +79,9 @@ namespace Helper
 		return stdPath(Global::settings_file_name);
 	}
 
-	inline QString fullTrAndOrigString(const QString& tr_str, const QString& orig_str, bool colored = false)
+	inline QString fullTrAndOrigString(const QString& tr_str,
+									   const QString& orig_str,
+									   bool colored = false)
 	{
 		if (tr_str.isEmpty()) {
 			return orig_str;
@@ -182,8 +189,10 @@ namespace Helper
 	inline QString sizeString(uint64_t size)
 	{
 		return	(size <= 1024 * 1024 * 1024) ?
-				QStringLiteral("%1 МБ").arg(static_cast<double>(size) / (1024. * 1024.), 0, 'f', 0) :
-				QStringLiteral("%1 ГБ").arg(static_cast<double>(size) / (1024. * 1024. * 1024.), 0, 'f', 2);
+				QStringLiteral("%1 МБ")
+					.arg(static_cast<double>(size) / (1024. * 1024.), 0, 'f', 0) :
+				QStringLiteral("%1 ГБ")
+					.arg(static_cast<double>(size) / (1024. * 1024. * 1024.), 0, 'f', 2);
 	}
 
 	inline QString timeString(uint32_t time)

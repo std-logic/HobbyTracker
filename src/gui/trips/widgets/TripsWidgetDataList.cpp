@@ -48,13 +48,14 @@ void Trips::WidgetDataList::showByYears(const DataList& data_list)
 		item_year->setNumb(CLMN_COUNT, trips.size());
 		if (year == curr_year) { item_year->setExpanded(true); }
 		uint32_t year_time = 0;
+		int year_int = year.toInt();
 
 		for (const auto trip : trips) {
 			auto item_trip = new Base::WidgetTreeItem(item_year);
 			item_trip->setText(CLMN_DATE, trip->dates());
-			auto trip_time = trip->timeCalculated(year.toInt());
+			auto trip_time = trip->timeCalculated(year_int);
 			item_trip->setNumb(CLMN_TIME, trip_time);
-			item_trip->setText(CLMN_POINTS, trip->pointsToString());
+			item_trip->setText(CLMN_POINTS, trip->pointsToString(year_int));
 			item_trip->setPhotoLink(CLMN_PHOTOS, _photo_dir, trip->photoLink());
 			item_trip->setHoveredToolTip(trip->summaryString());
 			item_trip->setId(trip->id());

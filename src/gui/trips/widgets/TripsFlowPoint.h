@@ -33,6 +33,8 @@ public:
 	Data::TripPoint value() const;
 	PointTypes type() const;
 	QString name() const;
+	Data::AccommodationList accommodationList() const;
+	Data::AccommodationList lastAccommodation() const;
 
 signals:
 	void typeChanged(int type);

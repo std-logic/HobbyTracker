@@ -8,7 +8,21 @@ Trips::FlowPoints::FlowPoints(QWidget* parent)
 {
 	connect(this, &FlowPoints::addWidgetRequest, this, [this]() {
 		Data::TripPoint data_point;
-		if (isEmpty()) { data_point.type = PointTypes::Country; }
+		if (isEmpty()) {
+			data_point.type = PointTypes::Country;
+		} else if (count() >= 2) {
+			auto prev_point = pointAt(count()-1);
+			if (prev_point->type() == PointTypes::NewYear) {
+				auto prev_prev_point = pointAt(count()-2);
+				auto prev_prev_type = prev_prev_point->type();
+				if ((prev_prev_type == PointTypes::City) ||
+					(prev_prev_type == PointTypes::Place)) {
+					data_point.type = prev_prev_type;
+					data_point.name = prev_prev_point->name();
+					data_point.accommodation_list = prev_prev_point->lastAccommodation();
+				}
+			}
+		}
 		addPoint(data_point);
 	});
 	connect(this, &FlowPoints::widgetDeleted,
