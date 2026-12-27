@@ -8,23 +8,44 @@ Trips::DataList::Summary Trips::DataList::summary() const
 {
 	Summary sum;
 	std::unordered_set<QString> list_of_cities;
+	const Data::TripPoint* pre_NY_point = nullptr;
 	for (const auto& data : _data_list) {
 		Helper::checkMin(data.yearStart(), &sum.min_year);
 		Helper::checkMax(data.yearEnd(), &sum.max_year);
 		sum.total_time += data.timeCalculated();
 		for (size_t i = 0; i < data.pointsNum(); ++i) {
 			const auto& point = data.point(i);
-			if (point.type == PointTypes::Country) {
-				sum.list_of_countries.insert(point.name);
-			} else if (point.type == PointTypes::City) {
-				list_of_cities.insert(point.name);
+			switch (point.type) {
+				case PointTypes::Country:
+					sum.list_of_countries.insert(point.name);
+				break;
+				case PointTypes::City:
+					list_of_cities.insert(point.name);
+				break;
+				case PointTypes::NewYear:
+					if (i > 0) { pre_NY_point = &data.point(i-1); }
+				break;
+				default: break;
 			}
+
 			for (auto accommodation : point.accommodation_list) {
-				if (accommodation < AccommodationTypes::NumOfAccommodationTypes) {
-					++sum.accommodation_num_by_types[static_cast<size_t>(accommodation)];
-					++sum.accommodation_num;
+				if (accommodation >= AccommodationTypes::NumOfAccommodationTypes) {
+					continue;
 				}
+				// if accommodation before NY == accommodation after NY -> glue them together
+				if (pre_NY_point &&
+					(pre_NY_point->type == point.type) &&
+					(pre_NY_point->name == point.name) &&
+					!pre_NY_point->accommodation_list.empty() &&
+					(pre_NY_point->accommodation_list.back() == accommodation)) {
+					pre_NY_point = nullptr;
+					continue;
+				}
+				++sum.accommodation_num_by_types[static_cast<size_t>(accommodation)];
+				++sum.accommodation_num;
 			}
+
+			if (point.type != PointTypes::NewYear) { pre_NY_point = nullptr; }
 		}
 	}
 	sum.trips_num = _data_list.size();
@@ -229,6 +250,17 @@ uint32_t Trips::DataList::cityNumInSublist(const QString& city,
 		for (size_t i = 0; i < data->pointsNum(); ++i) {
 			const auto& point = data->point(i);
 			if ((point.type == PointTypes::City) && (point.name == city)) {
+				if (i >= 2) {
+					// if city before NY == city after NY -> glue them together
+					const auto& prev_point = data->point(i-1);
+					if (prev_point.type == PointTypes::NewYear) {
+						const auto& pre_NY_point = data->point(i-2);
+						if ((pre_NY_point.type == PointTypes::City) &&
+							(pre_NY_point.name == city)) {
+							continue;
+						}
+					}
+				}
 				++city_num;
 			}
 		}

@@ -173,8 +173,20 @@ QStringList Trips::Data::citiesUnique() const
 QStringList Trips::Data::citiesAll() const
 {
 	QStringList list_of_cities;
-	for (const auto& point : _points) {
+	for (size_t i = 0; i < _points.size(); ++i) {
+		const auto& point = _points[i];
 		if (point.type == PointTypes::City) {
+			if (i >= 2) {
+				// if city before NY == city after NY -> glue them together
+				const auto& prev_point = _points[i-1];
+				if (prev_point.type == PointTypes::NewYear) {
+					const auto& pre_NY_point = _points[i-2];
+					if ((pre_NY_point.type == PointTypes::City) &&
+						(pre_NY_point.name == point.name)) {
+						continue;
+					}
+				}
+			}
 			list_of_cities.append(point.name);
 		}
 	}
