@@ -533,6 +533,9 @@ public:
 			for (uint32_t val = real_min; val < real_max; val += step) {
 				list.try_emplace(funcOut(val, step), 0);
 			}
+			if (range_type == RangeTypes::LinearWithMax) {
+				list.try_emplace(QStringLiteral("%1+").arg(real_max), 0);
+			}
 		}
 		return list;
 	}
