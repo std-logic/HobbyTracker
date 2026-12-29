@@ -52,7 +52,7 @@ QString Trips::WidgetSummary::accommodationTooltip(uint32_t num,
 		if (num_by_types[i] > 0) {
 			if (text.isEmpty()) { text += Helper::htmlTableStart(); }
 			text += Helper::htmlTableRow(
-					Data::accommodationFullName(static_cast<AccommodationTypes>(i)),
+					Data::accommodationFullPluralName(static_cast<AccommodationTypes>(i)),
 					Helper::percentShortString(num_by_types[i], num)
 			);
 		}

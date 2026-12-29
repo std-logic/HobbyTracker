@@ -120,7 +120,7 @@ void Trips::FlowPoint::initWidgets()
 	for (size_t i = 0; i < num_of_accommodation_types; ++i) {
 		accommodation_tooltip += Helper::htmlTableRow(
 			Data::accommodationShortName(static_cast<AccommodationTypes>(i)),
-			Data::accommodationFullName(static_cast<AccommodationTypes>(i)),
+			Data::accommodationFullSingularName(static_cast<AccommodationTypes>(i)),
 			20
 		);
 	}

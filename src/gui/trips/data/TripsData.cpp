@@ -246,8 +246,8 @@ QString Trips::Data::summaryString() const
 			case PointTypes::Place:
 			{
 				auto acc = Helper::htmlColorGray(
-						accommodationToShortNamesString(point.accommodation_list));
-				text += Helper::htmlTableRow(country, point.name, acc, 100, 150);
+						accommodationToFullNamesString(point.accommodation_list));
+				text += Helper::htmlTableRow(country, point.name, acc, 100, 160);
 				country.clear();
 			}
 			break;
@@ -288,7 +288,18 @@ QString Trips::Data::accommodationShortName(AccommodationTypes type)
 	}
 }
 
-QString Trips::Data::accommodationFullName(AccommodationTypes type)
+QString Trips::Data::accommodationFullSingularName(AccommodationTypes type)
+{
+	switch (type) {
+		case AccommodationTypes::Hotel:			return tr("Отель");
+		case AccommodationTypes::Hostel:		return tr("Хостел");
+		case AccommodationTypes::Apartment:		return tr("Апартаменты");
+		case AccommodationTypes::GuestHouse:	return tr("Гостевой дом");
+		default:								return tr("?");
+	}
+}
+
+QString Trips::Data::accommodationFullPluralName(AccommodationTypes type)
 {
 	switch (type) {
 		case AccommodationTypes::Hotel:			return tr("Отели");
@@ -352,6 +363,19 @@ QString Trips::Data::accommodationToShortNamesString(
 		if (accommodation < AccommodationTypes::NumOfAccommodationTypes) {
 			if (first) { first = false; } else { str += QChar('+'); }
 			str += accommodationShortName(accommodation);
+		}
+	}
+	return str;
+}
+
+QString Trips::Data::accommodationToFullNamesString(
+		const AccommodationList& accommodation_list)
+{
+	QString str;
+	for (bool first = true; auto accommodation : accommodation_list) {
+		if (accommodation < AccommodationTypes::NumOfAccommodationTypes) {
+			if (first) { first = false; } else { str += QStringLiteral(" + "); }
+			str += accommodationFullSingularName(accommodation);
 		}
 	}
 	return str;

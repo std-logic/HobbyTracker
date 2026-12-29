@@ -112,7 +112,8 @@ public:
 
 	static QString pointName(PointTypes type);
 	static QString accommodationShortName(AccommodationTypes type);
-	static QString accommodationFullName(AccommodationTypes type);
+	static QString accommodationFullSingularName(AccommodationTypes type);
+	static QString accommodationFullPluralName(AccommodationTypes type);
 	static AccommodationList accommodationFromUniversalNamesString(
 			const QString& universal_str);
 	static QString accommodationToUniversalNamesString(
@@ -120,6 +121,8 @@ public:
 	static AccommodationList accommodationFromShortNamesString(
 			const QString& short_str);
 	static QString accommodationToShortNamesString(
+			const AccommodationList& accommodation_list);
+	static QString accommodationToFullNamesString(
 			const AccommodationList& accommodation_list);
 
 	bool operator==(const Data& other) const noexcept = default;
