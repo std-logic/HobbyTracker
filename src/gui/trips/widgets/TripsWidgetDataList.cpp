@@ -35,7 +35,7 @@ void Trips::WidgetDataList::showByYears(const DataList& data_list)
 	enum Columns {CLMN_DATE, CLMN_COUNT, CLMN_TIME, CLMN_POINTS, CLMN_PHOTOS};
 	setSearchColumns({CLMN_DATE, CLMN_POINTS});
 	initColumns({tr("Год / Даты"), tr("К-во"), tr("Дней"), tr("Маршрут"), ""},
-				{WIDTH_DATE, WIDTH_COUNT, WIDTH_TIME, WIDTH_POINTS, WIDTH_PHOTOS});
+				{WIDTH_DATE_SMALL, WIDTH_COUNT, WIDTH_TIME, WIDTH_POINTS, WIDTH_PHOTOS});
 	initPhotoColumn(CLMN_PHOTOS);
 	initSorting(CLMN_DATE, Qt::DescendingOrder);
 
@@ -72,7 +72,7 @@ void Trips::WidgetDataList::showByRegions(const DataList& data_list)
 	enum Columns {CLMN_DATE, CLMN_COUNT, CLMN_TIME, CLMN_POINTS, CLMN_PHOTOS};
 	setSearchColumns({CLMN_DATE, CLMN_POINTS});
 	initColumns({tr("Регион / Страна / Даты"), tr("К-во"), tr("Дней"), tr("Маршрут"), ""},
-				{WIDTH_DATE, WIDTH_COUNT, WIDTH_TIME, WIDTH_POINTS, WIDTH_PHOTOS});
+				{WIDTH_DATE_SMALL, WIDTH_COUNT, WIDTH_TIME, WIDTH_POINTS, WIDTH_PHOTOS});
 	initPhotoColumn(CLMN_PHOTOS);
 	initSorting(CLMN_DATE);
 
@@ -113,7 +113,7 @@ void Trips::WidgetDataList::showByCountries(const DataList& data_list)
 	enum Columns {CLMN_DATE, CLMN_COUNT, CLMN_TIME, CLMN_POINTS, CLMN_PHOTOS};
 	setSearchColumns({CLMN_DATE, CLMN_POINTS});
 	initColumns({tr("Страна / Даты"), tr("К-во"), tr("Дней"), tr("Маршрут"), ""},
-				{WIDTH_DATE, WIDTH_COUNT, WIDTH_TIME, WIDTH_POINTS, WIDTH_PHOTOS});
+				{WIDTH_DATE_SMALL, WIDTH_COUNT, WIDTH_TIME, WIDTH_POINTS, WIDTH_PHOTOS});
 	initPhotoColumn(CLMN_PHOTOS);
 	initSorting(CLMN_DATE);
 
@@ -142,7 +142,7 @@ void Trips::WidgetDataList::showByCities(const DataList& data_list)
 	enum Columns {CLMN_DATE, CLMN_COUNT, CLMN_TIME, CLMN_POINTS, CLMN_PHOTOS};
 	setSearchColumns({CLMN_DATE, CLMN_POINTS});
 	initColumns({tr("Город / Даты"), tr("К-во"), tr("Дней"), tr("Маршрут"), ""},
-				{WIDTH_DATE, WIDTH_COUNT, WIDTH_TIME, WIDTH_POINTS, WIDTH_PHOTOS});
+				{WIDTH_DATE_BIG, WIDTH_COUNT, WIDTH_TIME, WIDTH_POINTS, WIDTH_PHOTOS});
 	initPhotoColumn(CLMN_PHOTOS);
 	initSorting(CLMN_DATE);
 
@@ -171,7 +171,7 @@ void Trips::WidgetDataList::showByCitiesNum(const DataList& data_list)
 	enum Columns {CLMN_CITIES, CLMN_COUNT};
 	setSearchColumns({CLMN_CITIES});
 	initColumns({tr("Страна / Город"), tr("К-во")},
-				{WIDTH_DATE, 0});
+				{WIDTH_DATE_BIG, 0});
 	initSorting(CLMN_CITIES);
 
 	auto cities_by_countries = data_list.citiesByCountries();
@@ -193,7 +193,7 @@ void Trips::WidgetDataList::showByTags(const DataList& data_list)
 	enum Columns {CLMN_DATE, CLMN_COUNT, CLMN_TIME, CLMN_POINTS, CLMN_PHOTOS};
 	setSearchColumns({CLMN_POINTS});
 	initColumns({tr("Тег / Даты"), tr("К-во"), tr("Дней"), tr("Маршрут"), ""},
-				{WIDTH_DATE, WIDTH_COUNT, WIDTH_TIME, WIDTH_POINTS, WIDTH_PHOTOS});
+				{WIDTH_DATE_SMALL, WIDTH_COUNT, WIDTH_TIME, WIDTH_POINTS, WIDTH_PHOTOS});
 	initPhotoColumn(CLMN_PHOTOS);
 	initSorting(CLMN_DATE);
 
@@ -222,7 +222,7 @@ void Trips::WidgetDataList::showSimple(const DataList& data_list)
 	enum Columns {CLMN_DATE, CLMN_TIME, CLMN_POINTS, CLMN_PHOTOS};
 	setSearchColumns({CLMN_POINTS});
 	initColumns({tr("Даты"), tr("Дней"), tr("Маршрут"), ""},
-				{WIDTH_DATE, WIDTH_TIME, WIDTH_POINTS, WIDTH_PHOTOS});
+				{WIDTH_DATE_SMALL, WIDTH_TIME, WIDTH_POINTS, WIDTH_PHOTOS});
 	initPhotoColumn(CLMN_PHOTOS);
 	initSorting(CLMN_DATE, Qt::DescendingOrder);
 
