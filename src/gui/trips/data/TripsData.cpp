@@ -196,8 +196,23 @@ QStringList Trips::Data::citiesAll() const
 uint32_t Trips::Data::accommodationNum() const
 {
 	uint32_t accommodation_num = 0;
-	for (const auto& point : _points) {
-		accommodation_num += point.accommodation_list.size();
+	for (size_t i = 0; i < _points.size(); ++i) {
+		const auto& point = _points[i];
+		uint32_t point_accommodation_num = point.accommodation_list.size();
+		if ((point_accommodation_num > 0) && (i >= 2)) {
+			// if accommodation before NY == accommodation after NY -> glue them together
+			const auto& prev_point = _points[i-1];
+			if (prev_point.type == PointTypes::NewYear) {
+				const auto& pre_NY_point = _points[i-2];
+				if ((pre_NY_point.type == point.type) &&
+					(pre_NY_point.name == point.name) &&
+					!pre_NY_point.accommodation_list.empty() &&
+					(pre_NY_point.accommodation_list.back() == point.accommodation_list.front())) {
+					--point_accommodation_num;
+				}
+			}
+		}
+		accommodation_num += point_accommodation_num;
 	}
 	return accommodation_num;
 }
