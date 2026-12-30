@@ -27,6 +27,7 @@ void Concerts::WidgetMain::start()
 	_widget_control->start();
 
 	_settings.load();
+	_widget_data_list->setPhotoDir(_settings.photoDir());
 	readCsvData(_settings.csvSettings());
 }
 
@@ -109,6 +110,7 @@ void Concerts::WidgetMain::saveSettings(const Settings& settings)
 {
 	_settings = settings;
 	_settings.save();
+	_widget_data_list->setPhotoDir(_settings.photoDir());
 	updateDataList();
 	emit showMessage(tr("Настройки сохранены"));
 }
@@ -157,7 +159,8 @@ void Concerts::WidgetMain::editData(const QString& id)
 void Concerts::WidgetMain::showData(size_t index)
 {
 	if (!_widget_data) {
-		_widget_data = new WidgetData(index, _data_list, _settings.photoDir(), this);
+		_widget_data = new WidgetData(index, _data_list, this);
+		_widget_data->setPhotoDir(_settings.photoDir());
 		connect(_widget_data, &WidgetData::showMessage,
 				this, &WidgetMain::showMessage);
 		connect(_widget_data, &WidgetData::saveData,
@@ -284,7 +287,7 @@ void Concerts::WidgetMain::updateSummary()
 
 void Concerts::WidgetMain::updateDataList()
 {
-	_widget_data_list->update(_data_list, _extra_list, _settings.photoDir());
+	_widget_data_list->update(_data_list, _extra_list);
 }
 
 void Concerts::WidgetMain::updateExtraList()

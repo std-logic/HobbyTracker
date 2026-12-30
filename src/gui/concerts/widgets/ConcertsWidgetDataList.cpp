@@ -13,20 +13,19 @@ Concerts::WidgetDataList::WidgetDataList(QWidget* parent)
 }
 
 void Concerts::WidgetDataList::update(const DataList& data_list,
-									  const Base::ExtraList& extra_list,
-									  const QString& photo_dir)
+									  const Base::ExtraList& extra_list)
 {
 	clear();
 	setRootIsDecorated(static_cast<DataListViewModes>(_view_mode) != DataListViewModes::Simple);
 	switch (static_cast<DataListViewModes>(_view_mode)) {
-		case DataListViewModes::ByYears:		showByYears(data_list, photo_dir);					break;
-		case DataListViewModes::ByArtists:		showByArtists(data_list, extra_list, photo_dir);	break;
-		case DataListViewModes::ByTags:			showByTags(data_list, extra_list, photo_dir);		break;
-		case DataListViewModes::ByCountries:	showByCountries(data_list, photo_dir);				break;
-		case DataListViewModes::ByCities:		showByCities(data_list, photo_dir);					break;
-		case DataListViewModes::ByPlaces:		showByPlaces(data_list, extra_list, photo_dir);		break;
-		case DataListViewModes::PlacesTree:		showPlacesTree(data_list, extra_list, photo_dir);	break;
-		case DataListViewModes::Simple:			showSimple(data_list, photo_dir);					break;
+		case DataListViewModes::ByYears:		showByYears(data_list);					break;
+		case DataListViewModes::ByArtists:		showByArtists(data_list, extra_list);	break;
+		case DataListViewModes::ByTags:			showByTags(data_list, extra_list);		break;
+		case DataListViewModes::ByCountries:	showByCountries(data_list);				break;
+		case DataListViewModes::ByCities:		showByCities(data_list);				break;
+		case DataListViewModes::ByPlaces:		showByPlaces(data_list, extra_list);	break;
+		case DataListViewModes::PlacesTree:		showPlacesTree(data_list, extra_list);	break;
+		case DataListViewModes::Simple:			showSimple(data_list);					break;
 		default: return;
 	}
 	updateSearch();
@@ -44,8 +43,7 @@ void Concerts::WidgetDataList::setFavoritesState(Qt::CheckState state)
 	}
 }
 
-void Concerts::WidgetDataList::showByYears(const DataList& data_list,
-										   const QString& photo_dir)
+void Concerts::WidgetDataList::showByYears(const DataList& data_list)
 {
 	enum Columns {CLMN_DATE, CLMN_COUNT, CLMN_ARTISTS, CLMN_COUNTRY,
 				  CLMN_CITY, CLMN_PLACE, CLMN_PHOTOS};
@@ -74,7 +72,7 @@ void Concerts::WidgetDataList::showByYears(const DataList& data_list,
 			item_concert->setText(CLMN_COUNTRY, concert->country());
 			item_concert->setText(CLMN_CITY, concert->city());
 			item_concert->setText(CLMN_PLACE, Helper::startWithCapital(concert->place()));
-			item_concert->setPhotoLink(CLMN_PHOTOS, photo_dir, concert->photoLink());
+			item_concert->setPhotoLink(CLMN_PHOTOS, _photo_dir, concert->photoLink());
 			item_concert->setHoveredToolTip(concert->summaryString());
 			item_concert->setId(concert->id());
 		}
@@ -82,8 +80,7 @@ void Concerts::WidgetDataList::showByYears(const DataList& data_list,
 }
 
 void Concerts::WidgetDataList::showByArtists(const DataList& data_list,
-											 const Base::ExtraList& extra_list,
-											 const QString& photo_dir)
+											 const Base::ExtraList& extra_list)
 {
 	enum Columns {CLMN_DATE, CLMN_COUNT, CLMN_ARTISTS, CLMN_COUNTRY,
 				  CLMN_CITY, CLMN_PLACE, CLMN_PHOTOS};
@@ -116,7 +113,7 @@ void Concerts::WidgetDataList::showByArtists(const DataList& data_list,
 			item_concert->setText(CLMN_COUNTRY, concert->country());
 			item_concert->setText(CLMN_CITY, concert->city());
 			item_concert->setText(CLMN_PLACE, Helper::startWithCapital(concert->place()));
-			item_concert->setPhotoLink(CLMN_PHOTOS, photo_dir, concert->photoLink());
+			item_concert->setPhotoLink(CLMN_PHOTOS, _photo_dir, concert->photoLink());
 			item_concert->setHoveredToolTip(concert->summaryString());
 			item_concert->setId(concert->id());
 		}
@@ -124,8 +121,7 @@ void Concerts::WidgetDataList::showByArtists(const DataList& data_list,
 }
 
 void Concerts::WidgetDataList::showByTags(const DataList& data_list,
-										  const Base::ExtraList& extra_list,
-										  const QString& photo_dir)
+										  const Base::ExtraList& extra_list)
 {
 	enum Columns {CLMN_DATE, CLMN_COUNT, CLMN_ARTISTS, CLMN_COUNTRY,
 				  CLMN_CITY, CLMN_PLACE, CLMN_PHOTOS};
@@ -157,7 +153,7 @@ void Concerts::WidgetDataList::showByTags(const DataList& data_list,
 						item_concert->setText(CLMN_COUNTRY, concert->country());
 						item_concert->setText(CLMN_CITY, concert->city());
 						item_concert->setText(CLMN_PLACE, Helper::startWithCapital(concert->place()));
-						item_concert->setPhotoLink(CLMN_PHOTOS, photo_dir, concert->photoLink());
+						item_concert->setPhotoLink(CLMN_PHOTOS, _photo_dir, concert->photoLink());
 						item_concert->setHoveredToolTip(concert->summaryString());
 						item_concert->setId(concert->id());
 					}
@@ -167,8 +163,7 @@ void Concerts::WidgetDataList::showByTags(const DataList& data_list,
 	}
 }
 
-void Concerts::WidgetDataList::showByCountries(const DataList& data_list,
-											   const QString& photo_dir)
+void Concerts::WidgetDataList::showByCountries(const DataList& data_list)
 {
 	enum Columns {CLMN_DATE, CLMN_COUNT, CLMN_ARTISTS,
 				  CLMN_CITY, CLMN_PLACE, CLMN_PHOTOS};
@@ -194,15 +189,14 @@ void Concerts::WidgetDataList::showByCountries(const DataList& data_list,
 					concert->artistsAndDescriptionToString(QStringLiteral(" • ")));
 			item_concert->setText(CLMN_CITY, concert->city());
 			item_concert->setText(CLMN_PLACE, Helper::startWithCapital(concert->place()));
-			item_concert->setPhotoLink(CLMN_PHOTOS, photo_dir, concert->photoLink());
+			item_concert->setPhotoLink(CLMN_PHOTOS, _photo_dir, concert->photoLink());
 			item_concert->setHoveredToolTip(concert->summaryString());
 			item_concert->setId(concert->id());
 		}
 	}
 }
 
-void Concerts::WidgetDataList::showByCities(const DataList& data_list,
-											const QString& photo_dir)
+void Concerts::WidgetDataList::showByCities(const DataList& data_list)
 {
 	enum Columns {CLMN_DATE, CLMN_COUNT, CLMN_ARTISTS, CLMN_PLACE, CLMN_PHOTOS};
 	setSearchColumns({CLMN_DATE, CLMN_ARTISTS, CLMN_PLACE});
@@ -224,7 +218,7 @@ void Concerts::WidgetDataList::showByCities(const DataList& data_list,
 			item_concert->setText(CLMN_ARTISTS,
 					concert->artistsAndDescriptionToString(QStringLiteral(" • ")));
 			item_concert->setText(CLMN_PLACE, Helper::startWithCapital(concert->place()));
-			item_concert->setPhotoLink(CLMN_PHOTOS, photo_dir, concert->photoLink());
+			item_concert->setPhotoLink(CLMN_PHOTOS, _photo_dir, concert->photoLink());
 			item_concert->setHoveredToolTip(concert->summaryString());
 			item_concert->setId(concert->id());
 		}
@@ -232,8 +226,7 @@ void Concerts::WidgetDataList::showByCities(const DataList& data_list,
 }
 
 void Concerts::WidgetDataList::showByPlaces(const DataList& data_list,
-											const Base::ExtraList& extra_list,
-											const QString& photo_dir)
+											const Base::ExtraList& extra_list)
 {
 	enum Columns {CLMN_DATE, CLMN_COUNT, CLMN_ARTISTS, CLMN_PHOTOS};
 	setSearchColumns({CLMN_DATE, CLMN_ARTISTS});
@@ -260,7 +253,7 @@ void Concerts::WidgetDataList::showByPlaces(const DataList& data_list,
 			item_concert->setText(CLMN_DATE, concert->date());
 			item_concert->setText(CLMN_ARTISTS,
 					concert->artistsAndDescriptionToString(QStringLiteral(" • ")));
-			item_concert->setPhotoLink(CLMN_PHOTOS, photo_dir, concert->photoLink());
+			item_concert->setPhotoLink(CLMN_PHOTOS, _photo_dir, concert->photoLink());
 			item_concert->setHoveredToolTip(concert->summaryString());
 			item_concert->setId(concert->id());
 		}
@@ -268,8 +261,7 @@ void Concerts::WidgetDataList::showByPlaces(const DataList& data_list,
 }
 
 void Concerts::WidgetDataList::showPlacesTree(const DataList& data_list,
-											  const Base::ExtraList& extra_list,
-											  const QString& photo_dir)
+											  const Base::ExtraList& extra_list)
 {
 	enum Columns {CLMN_DATE, CLMN_COUNT, CLMN_ARTISTS, CLMN_PHOTOS};
 	setSearchColumns({CLMN_DATE, CLMN_ARTISTS});
@@ -307,7 +299,7 @@ void Concerts::WidgetDataList::showPlacesTree(const DataList& data_list,
 					item_concert->setText(CLMN_DATE, concert->date());
 					item_concert->setText(CLMN_ARTISTS,
 							concert->artistsAndDescriptionToString(QStringLiteral(" • ")));
-					item_concert->setPhotoLink(CLMN_PHOTOS, photo_dir, concert->photoLink());
+					item_concert->setPhotoLink(CLMN_PHOTOS, _photo_dir, concert->photoLink());
 					item_concert->setHoveredToolTip(concert->summaryString());
 					item_concert->setId(concert->id());
 				}
@@ -316,8 +308,7 @@ void Concerts::WidgetDataList::showPlacesTree(const DataList& data_list,
 	}
 }
 
-void Concerts::WidgetDataList::showSimple(const DataList& data_list,
-										  const QString& photo_dir)
+void Concerts::WidgetDataList::showSimple(const DataList& data_list)
 {
 	enum Columns {CLMN_DATE, CLMN_ARTISTS, CLMN_COUNTRY,
 				  CLMN_CITY, CLMN_PLACE, CLMN_PHOTOS};
@@ -336,7 +327,7 @@ void Concerts::WidgetDataList::showSimple(const DataList& data_list,
 		item_concert->setText(CLMN_COUNTRY, concert.country());
 		item_concert->setText(CLMN_CITY, concert.city());
 		item_concert->setText(CLMN_PLACE, Helper::startWithCapital(concert.place()));
-		item_concert->setPhotoLink(CLMN_PHOTOS, photo_dir, concert.photoLink());
+		item_concert->setPhotoLink(CLMN_PHOTOS, _photo_dir, concert.photoLink());
 		item_concert->setHoveredToolTip(concert.summaryString());
 		item_concert->setId(concert.id());
 	}

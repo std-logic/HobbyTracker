@@ -7,14 +7,13 @@
 
 #include <QLineEdit>
 
-Concerts::WidgetData::WidgetData(size_t index, const DataList& data_list,
-								 const QString& photo_dir, QWidget* parent)
+Concerts::WidgetData::WidgetData(size_t index, const DataList& data_list, QWidget* parent)
 	: Base::WidgetData{index, data_list.size(), parent}
 	, _data_list{data_list}
 {
 	initData();
 	initCommonParams();
-	initWidgets(photo_dir);
+	initWidgets();
 	copyDataToGui();
 
 	// strictly after initialization finished, because we need only real changes
@@ -22,6 +21,11 @@ Concerts::WidgetData::WidgetData(size_t index, const DataList& data_list,
 			this, &Concerts::WidgetData::countryChanged);
 	connect(_combo_city, &Base::ComboEdit::currentTextChanged,
 			this, &Concerts::WidgetData::cityChanged);
+}
+
+void Concerts::WidgetData::setPhotoDir(const QString& photo_dir)
+{
+	_widget_photos->setStartDir(photo_dir);
 }
 
 void Concerts::WidgetData::initData()
@@ -37,7 +41,7 @@ void Concerts::WidgetData::initCommonParams()
 	setMinimumWidth(600);
 }
 
-void Concerts::WidgetData::initWidgets(const QString& photo_dir)
+void Concerts::WidgetData::initWidgets()
 {
 	add(tr("Дата:"), _edit_date);
 
@@ -55,7 +59,6 @@ void Concerts::WidgetData::initWidgets(const QString& photo_dir)
 
 	add(tr("Фото:"), _widget_photos);
 	_widget_photos->setMode(Base::WidgetFileEdit::ChooseMode::File);
-	_widget_photos->setStartDir(photo_dir);
 }
 
 void Concerts::WidgetData::copyDataToGui()
