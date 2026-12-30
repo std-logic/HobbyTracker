@@ -22,9 +22,10 @@ class WidgetData : public Base::WidgetData
 {
 	Q_OBJECT
 public:
-	explicit WidgetData(size_t index, const DataList& data_list,
-						const QString& photo_dir, QWidget* parent = nullptr);
+	explicit WidgetData(size_t index, const DataList& data_list, QWidget* parent = nullptr);
 	~WidgetData() = default;
+
+	void setPhotoDir(const QString& photo_dir);
 
 signals:
 	void saveData(size_t index, const Trekking::Data& data);
@@ -32,7 +33,7 @@ signals:
 private:
 	void initData();
 	void initCommonParams();
-	void initWidgets(const QString& photo_dir);
+	void initWidgets();
 
 	void copyDataToGui();
 	bool copyGuiToData();

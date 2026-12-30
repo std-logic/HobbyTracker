@@ -9,15 +9,19 @@
 #include <QLineEdit>
 #include <QValidator>
 
-Trekking::WidgetData::WidgetData(size_t index, const DataList& data_list,
-								 const QString& photo_dir, QWidget* parent)
+Trekking::WidgetData::WidgetData(size_t index, const DataList& data_list, QWidget* parent)
 	: Base::WidgetData{index, data_list.size(), parent}
 	, _data_list{data_list}
 {
 	initData();
 	initCommonParams();
-	initWidgets(photo_dir);
+	initWidgets();
 	copyDataToGui();
+}
+
+void Trekking::WidgetData::setPhotoDir(const QString& photo_dir)
+{
+	_widget_photos->setStartDir(photo_dir);
 }
 
 void Trekking::WidgetData::initData()
@@ -33,7 +37,7 @@ void Trekking::WidgetData::initCommonParams()
 	setMinimumWidth(600);
 }
 
-void Trekking::WidgetData::initWidgets(const QString& photo_dir)
+void Trekking::WidgetData::initWidgets()
 {
 	add(tr("Старт:"), _edit_date_start);
 
@@ -58,7 +62,6 @@ void Trekking::WidgetData::initWidgets(const QString& photo_dir)
 
 	add(tr("Фото:"), _widget_photos);
 	_widget_photos->setMode(Base::WidgetFileEdit::ChooseMode::File);
-	_widget_photos->setStartDir(photo_dir);
 }
 
 void Trekking::WidgetData::copyDataToGui()

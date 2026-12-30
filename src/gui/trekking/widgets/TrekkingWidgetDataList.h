@@ -14,15 +14,19 @@ public:
 	explicit WidgetDataList(QWidget* parent = nullptr);
 	~WidgetDataList() = default;
 
-	void update(const DataList& data_list, const QString& photo_dir);
+	template<typename T>
+	inline void setPhotoDir(T&& photo_dir)
+	{ _photo_dir = std::forward<T>(photo_dir); }
+
+	void update(const DataList& data_list);
 
 signals:
 
 private:
-	void showSimple(const DataList& data_list, const QString& photo_dir);
-	void showByCountries(const DataList& data_list, const QString& photo_dir);
-	void showByRegions(const DataList& data_list, const QString& photo_dir);
-	void showByKinds(const DataList& data_list, const QString& photo_dir);
+	void showSimple(const DataList& data_list);
+	void showByCountries(const DataList& data_list);
+	void showByRegions(const DataList& data_list);
+	void showByKinds(const DataList& data_list);
 
 private:
 	static const int WIDTH_DATE = 200;
@@ -34,6 +38,8 @@ private:
 	static const int WIDTH_COUNTRIES = 200;
 	static const int WIDTH_PLACES = 0; // stretched
 	static const int WIDTH_PHOTOS = 30;
+
+	QString _photo_dir;
 };
 
 } // namespace Trekking
