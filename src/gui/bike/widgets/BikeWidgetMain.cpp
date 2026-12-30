@@ -26,6 +26,7 @@ void Bike::WidgetMain::start()
 	_widget_control->start();
 
 	_settings.load();
+	_widget_trip_list->setPhotoDir(_settings.photoDir());
 	readCsvData(_settings.csvSettings());
 }
 
@@ -102,6 +103,7 @@ void Bike::WidgetMain::saveSettings(const Settings& settings)
 {
 	_settings = settings;
 	_settings.save();
+	_widget_trip_list->setPhotoDir(_settings.photoDir());
 	updateTripList();
 	emit showMessage(tr("Настройки сохранены"));
 }
@@ -193,7 +195,8 @@ void Bike::WidgetMain::editTrip(const QString& id)
 void Bike::WidgetMain::showTrip(size_t index)
 {
 	if (!_widget_trip) {
-		_widget_trip = new WidgetTrip(index, _trip_list, _settings.photoDir(), this);
+		_widget_trip = new WidgetTrip(index, _trip_list, this);
+		_widget_trip->setPhotoDir(_settings.photoDir());
 		connect(_widget_trip, &WidgetTrip::showMessage,
 				this, &WidgetMain::showMessage);
 		connect(_widget_trip, &WidgetTrip::saveData,
@@ -255,7 +258,7 @@ void Bike::WidgetMain::updateDataList()
 
 void Bike::WidgetMain::updateTripList()
 {
-	_widget_trip_list->update(_trip_list, _settings.photoDir());
+	_widget_trip_list->update(_trip_list);
 }
 
 void Bike::WidgetMain::updateChart()

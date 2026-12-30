@@ -21,9 +21,10 @@ class WidgetTrip : public Base::WidgetData
 {
 	Q_OBJECT
 public:
-	explicit WidgetTrip(size_t index, const TripList& list,
-						const QString& photo_dir, QWidget* parent = nullptr);
+	explicit WidgetTrip(size_t index, const TripList& list, QWidget* parent = nullptr);
 	~WidgetTrip() = default;
+
+	void setPhotoDir(const QString& photo_dir);
 
 signals:
 	void saveData(size_t index, const Bike::Trip& data);
@@ -31,7 +32,7 @@ signals:
 private:
 	void initData();
 	void initCommonParams();
-	void initWidgets(const QString& photo_dir);
+	void initWidgets();
 
 	void copyDataToGui();
 	bool copyGuiToData();

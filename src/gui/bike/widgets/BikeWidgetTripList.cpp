@@ -9,19 +9,19 @@ Bike::WidgetTripList::WidgetTripList(QWidget* parent)
 {
 }
 
-void Bike::WidgetTripList::update(const TripList& trip_list, const QString& photo_dir)
+void Bike::WidgetTripList::update(const TripList& trip_list)
 {
 	clear();
 	setRootIsDecorated(static_cast<DataListViewModes>(_view_mode) != DataListViewModes::Simple);
 	switch (static_cast<DataListViewModes>(_view_mode)) {
-		case DataListViewModes::Simple:			showSimple(trip_list, photo_dir);			break;
-		case DataListViewModes::ByCountries:	showByCountries(trip_list, photo_dir);		break;
+		case DataListViewModes::Simple:			showSimple(trip_list);			break;
+		case DataListViewModes::ByCountries:	showByCountries(trip_list);		break;
 		default: return;
 	}
 	updateSearch();
 }
 
-void Bike::WidgetTripList::showSimple(const TripList& trip_list, const QString& photo_dir)
+void Bike::WidgetTripList::showSimple(const TripList& trip_list)
 {
 	enum Columns {CLMN_DATE, CLMN_TIME, CLMN_DIST, CLMN_COUNTRIES, CLMN_PLACES, CLMN_PHOTOS};
 	setSearchColumns({CLMN_COUNTRIES, CLMN_PLACES});
@@ -37,13 +37,13 @@ void Bike::WidgetTripList::showSimple(const TripList& trip_list, const QString& 
 		item_trip->setNumb(CLMN_DIST, trip.dist());
 		item_trip->setText(CLMN_COUNTRIES, trip.countriesToString(QStringLiteral(" • ")));
 		item_trip->setText(CLMN_PLACES, trip.placesToString(QStringLiteral(" → ")));
-		item_trip->setPhotoLink(CLMN_PHOTOS, photo_dir, trip.photoLink());
+		item_trip->setPhotoLink(CLMN_PHOTOS, _photo_dir, trip.photoLink());
 		item_trip->setHoveredToolTip(trip.summaryString());
 		item_trip->setId(trip.id());
 	}
 }
 
-void Bike::WidgetTripList::showByCountries(const TripList& trip_list, const QString& photo_dir)
+void Bike::WidgetTripList::showByCountries(const TripList& trip_list)
 {
 	enum Columns {CLMN_DATE, CLMN_COUNT, CLMN_TIME, CLMN_DIST,
 				  CLMN_COUNTRIES, CLMN_PLACES, CLMN_PHOTOS};
@@ -70,7 +70,7 @@ void Bike::WidgetTripList::showByCountries(const TripList& trip_list, const QStr
 			item_trip->setNumb(CLMN_DIST, trip->dist());
 			item_trip->setText(CLMN_COUNTRIES, trip->countriesToString(QStringLiteral(" • ")));
 			item_trip->setText(CLMN_PLACES, trip->placesToString(QStringLiteral(" → ")));
-			item_trip->setPhotoLink(CLMN_PHOTOS, photo_dir, trip->photoLink());
+			item_trip->setPhotoLink(CLMN_PHOTOS, _photo_dir, trip->photoLink());
 			item_trip->setHoveredToolTip(trip->summaryString());
 			item_trip->setId(trip->id());
 			country_time += trip->time();

@@ -8,15 +8,19 @@
 #include <QLineEdit>
 #include <QValidator>
 
-Bike::WidgetTrip::WidgetTrip(size_t index, const TripList& list,
-							 const QString& photo_dir, QWidget* parent)
+Bike::WidgetTrip::WidgetTrip(size_t index, const TripList& list, QWidget* parent)
 	: Base::WidgetData{index, list.size(), parent}
 	, _data_list{list}
 {
 	initData();
 	initCommonParams();
-	initWidgets(photo_dir);
+	initWidgets();
 	copyDataToGui();
+}
+
+void Bike::WidgetTrip::setPhotoDir(const QString& photo_dir)
+{
+	_widget_photos->setStartDir(photo_dir);
 }
 
 void Bike::WidgetTrip::initData()
@@ -32,7 +36,7 @@ void Bike::WidgetTrip::initCommonParams()
 	setMinimumWidth(700);
 }
 
-void Bike::WidgetTrip::initWidgets(const QString& photo_dir)
+void Bike::WidgetTrip::initWidgets()
 {
 	add(tr("Старт:"), _edit_date_start);
 
@@ -55,7 +59,6 @@ void Bike::WidgetTrip::initWidgets(const QString& photo_dir)
 
 	add(tr("Фото:"), _widget_photos);
 	_widget_photos->setMode(Base::WidgetFileEdit::ChooseMode::File);
-	_widget_photos->setStartDir(photo_dir);
 }
 
 void Bike::WidgetTrip::copyDataToGui()
