@@ -24,6 +24,7 @@ void Trips::WidgetDataList::update(const DataList& data_list)
 		case DataListViewModes::ByCities:		showByCities(data_list);		break;
 		case DataListViewModes::ByCitiesNum:	showByCitiesNum(data_list);		break;
 		case DataListViewModes::ByTags:			showByTags(data_list);			break;
+		case DataListViewModes::PlacesTree:		showPlacesTree(data_list);		break;
 		case DataListViewModes::Simple:			showSimple(data_list);			break;
 		default: return;
 	}
@@ -214,6 +215,54 @@ void Trips::WidgetDataList::showByTags(const DataList& data_list)
 			item_trip->setId(trip->id());
 			if (trip->isCurr()) { item_trip->setBackgroundEverywhere(Colors::curr_trip); }
 		}
+	}
+}
+
+void Trips::WidgetDataList::showPlacesTree(const DataList& data_list)
+{
+	enum Columns {CLMN_DATE, CLMN_COUNT, CLMN_TIME, CLMN_POINTS, CLMN_PHOTOS};
+	setSearchColumns({CLMN_DATE, CLMN_POINTS});
+	initColumns({tr("Страна / Тип / Название / Даты"), tr("К-во"), tr("Дней"), tr("Маршрут"), ""},
+				{WIDTH_DATE_BIG, WIDTH_COUNT, WIDTH_TIME, WIDTH_POINTS, WIDTH_PHOTOS});
+	initPhotoColumn(CLMN_PHOTOS);
+	initSorting(CLMN_DATE);
+
+	auto types_by_countries = data_list.tripsByPlacesTree();
+
+	for (const auto& [country, names_by_types] : types_by_countries) {
+		auto item_country = new Base::WidgetTreeItem(this, Global::Colors::tree_level_3);
+		item_country->setCountry(CLMN_DATE, country);
+		uint32_t country_visit_num = 0;
+
+		for (const auto& [type, trips_by_names] : names_by_types) {
+			auto item_type = new Base::WidgetTreeItem(item_country, Global::Colors::tree_level_2);
+			item_type->setText(CLMN_DATE, type);
+			uint32_t type_visit_num = 0;
+
+			for (const auto& [name, trips] : trips_by_names) {
+				auto item_name = new Base::WidgetTreeItem(item_type, Global::Colors::tree_level_1);
+				item_name->setText(CLMN_DATE, name);
+				uint32_t name_visit_num = DataList::cityNumInSublist(name, trips);
+				item_name->setNumb(CLMN_COUNT, name_visit_num);
+				type_visit_num += name_visit_num;
+
+				for (const auto trip : trips) {
+					auto item_trip = new Base::WidgetTreeItem(item_name);
+					item_trip->setText(CLMN_DATE, trip->dates());
+					item_trip->setNumb(CLMN_TIME, trip->timeCalculated());
+					item_trip->setText(CLMN_POINTS, trip->pointsToString());
+					item_trip->setPhotoLink(CLMN_PHOTOS, _photo_dir, trip->photoLink());
+					item_trip->setHoveredToolTip(trip->summaryString());
+					item_trip->setId(trip->id());
+					if (trip->isCurr()) { item_trip->setBackgroundEverywhere(Colors::curr_trip); }
+				}
+			}
+
+			item_type->setNumb(CLMN_COUNT, type_visit_num);
+			country_visit_num += type_visit_num;
+		}
+
+		item_country->setNumb(CLMN_COUNT, country_visit_num);
 	}
 }
 

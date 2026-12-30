@@ -29,6 +29,7 @@ private:
 	void showByCities(const DataList& data_list);
 	void showByCitiesNum(const DataList& data_list);
 	void showByTags(const DataList& data_list);
+	void showPlacesTree(const DataList& data_list);
 	void showSimple(const DataList& data_list);
 
 private:

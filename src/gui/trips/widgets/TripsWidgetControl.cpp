@@ -30,6 +30,7 @@ void Trips::WidgetControl::initWidgets()
 				{tr("По городам"), static_cast<int>(DataListViewModes::ByCities)},
 				{tr("По к-ву городов"), static_cast<int>(DataListViewModes::ByCitiesNum)},
 				{tr("По тегам"), static_cast<int>(DataListViewModes::ByTags)},
+				{tr("Полное древо"), static_cast<int>(DataListViewModes::PlacesTree)},
 				{tr("Простой список"), static_cast<int>(DataListViewModes::Simple)},
 		});
 

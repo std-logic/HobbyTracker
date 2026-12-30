@@ -109,7 +109,7 @@ void Trips::FlowPoint::initWidgets()
 			emit countryChanged(text);
 		}
 	});
-	_layout_main->addWidget(_combo_name, 50);
+	_layout_main->addWidget(_combo_name, 55);
 
 	_edit_accommodation = new QLineEdit(this);
 	_edit_accommodation->setPlaceholderText(tr("Жильё"));
@@ -127,5 +127,5 @@ void Trips::FlowPoint::initWidgets()
 	accommodation_tooltip += Helper::htmlTableEnd();
 	_edit_accommodation->setToolTip(accommodation_tooltip);
 	_edit_accommodation->setToolTipDuration(1000000);
-	_layout_main->addWidget(_edit_accommodation, 25);
+	_layout_main->addWidget(_edit_accommodation, 20);
 }

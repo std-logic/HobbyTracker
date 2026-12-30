@@ -227,6 +227,37 @@ Trips::DataList::ListOfStrings Trips::DataList::listOfTags() const
 	return listOfStrings(&Data::tags);
 }
 
+Trips::DataList::Sublists3ByStrings Trips::DataList::tripsByPlacesTree() const
+{
+	Sublists3ByStrings list;
+	QString country;
+	for (const auto& data : _data_list) {
+		std::set<QString> unique_cities, unique_places;
+		for (size_t i = 0; i < data.pointsNum(); ++i) {
+			const auto& point = data.point(i);
+			switch (point.type) {
+				case PointTypes::Country:
+					country = point.name;
+				break;
+				case PointTypes::City:
+					if (!country.isEmpty() && !unique_cities.contains(point.name)) {
+						unique_cities.insert(point.name);
+						list[country][tr("Города")][point.name].push_back(&data);
+					}
+				break;
+				case PointTypes::Place:
+					if (!country.isEmpty() && !unique_places.contains(point.name)) {
+						unique_places.insert(point.name);
+						list[country][tr("Места")][point.name].push_back(&data);
+					}
+				break;
+				default: break;
+			}
+		}
+	}
+	return list;
+}
+
 uint32_t Trips::DataList::countryNumInSublist(const QString& country,
 											  const SubListContainer& sublist)
 {
@@ -249,13 +280,15 @@ uint32_t Trips::DataList::cityNumInSublist(const QString& city,
 	for (auto data : sublist) {
 		for (size_t i = 0; i < data->pointsNum(); ++i) {
 			const auto& point = data->point(i);
-			if ((point.type == PointTypes::City) && (point.name == city)) {
+			if (((point.type == PointTypes::City) ||
+				 (point.type == PointTypes::Place)) &&
+				(point.name == city)) {
 				if (i >= 2) {
 					// if city before NY == city after NY -> glue them together
 					const auto& prev_point = data->point(i-1);
 					if (prev_point.type == PointTypes::NewYear) {
 						const auto& pre_NY_point = data->point(i-2);
-						if ((pre_NY_point.type == PointTypes::City) &&
+						if ((pre_NY_point.type == point.type) &&
 							(pre_NY_point.name == city)) {
 							continue;
 						}

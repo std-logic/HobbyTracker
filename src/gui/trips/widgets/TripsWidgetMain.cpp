@@ -88,6 +88,7 @@ void Trips::WidgetMain::saveSettings(const Settings& settings)
 	_settings = settings;
 	_settings.save();
 	_widget_data_list->setPhotoDir(_settings.photoDir());
+	updateDataList();
 	emit showMessage(tr("Настройки сохранены"));
 }
 

@@ -43,6 +43,7 @@ enum class DataListViewModes
 	ByCities,
 	ByCitiesNum,
 	ByTags,
+	PlacesTree,
 	Simple,
 };
 
