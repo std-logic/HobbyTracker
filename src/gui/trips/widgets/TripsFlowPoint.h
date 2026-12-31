@@ -43,6 +43,9 @@ signals:
 private:
 	void initWidgets();
 
+private slots:
+	void onTypeIndexChanged(int index);
+
 private:
 	QHBoxLayout* _layout_main = nullptr;
 	Base::ComboBox* _combo_type = nullptr;

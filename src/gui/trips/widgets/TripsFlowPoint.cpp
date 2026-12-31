@@ -90,15 +90,21 @@ void Trips::FlowPoint::initWidgets()
 	_combo_type = new Base::ComboBox(this);
 	_combo_type->addItem(Data::pointName(PointTypes::Country),
 						 static_cast<int>(PointTypes::Country));
+	_combo_type->setItemData(0, QColor(0, 150, 0), Qt::ForegroundRole);
 	_combo_type->addItem(Data::pointName(PointTypes::City),
 						 static_cast<int>(PointTypes::City));
+	_combo_type->setItemData(1, QColor(0, 0, 180), Qt::ForegroundRole);
 	_combo_type->addItem(Data::pointName(PointTypes::Place),
 						 static_cast<int>(PointTypes::Place));
+	_combo_type->setItemData(2, QColor(180, 0, 0), Qt::ForegroundRole);
 	_combo_type->addItem(Data::pointName(PointTypes::NewYear),
 						 static_cast<int>(PointTypes::NewYear));
+	_combo_type->setItemData(3, QColor(150, 0, 150), Qt::ForegroundRole);
 	_combo_type->setCurrentIndex(-1);
 	connect(_combo_type, &Base::ComboBox::currentDataChanged,
 			this, &FlowPoint::typeChanged);
+	connect(_combo_type, &Base::ComboBox::currentIndexChanged,
+			this, &FlowPoint::onTypeIndexChanged);
 	_layout_main->addWidget(_combo_type, 25);
 
 	_combo_name = new Base::ComboEdit(this);
@@ -128,4 +134,19 @@ void Trips::FlowPoint::initWidgets()
 	_edit_accommodation->setToolTip(accommodation_tooltip);
 	_edit_accommodation->setToolTipDuration(1000000);
 	_layout_main->addWidget(_edit_accommodation, 20);
+}
+
+void Trips::FlowPoint::onTypeIndexChanged(int index)
+{
+	if (index >= 0) {
+		QVariant bg = _combo_type->itemData(index, Qt::ForegroundRole);
+		QString style = QStringLiteral("QComboBox{");
+		if (bg.canConvert<QColor>()) {
+			style += QStringLiteral("color:%1;").arg(bg.value<QColor>().name());
+		}
+		style += QStringLiteral("}");
+		_combo_type->setStyleSheet(style);
+	} else {
+		_combo_type->setStyleSheet("");
+	}
 }
