@@ -13,6 +13,7 @@
         <file>flags/icons/as.png</file>
         <file>flags/icons/at.png</file>
         <file>flags/icons/au.png</file>
+        <file>flags/icons/austrian_empire.png</file>
         <file>flags/icons/aw.png</file>
         <file>flags/icons/ax.png</file>
         <file>flags/icons/az.png</file>
@@ -276,6 +277,7 @@
         <file>flags/full/as.png</file>
         <file>flags/full/at.png</file>
         <file>flags/full/au.png</file>
+        <file>flags/full/austrian_empire.png</file>
         <file>flags/full/aw.png</file>
         <file>flags/full/ax.png</file>
         <file>flags/full/az.png</file>
