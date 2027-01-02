@@ -27,11 +27,11 @@ void Movies::WidgetControl::initWidgets()
 		addButtonExpand(_button_expand_data_list, &WidgetControl::expandDataList);
 		addComboBox(_combo_data_list_view_mode, &WidgetControl::setDataListViewMode, {
 				{tr("Простой список"), static_cast<int>(DataListViewModes::Simple)},
-				{tr("По типам"), static_cast<int>(DataListViewModes::ByKinds)},
 				{tr("По годам просмотра"), static_cast<int>(DataListViewModes::ByViewDates)},
+				{tr("По типам"), static_cast<int>(DataListViewModes::ByKinds)},
 				{tr("По жанрам"), static_cast<int>(DataListViewModes::ByGenres)},
-				{tr("По странам"), static_cast<int>(DataListViewModes::ByCountries)},
 				{tr("По регионам"), static_cast<int>(DataListViewModes::ByRegions)},
+				{tr("По странам"), static_cast<int>(DataListViewModes::ByCountries)},
 				{tr("По годам"), static_cast<int>(DataListViewModes::ByYears)},
 				{tr("По десятилетиям"), static_cast<int>(DataListViewModes::ByDecades)},
 				{tr("По режиссёрам"), static_cast<int>(DataListViewModes::ByDirectors)},
@@ -70,8 +70,8 @@ void Movies::WidgetControl::initWidgets()
 		addComboBox(_combo_chart_view_mode, &WidgetControl::setChartViewMode, {
 				{tr("По годам просмотра"), static_cast<int>(ChartViewModes::ByViewDates)},
 				{tr("По жанрам"), static_cast<int>(ChartViewModes::ByGenres)},
-				{tr("По странам"), static_cast<int>(ChartViewModes::ByCountries)},
 				{tr("По регионам"), static_cast<int>(ChartViewModes::ByRegions)},
+				{tr("По странам"), static_cast<int>(ChartViewModes::ByCountries)},
 				{tr("По годам"), static_cast<int>(ChartViewModes::ByYears)},
 				{tr("По десятилетиям"), static_cast<int>(ChartViewModes::ByDecades)},
 				{tr("По режиссёрам"), static_cast<int>(ChartViewModes::ByDirectors)},

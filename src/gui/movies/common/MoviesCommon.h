@@ -6,11 +6,11 @@ namespace Movies
 enum class DataListViewModes
 {
 	Simple,
-	ByKinds,
 	ByViewDates,
+	ByKinds,
 	ByGenres,
-	ByCountries,
 	ByRegions,
+	ByCountries,
 	ByYears,
 	ByDecades,
 	ByDirectors,
@@ -23,8 +23,8 @@ enum class ChartViewModes
 {
 	ByViewDates,
 	ByGenres,
-	ByCountries,
 	ByRegions,
+	ByCountries,
 	ByYears,
 	ByDecades,
 	ByDirectors,
