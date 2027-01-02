@@ -17,8 +17,8 @@ void Trekking::WidgetDataList::update(const DataList& data_list)
 	setRootIsDecorated(static_cast<DataListViewModes>(_view_mode) != DataListViewModes::Simple);
 	switch (static_cast<DataListViewModes>(_view_mode)) {
 		case DataListViewModes::Simple:			showSimple(data_list);			break;
-		case DataListViewModes::ByCountries:	showByCountries(data_list);		break;
 		case DataListViewModes::ByRegions:		showByRegions(data_list);		break;
+		case DataListViewModes::ByCountries:	showByCountries(data_list);		break;
 		case DataListViewModes::ByKinds:		showByKinds(data_list);			break;
 		default: return;
 	}
@@ -49,49 +49,6 @@ void Trekking::WidgetDataList::showSimple(const DataList& data_list)
 		item_track->setPhotoLink(CLMN_PHOTOS, _photo_dir, track.photoLink());
 		item_track->setHoveredToolTip(track.summaryString());
 		item_track->setId(track.id());
-	}
-}
-
-void Trekking::WidgetDataList::showByCountries(const DataList& data_list)
-{
-	enum Columns {CLMN_DATE, CLMN_COUNT, CLMN_TIME, CLMN_DIST,
-				  CLMN_PEAK, CLMN_KIND, CLMN_COUNTRIES, CLMN_PLACES, CLMN_PHOTOS};
-	setSearchColumns({CLMN_KIND, CLMN_COUNTRIES, CLMN_PLACES});
-	initColumns({tr("Страна / Даты"), tr("К-во"), tr("Ночёвок"), tr("Километров"),
-				 tr("Высшая точка"), tr("Тип"), tr("Страны"), tr("Маршрут"), ""},
-				{WIDTH_DATE, WIDTH_COUNT, WIDTH_TIME, WIDTH_DIST,
-				 WIDTH_PEAK, WIDTH_KIND, WIDTH_COUNTRIES, WIDTH_PLACES, WIDTH_PHOTOS});
-	initPhotoColumn(CLMN_PHOTOS);
-	initSorting(CLMN_DATE);
-
-	auto tracks_by_countries = data_list.tracksByCountries();
-
-	for (const auto& [country, tracks] : tracks_by_countries) {
-		auto item_country = new Base::WidgetTreeItem(this, Global::Colors::tree_level_1);
-		item_country->setCountry(CLMN_DATE, country);
-		item_country->setNumb(CLMN_COUNT, tracks.size());
-		uint32_t country_time = 0, country_dist = 0, country_peak = Global::undefined_value;
-
-		for (const auto track : tracks) {
-			auto item_track = new Base::WidgetTreeItem(item_country);
-			item_track->setText(CLMN_DATE, track->dates());
-			item_track->setNumb(CLMN_TIME, track->time());
-			item_track->setNumb(CLMN_DIST, track->dist());
-			item_track->setNumb(CLMN_PEAK, track->peak());
-			item_track->setText(CLMN_KIND, track->kind());
-			item_track->setText(CLMN_COUNTRIES, track->countriesToString(QStringLiteral(" • ")));
-			item_track->setText(CLMN_PLACES, track->places());
-			item_track->setPhotoLink(CLMN_PHOTOS, _photo_dir, track->photoLink());
-			item_track->setHoveredToolTip(track->summaryString());
-			item_track->setId(track->id());
-			country_time += track->time();
-			country_dist += track->dist();
-			Helper::checkMax(track->peak(), &country_peak);
-		}
-
-		item_country->setNumb(CLMN_TIME, country_time);
-		item_country->setNumb(CLMN_DIST, country_dist);
-		item_country->setNumb(CLMN_PEAK, country_peak);
 	}
 }
 
@@ -155,6 +112,49 @@ void Trekking::WidgetDataList::showByRegions(const DataList& data_list)
 		item_region->setNumb(CLMN_DIST, region_dist);
 		item_region->setNumb(CLMN_PEAK, region_peak);
 		item_region->setHoveredToolTip(Regions::progress(region, present_countries));
+	}
+}
+
+void Trekking::WidgetDataList::showByCountries(const DataList& data_list)
+{
+	enum Columns {CLMN_DATE, CLMN_COUNT, CLMN_TIME, CLMN_DIST,
+				  CLMN_PEAK, CLMN_KIND, CLMN_COUNTRIES, CLMN_PLACES, CLMN_PHOTOS};
+	setSearchColumns({CLMN_KIND, CLMN_COUNTRIES, CLMN_PLACES});
+	initColumns({tr("Страна / Даты"), tr("К-во"), tr("Ночёвок"), tr("Километров"),
+				 tr("Высшая точка"), tr("Тип"), tr("Страны"), tr("Маршрут"), ""},
+				{WIDTH_DATE, WIDTH_COUNT, WIDTH_TIME, WIDTH_DIST,
+				 WIDTH_PEAK, WIDTH_KIND, WIDTH_COUNTRIES, WIDTH_PLACES, WIDTH_PHOTOS});
+	initPhotoColumn(CLMN_PHOTOS);
+	initSorting(CLMN_DATE);
+
+	auto tracks_by_countries = data_list.tracksByCountries();
+
+	for (const auto& [country, tracks] : tracks_by_countries) {
+		auto item_country = new Base::WidgetTreeItem(this, Global::Colors::tree_level_1);
+		item_country->setCountry(CLMN_DATE, country);
+		item_country->setNumb(CLMN_COUNT, tracks.size());
+		uint32_t country_time = 0, country_dist = 0, country_peak = Global::undefined_value;
+
+		for (const auto track : tracks) {
+			auto item_track = new Base::WidgetTreeItem(item_country);
+			item_track->setText(CLMN_DATE, track->dates());
+			item_track->setNumb(CLMN_TIME, track->time());
+			item_track->setNumb(CLMN_DIST, track->dist());
+			item_track->setNumb(CLMN_PEAK, track->peak());
+			item_track->setText(CLMN_KIND, track->kind());
+			item_track->setText(CLMN_COUNTRIES, track->countriesToString(QStringLiteral(" • ")));
+			item_track->setText(CLMN_PLACES, track->places());
+			item_track->setPhotoLink(CLMN_PHOTOS, _photo_dir, track->photoLink());
+			item_track->setHoveredToolTip(track->summaryString());
+			item_track->setId(track->id());
+			country_time += track->time();
+			country_dist += track->dist();
+			Helper::checkMax(track->peak(), &country_peak);
+		}
+
+		item_country->setNumb(CLMN_TIME, country_time);
+		item_country->setNumb(CLMN_DIST, country_dist);
+		item_country->setNumb(CLMN_PEAK, country_peak);
 	}
 }
 

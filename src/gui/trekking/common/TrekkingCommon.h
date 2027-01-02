@@ -6,16 +6,16 @@ namespace Trekking
 enum class DataListViewModes
 {
 	Simple,
-	ByCountries,
 	ByRegions,
+	ByCountries,
 	ByKinds,
 };
 
 enum class ChartViewModes
 {
 	ByYears,
-	ByCountries,
 	ByRegions,
+	ByCountries,
 };
 
 enum CsvFiles

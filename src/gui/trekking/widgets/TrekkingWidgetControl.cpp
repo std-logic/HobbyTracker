@@ -25,8 +25,8 @@ void Trekking::WidgetControl::initWidgets()
 		addButtonExpand(_button_expand_data_list, &WidgetControl::expandDataList);
 		addComboBox(_combo_data_list_view_mode, &WidgetControl::setDataListViewMode, {
 				{tr("Простой список"), static_cast<int>(DataListViewModes::Simple)},
-				{tr("По странам"), static_cast<int>(DataListViewModes::ByCountries)},
 				{tr("По регионам"), static_cast<int>(DataListViewModes::ByRegions)},
+				{tr("По странам"), static_cast<int>(DataListViewModes::ByCountries)},
 				{tr("По типам"), static_cast<int>(DataListViewModes::ByKinds)},
 		});
 
@@ -44,8 +44,8 @@ void Trekking::WidgetControl::initWidgets()
 		addButtonShow(_button_chart, tr("Статистика"), &WidgetControl::showChart);
 		addComboBox(_combo_chart_view_mode, &WidgetControl::setChartViewMode, {
 				{tr("По годам"), static_cast<int>(ChartViewModes::ByYears)},
-				{tr("По странам"), static_cast<int>(ChartViewModes::ByCountries)},
 				{tr("По регионам"), static_cast<int>(ChartViewModes::ByRegions)},
+				{tr("По странам"), static_cast<int>(ChartViewModes::ByCountries)},
 		});
 
 		_button_chart->addSlaveWidgets({
