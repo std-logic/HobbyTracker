@@ -20,10 +20,10 @@ public:
 signals:
 
 private:
+	void showLibraryTree(const Library& library);
 	void showByArtists(const Library& library);
 	void showByAlbums(const Library& library);
 	void showByTracks(const Library& library);
-	void showByBestTracks(const Library& library);
 	void showByGenres(const Library& library);
 	void showByFormats(const Library& library);
 	void showByYears(const Library& library);

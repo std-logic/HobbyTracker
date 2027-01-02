@@ -15,10 +15,10 @@ void Player::WidgetDataList::update(const Library& library)
 	if (library.empty()) { return; }
 	setRootIsDecorated(static_cast<DataListViewModes>(_view_mode) != DataListViewModes::ByTracks);
 	switch (static_cast<DataListViewModes>(_view_mode)) {
+		case DataListViewModes::LibraryTree:	showLibraryTree(library);		break;
 		case DataListViewModes::ByArtists:		showByArtists(library);			break;
 		case DataListViewModes::ByAlbums:		showByAlbums(library);			break;
 		case DataListViewModes::ByTracks:		showByTracks(library);			break;
-		case DataListViewModes::ByBestTracks:	showByBestTracks(library);		break;
 		case DataListViewModes::ByGenres:		showByGenres(library);			break;
 		case DataListViewModes::ByFormats:		showByFormats(library);			break;
 		case DataListViewModes::ByYears:		showByYears(library);			break;
@@ -42,7 +42,7 @@ void Player::WidgetDataList::update(const std::vector<Library>& libraries)
 	updateSearch();
 }
 
-void Player::WidgetDataList::showByArtists(const Library& library)
+void Player::WidgetDataList::showLibraryTree(const Library& library)
 {
 	enum Columns {CLMN_TITLE, CLMN_YEAR, CLMN_ALBUMS, CLMN_TRACKS, CLMN_PLAY_COUNT};
 	setSearchColumns({CLMN_TITLE});
@@ -71,6 +71,39 @@ void Player::WidgetDataList::showByArtists(const Library& library)
 			for (const auto& track : album) {
 				auto item_track = new Base::WidgetTreeItem(item_album);
 				item_track->setText(CLMN_TITLE, track.titleWithTrackNumber());
+				item_track->setText(CLMN_YEAR, track.yearString());
+				item_track->setNumb(CLMN_PLAY_COUNT, track.playCount());
+				item_track->setHoveredToolTip(track.summaryString());
+			}
+		}
+	}
+}
+
+void Player::WidgetDataList::showByArtists(const Library& library)
+{
+	enum Columns {CLMN_TITLE, CLMN_YEAR, CLMN_TRACKS, CLMN_PLAY_COUNT};
+	setSearchColumns({CLMN_TITLE});
+	initColumns({tr("Группа / Трек"), tr("Год"), tr("Треков"), tr("Прослушиваний")},
+				{WIDTH_TITLE, WIDTH_YEAR, WIDTH_TRACKS, WIDTH_PLAY_COUNT});
+	initSorting(CLMN_TITLE);
+
+	for (const auto& [artist_title, artist] : library) {
+		auto item_artist = new Base::WidgetTreeItem(this, Global::Colors::tree_level_1);
+		item_artist->setText(CLMN_TITLE, artist_title);
+		item_artist->setText(CLMN_YEAR, artist.yearString());
+		item_artist->setNumb(CLMN_TRACKS, artist.tracksCount());
+		item_artist->setNumb(CLMN_PLAY_COUNT, artist.playCount());
+		item_artist->setHoveredToolTip(artist.summaryString());
+
+		for (const auto& [album_title, album] : artist) {
+			for (const auto& track : album) {
+				auto item_track = new Base::WidgetTreeItem(item_artist);
+				if (artist_title == artist_title_misc) {
+					item_track->setText(CLMN_TITLE, track.title());
+				} else {
+					item_track->setText(CLMN_TITLE, QStringLiteral("[%1] %2")
+							.arg(album_title, track.titleWithTrackNumber()));
+				}
 				item_track->setText(CLMN_YEAR, track.yearString());
 				item_track->setNumb(CLMN_PLAY_COUNT, track.playCount());
 				item_track->setHoveredToolTip(track.summaryString());
@@ -122,39 +155,6 @@ void Player::WidgetDataList::showByTracks(const Library& library)
 				auto item_track = new Base::WidgetTreeItem(this);
 				item_track->setText(CLMN_TITLE, QStringLiteral("[%1 - %2] %3")
 						.arg(artist_title, album_title, track.titleWithTrackNumber()));
-				item_track->setText(CLMN_YEAR, track.yearString());
-				item_track->setNumb(CLMN_PLAY_COUNT, track.playCount());
-				item_track->setHoveredToolTip(track.summaryString());
-			}
-		}
-	}
-}
-
-void Player::WidgetDataList::showByBestTracks(const Library& library)
-{
-	enum Columns {CLMN_TITLE, CLMN_YEAR, CLMN_TRACKS, CLMN_PLAY_COUNT};
-	setSearchColumns({CLMN_TITLE});
-	initColumns({tr("Группа / Трек"), tr("Год"), tr("Треков"), tr("Прослушиваний")},
-				{WIDTH_TITLE, WIDTH_YEAR, WIDTH_TRACKS, WIDTH_PLAY_COUNT});
-	initSorting(CLMN_TITLE);
-
-	for (const auto& [artist_title, artist] : library) {
-		auto item_artist = new Base::WidgetTreeItem(this, Global::Colors::tree_level_1);
-		item_artist->setText(CLMN_TITLE, artist_title);
-		item_artist->setText(CLMN_YEAR, artist.yearString());
-		item_artist->setNumb(CLMN_TRACKS, artist.tracksCount());
-		item_artist->setNumb(CLMN_PLAY_COUNT, artist.playCount());
-		item_artist->setHoveredToolTip(artist.summaryString());
-
-		for (const auto& [album_title, album] : artist) {
-			for (const auto& track : album) {
-				auto item_track = new Base::WidgetTreeItem(item_artist);
-				if (artist_title == artist_title_misc) {
-					item_track->setText(CLMN_TITLE, track.title());
-				} else {
-					item_track->setText(CLMN_TITLE, QStringLiteral("[%1] %2")
-							.arg(album_title, track.titleWithTrackNumber()));
-				}
 				item_track->setText(CLMN_YEAR, track.yearString());
 				item_track->setNumb(CLMN_PLAY_COUNT, track.playCount());
 				item_track->setHoveredToolTip(track.summaryString());

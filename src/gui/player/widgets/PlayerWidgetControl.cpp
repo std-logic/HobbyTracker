@@ -60,10 +60,10 @@ void Player::WidgetControl::initWidgets()
 		addButtonCollapse(_button_collapse_data_list, &WidgetControl::collapseDataList);
 		addButtonExpand(_button_expand_data_list, &WidgetControl::expandDataList);
 		addComboBox(_combo_data_list_view_mode_library, &WidgetControl::setDataListViewMode, {
+				{tr("Полное древо"), static_cast<int>(DataListViewModes::LibraryTree)},
 				{tr("По группам"), static_cast<int>(DataListViewModes::ByArtists)},
 				{tr("По альбомам"), static_cast<int>(DataListViewModes::ByAlbums)},
 				{tr("По трекам"), static_cast<int>(DataListViewModes::ByTracks)},
-				{tr("По лучшим трекам"), static_cast<int>(DataListViewModes::ByBestTracks)},
 				{tr("По жанрам"), static_cast<int>(DataListViewModes::ByGenres)},
 				{tr("По форматам"), static_cast<int>(DataListViewModes::ByFormats)},
 				{tr("По годам"), static_cast<int>(DataListViewModes::ByYears)},

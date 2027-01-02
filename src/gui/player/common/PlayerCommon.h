@@ -12,10 +12,10 @@ enum class LibraryViewModes
 
 enum class DataListViewModes
 {
+	LibraryTree,
 	ByArtists,
 	ByAlbums,
 	ByTracks,
-	ByBestTracks,
 	ByGenres,
 	ByFormats,
 	ByYears,
